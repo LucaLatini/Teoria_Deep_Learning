@@ -1,0 +1,331 @@
+{
+  "pagine": 254,
+  "inizio_vae": 238,
+  "fine_vae": 254,
+  "annotazioni_preservate": 24,
+  "oggetti_annotazione_e_popup": 27,
+  "pagine_precedenti_controllate": [
+    3,
+    237
+  ],
+  "precedenti_pagine_di_contenuto_identiche_nel_render_0_65": true,
+  "pagine_annotate_identiche_nel_render_1_5": [
+    188,
+    189,
+    192,
+    194,
+    195,
+    196,
+    197,
+    203,
+    204,
+    205,
+    208,
+    209
+  ],
+  "indice_generale_collegamenti": 8,
+  "indice_locale_vae_collegamenti": 14,
+  "annotazioni": [
+    {
+      "pagina_pdf": 188,
+      "tipo": "Highlight",
+      "sha256_testo": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "rettangolo": [
+        62.36199951171875,
+        624.1102905273438,
+        532.90869140625,
+        663.7537231445312
+      ]
+    },
+    {
+      "pagina_pdf": 189,
+      "tipo": "FreeText",
+      "sha256_testo": "45d39a495f7cd45edf352308724cdf3811cdc648eead1ea7850c25d4f4f9eb31",
+      "rettangolo": [
+        334.1879577636719,
+        123.48211669921875,
+        589.8296508789062,
+        147.59759521484375
+      ]
+    },
+    {
+      "pagina_pdf": 192,
+      "tipo": "FreeText",
+      "sha256_testo": "59cf22e3c94994c3c25986359d92bec282f00214b706a29f3b2781ce5516432b",
+      "rettangolo": [
+        338.0574951171875,
+        86.4337158203125,
+        563.387939453125,
+        98.940673828125
+      ]
+    },
+    {
+      "pagina_pdf": 192,
+      "tipo": "FreeText",
+      "sha256_testo": "bc932f39014f2f57336e3de1fb352bed5646fb7b789735a155a4fe31401b34a5",
+      "rettangolo": [
+        211.00828552246094,
+        144.47650146484375,
+        525.9826049804688,
+        154.40374755859375
+      ]
+    },
+    {
+      "pagina_pdf": 192,
+      "tipo": "FreeText",
+      "sha256_testo": "b1821551550bdb18630ac405b0a83954b5520ebfa0d8bd655f547f60cc7ce133",
+      "rettangolo": [
+        284.5291442871094,
+        389.38116455078125,
+        589.8296508789062,
+        408.3373107910156
+      ]
+    },
+    {
+      "pagina_pdf": 192,
+      "tipo": "FreeText",
+      "sha256_testo": "1da3ffb7f1482c868ce7060974d13797c1fb498424e75540d0cc256f4cb42f68",
+      "rettangolo": [
+        65.90133666992188,
+        460.32232666015625,
+        464.0703125,
+        479.27850341796875
+      ]
+    },
+    {
+      "pagina_pdf": 192,
+      "tipo": "FreeText",
+      "sha256_testo": "f53e8d1d1c7bfff1cc9c10106bf6e29ca5d63217952a29117748cca7a437454d",
+      "rettangolo": [
+        40.10454559326172,
+        747.3116455078125,
+        179.01577758789062,
+        784.3255615234375
+      ]
+    },
+    {
+      "pagina_pdf": 194,
+      "tipo": "FreeText",
+      "sha256_testo": "274aee449a26a9097f3ef03357435fa3deff9f0d1ec9375a15dbdfa8cab3d379",
+      "rettangolo": [
+        389.00616455078125,
+        534.2611083984375,
+        589.8296508789062,
+        562.24609375
+      ]
+    },
+    {
+      "pagina_pdf": 194,
+      "tipo": "FreeText",
+      "sha256_testo": "75d5ba17cca0c8c7d3d195974e4e884193fbaa65e2808f34ddfe33b46cc89388",
+      "rettangolo": [
+        408.3537292480469,
+        633.5787353515625,
+        554.3590698242188,
+        670.5926513671875
+      ]
+    },
+    {
+      "pagina_pdf": 194,
+      "tipo": "FreeText",
+      "sha256_testo": "ac177d3b33a62bc33113febc56ae4dc2f8aa0b742ab7fcc720e4960116b320a5",
+      "rettangolo": [
+        73.64037322998047,
+        792.22900390625,
+        515.0189819335938,
+        811.1851806640625
+      ]
+    },
+    {
+      "pagina_pdf": 194,
+      "tipo": "FreeText",
+      "sha256_testo": "8dca9c8f1aedcd5cf051f62e0c4cb7caf347be23c99c0638181f68ff4b63fe3d",
+      "rettangolo": [
+        80.73448944091797,
+        816.7359619140625,
+        378.94091796875,
+        830.5327758789062
+      ]
+    },
+    {
+      "pagina_pdf": 195,
+      "tipo": "FreeText",
+      "sha256_testo": "9558089dffb15f4d06d38a77916004bc8f04e217889188ccf4f2761227bfdee4",
+      "rettangolo": [
+        44.93422317504883,
+        512.9775390625,
+        589.5,
+        529.35400390625
+      ]
+    },
+    {
+      "pagina_pdf": 195,
+      "tipo": "FreeText",
+      "sha256_testo": "caedb53a6c2fdccea8131f7bf734d10f95ede092c0d16a96d92b7d7867e7f8cf",
+      "rettangolo": [
+        315.48529052734375,
+        594.8226318359375,
+        368.6221923828125,
+        603.4600219726562
+      ]
+    },
+    {
+      "pagina_pdf": 196,
+      "tipo": "FreeText",
+      "sha256_testo": "7c313a4ae49a34cd790b5bb491eea678870b7f7fa1e34d07a5e154e343bfd0ac",
+      "rettangolo": [
+        129.1034698486328,
+        98.818359375,
+        473.0992126464844,
+        108.1007080078125
+      ]
+    },
+    {
+      "pagina_pdf": 196,
+      "tipo": "FreeText",
+      "sha256_testo": "5f6ce99d75ecc3d72c4b1c88e32834a16d7b0a8747ea5301a4418103976efed1",
+      "rettangolo": [
+        329.0285949707031,
+        537.6336669921875,
+        551.134521484375,
+        546.916015625
+      ]
+    },
+    {
+      "pagina_pdf": 196,
+      "tipo": "FreeText",
+      "sha256_testo": "90accffa867043d8c47c9cc0a72a4372b59e783dbe0b62ceda0613b2acdec7a5",
+      "rettangolo": [
+        306.4564208984375,
+        566.0101318359375,
+        568.5473022460938,
+        583.0315551757812
+      ]
+    },
+    {
+      "pagina_pdf": 197,
+      "tipo": "FreeText",
+      "sha256_testo": "831b4ce5f64e1f44b74ce7e8faca28b0f15b925f1fa99f81b97dc6c03cc10bee",
+      "rettangolo": [
+        397.3901062011719,
+        377.5275573730469,
+        574.9965209960938,
+        428.08477783203125
+      ]
+    },
+    {
+      "pagina_pdf": 203,
+      "tipo": "FreeText",
+      "sha256_testo": "9da1fa9ae1fb9bbe235bd0f46875b15189e375c97626aa5ff461c6373743ba6f",
+      "rettangolo": [
+        343.86175537109375,
+        212.8267822265625,
+        545.3302001953125,
+        232.42779541015625
+      ]
+    },
+    {
+      "pagina_pdf": 204,
+      "tipo": "FreeText",
+      "sha256_testo": "d80817c1f8b50c0c4597c721c6de7c7f29ad2bbb56383dd3dd32dbf01e4337e1",
+      "rettangolo": [
+        348.3761901855469,
+        691.6712646484375,
+        589.8296508789062,
+        730.6199340820312
+      ]
+    },
+    {
+      "pagina_pdf": 205,
+      "tipo": "FreeText",
+      "sha256_testo": "2b0ce13bb368d8ba3e032e5fb5192407f11a47524e49602389a0c5853ab8016b",
+      "rettangolo": [
+        269.0510559082031,
+        346.5782165527344,
+        549.19970703125,
+        366.1792907714844
+      ]
+    },
+    {
+      "pagina_pdf": 205,
+      "tipo": "FreeText",
+      "sha256_testo": "35d16057c8652edd3c95c9280dc4596e3032bcb933d4066d9977c4f34988371b",
+      "rettangolo": [
+        405.7740783691406,
+        376.88946533203125,
+        568.5473022460938,
+        386.81671142578125
+      ]
+    },
+    {
+      "pagina_pdf": 205,
+      "tipo": "FreeText",
+      "sha256_testo": "0de1b39376456061d456e6d8a119bd0e3213f5b81cc562f41540f67ebd8dfeb4",
+      "rettangolo": [
+        320.6446533203125,
+        394.94720458984375,
+        532.4318237304688,
+        404.8744812011719
+      ]
+    },
+    {
+      "pagina_pdf": 208,
+      "tipo": "Highlight",
+      "sha256_testo": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "rettangolo": [
+        62.36199951171875,
+        355.5862731933594,
+        529.2852172851562,
+        381.6817321777344
+      ]
+    },
+    {
+      "pagina_pdf": 209,
+      "tipo": "Highlight",
+      "sha256_testo": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "rettangolo": [
+        62.36199951171875,
+        565.3242797851562,
+        532.9127807617188,
+        591.4187622070312
+      ]
+    }
+  ],
+  "sha256": "f5884cb8ab180ffffc0eeafdc55a8d27fcc12b6672faae65b637a110524da1a0",
+  "sette_capitoli_precedenti_identici_byte_per_byte": true,
+  "conteggi_ast": {
+    "Math": 217,
+    "Image": 5,
+    "Table": 2,
+    "Header": 51
+  },
+  "parole_prosa_latex": 4950,
+  "parole_mancanti_nel_pdf": {},
+  "etichette_duplicate": [],
+  "riferimenti_irrisolti": [],
+  "asset_vae_tutti_presenti": true,
+  "blocchi_nuovi_fuori_margini_controllati": [],
+  "sha256_sorgente_tex": "64ea3a3b85991c4a1b960ffec52fcaed4efa041e14c7454864c1acb98d22b723",
+  "controllo_visuale": {
+    "pagine_nuove": [
+      238,
+      254
+    ],
+    "copertina_e_indice": [
+      1,
+      2
+    ],
+    "completato": true,
+    "dettagli": [
+      "derivazione ELBO",
+      "grafico del limite inferiore",
+      "esempio numerico completo",
+      "likelihood gaussiana e MSE",
+      "architettura completa"
+    ],
+    "esito": "PASS"
+  },
+  "data": "2026-11-12",
+  "controlli_numerici_pass": 24,
+  "fonti_e_figure_sha256_confermati": true
+}

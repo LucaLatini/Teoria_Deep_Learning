@@ -1,0 +1,282 @@
+{
+  "data": "2026-11-11",
+  "tipo": "stesura diretta nel sorgente LaTeX esistente",
+  "fonti": [
+    {
+      "file": "03_Fonti/Slide/Autoencoders.pdf",
+      "bytes": 1561845,
+      "sha256": "6ca1345d9878f8e22f3a7fb2c1b3e1f26842024828baf8893025cc06168bb355"
+    },
+    {
+      "file": "03_Fonti/Trascrizioni/11-11.txt",
+      "bytes": 41428,
+      "sha256": "1bb6a46d4e8fc8fd0a1ef15c6368c7673e2ce88572dc46e3a96dad6cc375117b"
+    }
+  ],
+  "nota_nome_trascrizione": "Il messaggio cita 11-10.txt; nel progetto la nuova trascrizione si chiama 11-11.txt. Nessun file sorgente rinominato.",
+  "trascrizione_letta_interamente": {
+    "file": "11-11.txt",
+    "caratteri": 41425,
+    "intervalli_letti": [
+      [
+        0,
+        12000
+      ],
+      [
+        12000,
+        27000
+      ],
+      [
+        27000,
+        41425
+      ]
+    ]
+  },
+  "pdf_slide": {
+    "pagine_totali": 37,
+    "pagine_lette": [
+      1,
+      37
+    ],
+    "numeri_stampati_coincidono_con_pagine": true,
+    "contenuti_didattici": [
+      4,
+      36
+    ],
+    "annotazioni_presenti": [
+      20
+    ],
+    "pagine_renderizzate_e_ispezionate": [
+      1,
+      36
+    ]
+  },
+  "sezioni": [
+    {
+      "slide": [
+        4,
+        8
+      ],
+      "tema": "Motivazioni, apprendimento da dati senza etichette, pre-training e target ricavati dai dati"
+    },
+    {
+      "slide": [
+        10,
+        12
+      ],
+      "tema": "Conteggio binario, MNIST, spazio ambiente e ipotesi del manifold"
+    },
+    {
+      "slide": [
+        13,
+        17
+      ],
+      "tema": "Proprieta delle rappresentazioni, PCA e confronto con bottleneck lineare"
+    },
+    {
+      "slide": [
+        19,
+        20
+      ],
+      "tema": "Encoder, codice, decoder e loss di ricostruzione"
+    },
+    {
+      "slide": [
+        20,
+        23
+      ],
+      "tema": "Identita, collasso orale e memorizzazione con codice scalare"
+    },
+    {
+      "slide": [
+        25,
+        26
+      ],
+      "tema": "Capacita e regolarizzazione"
+    },
+    {
+      "slide": [
+        27,
+        29
+      ],
+      "tema": "Sparsita, L1 e dizionario"
+    },
+    {
+      "slide": [
+        30,
+        31
+      ],
+      "tema": "Corruzione, denoising, campo di correzione e chiarimento orale finale sul collasso"
+    },
+    {
+      "slide": [
+        32,
+        32
+      ],
+      "tema": "Anomaly detection, piastrelle con crepe e sensori di motori"
+    },
+    {
+      "slide": [
+        33,
+        35
+      ],
+      "tema": "Jacobiano, penalita contractive e interpretazione geometrica"
+    },
+    {
+      "slide": [
+        36,
+        36
+      ],
+      "tema": "Uso delle feature e collegamento annunciato alla lezione successiva sui VAE"
+    }
+  ],
+  "dettagli_solo_slide": [
+    "Grafico ISOMAP della slide 8, senza derivazione dell algoritmo",
+    "Risultato sul sottospazio PCA per autoencoder lineare, slide 17"
+  ],
+  "esclusioni": [
+    "Copertina, agenda e divisori come pagine autonome",
+    "Ringraziamenti della slide 37",
+    "Duplicazioni del riepilogo finale della slide 36, integrate nelle sezioni pertinenti",
+    "Interruzioni tecniche, scambi organizzativi e valutazioni personali sui docenti o sui modelli",
+    "Derivazioni VAE annunciate per la lezione successiva, non svolte nelle fonti attuali"
+  ],
+  "figure": [
+    {
+      "slide": 4,
+      "file": "figure/ae_slide_04_supervisione.png",
+      "tipo": "ritaglio renderizzato",
+      "rettangolo": [
+        22,
+        43,
+        440,
+        244
+      ]
+    },
+    {
+      "slide": 8,
+      "file": "figure/ae_slide_08_pretraining.png",
+      "tipo": "ritaglio renderizzato",
+      "rettangolo": [
+        277,
+        52,
+        453,
+        246
+      ]
+    },
+    {
+      "slide": 10,
+      "file": "figure/ae_slide_10_mnist.png",
+      "tipo": "immagine originale estratta",
+      "xref": 40
+    },
+    {
+      "slide": 12,
+      "file": "figure/ae_slide_12_manifold.png",
+      "tipo": "immagine originale estratta",
+      "xref": 50
+    },
+    {
+      "slide": 16,
+      "file": "figure/ae_slide_16_pca.png",
+      "tipo": "immagine originale estratta",
+      "xref": 59
+    },
+    {
+      "slide": 17,
+      "file": "figure/ae_slide_17_bottleneck.png",
+      "tipo": "immagine originale estratta",
+      "xref": 62
+    },
+    {
+      "slide": 19,
+      "file": "figure/ae_slide_19_rete.png",
+      "tipo": "ritaglio renderizzato",
+      "rettangolo": [
+        229,
+        93,
+        441,
+        223
+      ]
+    },
+    {
+      "slide": 20,
+      "file": "figure/ae_slide_20_annotata.png",
+      "tipo": "slide completa annotata",
+      "rettangolo": null
+    },
+    {
+      "slide": 23,
+      "file": "figure/ae_slide_23_memorizzazione.png",
+      "tipo": "ritaglio renderizzato",
+      "rettangolo": [
+        4,
+        70,
+        436,
+        198
+      ]
+    },
+    {
+      "slide": 28,
+      "file": "figure/ae_slide_28_esempio.png",
+      "tipo": "immagine originale estratta",
+      "xref": 112
+    },
+    {
+      "slide": 29,
+      "file": "figure/ae_slide_29_dizionario.png",
+      "tipo": "ritaglio renderizzato",
+      "rettangolo": [
+        113,
+        32,
+        337,
+        244
+      ]
+    },
+    {
+      "slide": 30,
+      "file": "figure/ae_slide_30_denoising.png",
+      "tipo": "ritaglio renderizzato",
+      "rettangolo": [
+        242,
+        133,
+        442,
+        244
+      ]
+    },
+    {
+      "slide": 31,
+      "file": "figure/ae_slide_31_campo.png",
+      "tipo": "immagine originale estratta",
+      "xref": 178
+    },
+    {
+      "slide": 34,
+      "file": "figure/ae_slide_34_contrazione.png",
+      "tipo": "ritaglio renderizzato",
+      "rettangolo": [
+        237,
+        54,
+        445,
+        227
+      ]
+    }
+  ],
+  "conteggi_nuovo_capitolo": {
+    "Math": 140,
+    "Image": 14,
+    "Table": 2,
+    "Header": 39
+  },
+  "conservazione": {
+    "primi_sei_capitoli_identici_nel_sorgente": true,
+    "sha256_corpo_precedente_normalizzato": "94c8848e7cb2caffc4ab8e30b0b06976bb551ed0e18aacbd8ddd37189477d303",
+    "nuovi_riferimenti_irrisolti": [],
+    "figure_mancanti": [],
+    "capitoli_totali": 7,
+    "esempi_numerici_esplicativi_distinti_dalle_fonti": true,
+    "primi_sei_capitoli_identici_byte_per_byte": true,
+    "sha256_corpo_precedente_bytes": "9b8f1b64d607256fc1a408b1c50502d26ffbe5af8ac63a31726bf613611b640f"
+  },
+  "fonti_web_usate": false
+}

@@ -16,6 +16,7 @@
 \usepackage[protrusion=false]{microtype}
 \usepackage{upquote,fvextra}
 \usepackage{titlesec}
+\usepackage{needspace}
 \usepackage{fancyhdr}
 \usepackage{xurl}
 \usepackage[unicode,colorlinks=true,linkcolor=inchiostro,urlcolor=inchiostro,bookmarksnumbered=true]{hyperref}
@@ -53,7 +54,7 @@
 \fancyfoot[R]{\small\sffamily\thepage}
 \renewcommand{\headrulewidth}{.3pt}
 \renewcommand{\chaptermark}[1]{\markboth{\thechapter.\ #1}{}}
-\hypersetup{pdftitle={Machine Learning e Deep Learning - Dispensa di teoria},pdfsubject={MLP, CNN, RNN e Transformer}}
+\hypersetup{pdftitle={Machine Learning e Deep Learning - Dispensa di teoria},pdfsubject={MLP, CNN, RNN, TCN, Transformer, GNN, Autoencoder e VAE}}
 \begin{document}
 \frontmatter
 \begin{titlepage}
@@ -66,7 +67,7 @@
 \vspace{10mm}
 {\color{inchiostro}\rule{\textwidth}{1pt}\par}
 \vspace{6mm}
-{\large MLP - Multilayer Perceptron\par CNN - Reti convoluzionali\par RNN - Reti ricorrenti\par TCN - Temporal Convolutional Networks\par Transformer\par GNN - Graph Neural Networks\par}
+{\large MLP - Multilayer Perceptron\par CNN - Reti convoluzionali\par RNN - Reti ricorrenti\par TCN - Temporal Convolutional Networks\par Transformer\par GNN - Graph Neural Networks\par Autoencoder\par VAE - Autoencoder variazionali\par}
 \vfill
 \end{titlepage}
 \tableofcontents
@@ -11544,5 +11545,1299 @@ Il motivo per scegliere una rete per grafi emerge qui in modo concreto: quando i
 % BEGIN F05-B0439
 Un prior pertinente può aiutare la generalizzazione e limitare combinazioni non utili; non garantisce automaticamente l\textquotesingle assenza di overfitting o di incertezza. Le sfide citate nella slide 56, fra cui scalabilità, over-smoothing, interpretabilità e grafi che cambiano, restano aspetti da considerare nella scelta del modello.
 % END F05-B0439
+
+% Nuova redazione da Autoencoders.pdf e 11-11.txt, lezione del 2026-11-11.
+% Le pagine fisiche coincidono con le slide numerate 1-37.
+% Contenuti didattici fino alla slide 36. La slide 37 contiene ringraziamenti.
+% Le precisazioni e gli esempi costruiti per esplicitare le formule sono identificati nel testo.
+\chapter{Autoencoder}\label{ae-capitolo}
+
+\begin{indiceargomento}
+\item \hyperref[ae-non-supervisionato]{Apprendere dai dati senza etichette}
+\item \hyperref[ae-manifold]{Dallo spazio dei pixel al manifold dei dati}
+\item \hyperref[ae-rappresentazioni]{Proprietà della rappresentazione e collegamento con la PCA}
+\item \hyperref[ae-struttura]{Encoder, codice, decoder e ricostruzione}
+\item \hyperref[ae-soluzioni-degeneri]{Identità, collasso e limite del bottleneck}
+\item \hyperref[ae-regolarizzazione]{Capacità e regolarizzazione}
+\item \hyperref[ae-sparse]{Sparse autoencoder e dizionario di caratteristiche}
+\item \hyperref[ae-denoising]{Denoising autoencoder e struttura del manifold}
+\item \hyperref[ae-anomalie]{Rilevamento delle anomalie tramite ricostruzione}
+\item \hyperref[ae-contractive]{Contractive autoencoder e sensibilità del codice}
+\item \hyperref[ae-usi]{Usare la rappresentazione appresa}
+\end{indiceargomento}
+
+\section{Apprendere dai dati senza etichette (slide 4-8)}\label{ae-non-supervisionato}
+
+\subsection{Dai target assegnati alle regolarità dei dati (slide 4-5)}
+
+Nell'apprendimento supervisionato ogni esempio di ingresso è associato a un target. In una classificazione di immagini, per esempio, il target indica la categoria da riconoscere. La rete apprende una rappresentazione che consente di risolvere quel compito. Nell'apprendimento \textbf{non supervisionato} si dispone invece degli ingressi senza un'etichetta assegnata a ciascuno. Si cercano strutture, somiglianze e fattori di variazione già presenti nei dati.
+
+La figura della slide 4 rappresenta i due casi. A sinistra, i simboli diversi identificano classi note e il problema consiste nel separarle. A destra, i punti vengono raggruppati in base alla loro organizzazione. Il clustering è un esempio intuitivo di apprendimento non supervisionato. Nel percorso sugli autoencoder l'obiettivo è più specificamente \textbf{apprendere le feature}, cioè costruire una rappresentazione sulla quale possano emergere somiglianze utili fra gli esempi.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.72\linewidth,keepaspectratio]{figure/ae_slide_04_supervisione.png}
+\caption{Classi assegnate e gruppi ricavati dalla struttura dei dati, dalla slide 4.}
+\end{figure}
+
+Una rappresentazione utile può avvicinare immagini semanticamente simili anche quando i loro pixel sono differenti. Questo è il senso dell'idea di raggruppamento implicito nella spiegazione introduttiva. La qualità semantica dei gruppi dipende però dai dati, dall'architettura e dall'obiettivo di addestramento. La sola ricostruzione di un'immagine non assegna un nome agli oggetti che contiene.
+
+\subsection{Disponibilità dei dati, strutture ricorrenti e pre-training (slide 6-8)}
+
+La prima motivazione è il \textbf{costo delle annotazioni}. È relativamente semplice raccogliere molti video da una piattaforma, mentre annotarne ogni fotogramma o scriverne le descrizioni richiede lavoro umano. Analogamente, un sensore industriale che campiona a 100 Hz produce cento osservazioni al secondo. La raccolta può essere automatica, ma attribuire un significato a tutte le osservazioni richiede molto più tempo. Un obiettivo è sfruttare questa massa di dati per apprendere la rappresentazione, riservando le etichette a una parte più piccola del materiale.
+
+La seconda motivazione è che i dati hanno già delle \textbf{regolarità interne}. Le immagini di ambienti naturali possono contenere spesso verde, alberi e vegetazione, mentre quelle urbane possono presentare più superfici grigie ed edifici. Sono esempi intuitivi di correlazioni ricorrenti. Anche senza conoscere le classi, si può cercare una codifica che conservi queste strutture in una forma più compatta dell'elenco di tutti i pixel. In termini generali, si osservano campioni di una distribuzione \(p_{\mathrm{data}}(x)\) e si tenta di apprenderne alcune proprietà.
+
+La terza motivazione riguarda \textbf{ottimizzazione e regolarizzazione}. Il pre-training non supervisionato può fornire parametri e feature utili prima di affrontare un compito con etichette. Il modello viene prima addestrato su molti ingressi, poi impiegato o adattato in un problema supervisionato. Le slide richiamano questo vantaggio per transfer learning e domain adaptation. Il beneficio dipende dalla relazione fra i dati del pre-training e il compito successivo.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.55\linewidth,keepaspectratio]{figure/ae_slide_08_pretraining.png}
+\caption{Visualizzazione riportata nella slide 8 per confrontare reti con e senza pre-training, con riferimento a Erhan et al. (2010).}
+\end{figure}
+
+\begin{quote}
+\textbf{Dettaglio presente nella slide 8.} Il grafico è un embedding ISOMAP delle funzioni rappresentate da 50 reti con e senza pre-training. È usato come illustrazione del diverso esito dell'ottimizzazione. Il procedimento ISOMAP e la costruzione dell'esperimento non sono sviluppati nella spiegazione della lezione.
+\end{quote}
+
+Un esempio orale di questa organizzazione in fasi è il modello linguistico che apprende prevedendo il token successivo. Le sequenze stesse forniscono il target della previsione, quindi il primo segnale di supervisione viene ricavato automaticamente dal testo. Una fase successiva può utilizzare coppie di domande e risposte annotate. Qui interessa il principio di apprendere prima una rappresentazione da molti dati e usarla poi per un compito più specifico. Le ulteriori tecniche di adattamento sono soltanto menzionate.
+
+\begin{quote}
+\textbf{Precisazione sulla supervisione ricavata dai dati, slide 6-8 e spiegazione orale.} Nella trascrizione le parole \emph{supervised} e \emph{unsupervised} sono talvolta scambiate anche dove si parla esplicitamente di assenza di etichette. La ricostruzione degli autoencoder e la previsione del token successivo costruiscono un target dai dati stessi. Questo chiarisce il senso del termine \emph{self-supervised}. Il passaggio orale secondo cui, senza un compito assegnato, non si potrebbe avere overfitting viene ripreso e corretto nella discussione sugli autoencoder. Anche un obiettivo di ricostruzione può essere memorizzato senza produrre una rappresentazione utile su nuovi dati.
+\end{quote}
+
+\section{Dallo spazio dei pixel al manifold dei dati (slide 10-12)}\label{ae-manifold}
+
+\subsection{Quante immagini binarie sono possibili (slide 10-11)}
+
+Una piccola immagine di \(28\times28\) pixel contiene già
+\[
+d=28\cdot28=784
+\]
+coordinate. Nella semplificazione binaria proposta dalla slide 10, ciascuna coordinata può assumere valore 0 oppure 1. Il vettore che descrive l'immagine appartiene quindi a \(\{0,1\}^{784}\). Per il primo pixel si hanno due scelte, per il secondo altre due e così via. Applicando la regola del prodotto si ottiene
+\[
+\boxed{\left|\{0,1\}^{784}\right|
+=\underbrace{2\cdot2\cdots2}_{784\ \text{fattori}}
+=2^{784}\simeq1.017458\cdot10^{236}.}
+\]
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.55\linewidth,keepaspectratio]{figure/ae_slide_10_mnist.png}
+\caption{Esempi di cifre di MNIST, dalla slide 10. Il conteggio considera l'ipotesi binaria esplicitamente proposta nella slide.}
+\end{figure}
+
+\begin{quote}
+\textbf{Cardinalità e numero di coordinate, slide 10-11.} La quantità \(2^{784}\) conta le configurazioni binarie possibili. Il numero di coordinate del vettore resta 784. Nella spiegazione orale il termine \emph{dimensionality} viene usato anche riferendosi al numero delle configurazioni. Le due quantità vanno tenute distinte nei calcoli.
+\end{quote}
+
+Solo una piccola parte di queste configurazioni rappresenta cifre scritte a mano plausibili. Molti pixel delle immagini di esempio descrivono lo sfondo e numerose combinazioni producono soltanto rumore. Fashion-MNIST viene richiamato per mostrare che la stessa organizzazione delle coordinate può rappresentare contenuti diversi, come capi di abbigliamento. La forma del vettore di ingresso, da sola, non identifica la struttura degli oggetti che si vogliono rappresentare.
+
+L'analogia della slide 11 è un documento costruito scegliendo lettere a caso. Lo spazio di tutte le sequenze ammesse è enorme, mentre le sequenze che formano un testo sensato occupano una parte molto particolare di quello spazio. Per apprendere dai dati conviene sfruttare questa organizzazione.
+
+\subsection{Coordinate ambienti e gradi di libertà effettivi (slide 12)}
+
+L'\textbf{ipotesi del manifold} afferma che i dati si trovano approssimativamente vicino a una struttura con dimensionalità molto più bassa di quella dello spazio di ingresso. Lo spazio ambiente contiene tutte le coordinate disponibili, mentre la struttura dei dati richiede un numero inferiore di gradi di libertà per descriverne le variazioni rilevanti.
+
+Per esempio, due immagini della stessa cifra possono differire per inclinazione e forma del tratto, pur restando esempi della medesima famiglia. L'immagine della slide 12 rappresenta alcuni di questi cambiamenti come movimenti lungo una superficie. Il riferimento a un manifold riemanniano nella spiegazione serve a suggerire una geometria che localmente può essere descritta mediante poche coordinate. La superficie può essere curva nello spazio dei pixel.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.59\linewidth,keepaspectratio]{figure/ae_slide_12_manifold.png}
+\caption{Variazioni di una cifra organizzate su una struttura di dimensione inferiore, dalla slide 12.}
+\end{figure}
+
+Apprendere una rappresentazione significa trovare coordinate che conservino aspetti utili di questa organizzazione. Il richiamo agli embedding riguarda il mantenimento di somiglianze e relazioni fra esempi. Per gli autoencoder il vincolo operativo sarà la capacità di ricostruire i dati a partire dal codice. La preservazione di tutte le distanze non compare come un ulteriore vincolo esplicito nella loss di ricostruzione.
+
+\section{Rappresentazioni e collegamento con la PCA (slide 13-17)}\label{ae-rappresentazioni}
+
+\subsection{Compressione, sparsità e indipendenza (slide 13-14)}
+
+Una buona rappresentazione deve conservare informazione sull'ingresso rispettando un vincolo che la renda più semplice o più accessibile. La rappresentazione può essere costruita per un compito specifico oppure appresa prima di scegliere il compito successivo. Le slide individuano tre proprietà verso cui orientare il progetto.
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.22\linewidth}>{\raggedright\arraybackslash}p{.72\linewidth}@{}}
+\toprule
+Proprietà & Significato \\
+\midrule
+\endhead
+Dimensione ridotta & Usare meno coordinate per conservare quanto più possibile l'informazione rilevante dell'ingresso. \\
+Sparsità & Disporre di un codice in cui, per ciascun ingresso, solo poche componenti assumono valori diversi da zero. \\
+Indipendenza & Separare i fattori di variazione in modo che le coordinate descrivano aspetti statisticamente indipendenti dei dati. \\
+\bottomrule
+\end{longtable}
+
+Questi criteri guidano diversi tipi di vincolo. Una rappresentazione può avere molte coordinate disponibili e attivarne poche per ogni esempio. È il caso che motiva gli autoencoder sparsi. La dimensione del vettore e il numero di componenti attive sono quindi due caratteristiche distinte del codice.
+
+\begin{quote}
+\textbf{Precisazione sull'indipendenza, slide 14-15 e spiegazione orale.} L'esempio orale di coordinate per cifre diverse descrive intuitivamente la separazione dei contenuti. L'indipendenza statistica riguarda però i fattori rappresentati dalle coordinate. Ortogonalità dei vettori, assenza di correlazione e indipendenza statistica sono proprietà diverse. La slide 15 attribuisce correttamente alla PCA l'assenza di correlazione lineare fra le componenti, che da sola non assicura indipendenza statistica.
+\end{quote}
+
+\subsection{Dalla proiezione lineare a una trasformazione appresa (slide 15-16)}
+
+La PCA è il collegamento con la riduzione della dimensionalità già introdotta nel corso. A partire dalla covarianza dei dati si individuano direzioni principali ortogonali e si proietta l'ingresso nel sottospazio generato dalle direzioni selezionate. Si ottiene così una rappresentazione a dimensione ridotta con componenti prive di correlazione lineare.
+
+Per esplicitare la proiezione descritta nelle slide, siano \(x\in\mathbb R^d\), \(\mu\in\mathbb R^d\) la media e \(U_m\in\mathbb R^{d\times m}\) le prime \(m\) direzioni principali, con \(m<d\). La codifica e la ricostruzione lineari sono
+\[
+\begin{aligned}
+h&=U_m^\top(x-\mu)\in\mathbb R^m,\\
+r&=\mu+U_mh\in\mathbb R^d.
+\end{aligned}
+\]
+La prima operazione cambia coordinate e mantiene le componenti selezionate. La seconda riporta il codice nello spazio di ingresso. Le variazioni escluse dal sottospazio selezionato contribuiscono all'errore di ricostruzione.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.66\linewidth,keepaspectratio]{figure/ae_slide_16_pca.png}
+\caption{Proiezione lungo la direzione di maggiore variazione nell'esempio lineare della slide 16.}
+\end{figure}
+
+Se la struttura dei dati è fortemente curva, un'unica proiezione lineare può richiedere molte coordinate o perdere variazioni importanti. L'idea degli autoencoder è apprendere dai dati sia la trasformazione verso il codice sia quella di ricostruzione, usando anche funzioni non lineari. Il richiamo alla PCA motiva il problema senza richiedere di ripeterne qui l'intero algoritmo.
+
+\subsection{Il caso lineare con bottleneck (slide 17)}
+
+\begin{quote}
+\textbf{Passaggio presente nella slide 17.} Con encoder e decoder lineari, un bottleneck di dimensione \(m\) e una loss quadratica, la soluzione ottimale di ricostruzione, nelle condizioni del confronto con la PCA, recupera il sottospazio delle prime \(m\) componenti principali. La spiegazione orale richiama il rapporto con la PCA, mentre questa formulazione specifica è esplicitata nella slide.
+\end{quote}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.51\linewidth,keepaspectratio]{figure/ae_slide_17_bottleneck.png}
+\caption{Rete lineare con ingresso e uscita della stessa dimensione e codice intermedio ridotto, dalla slide 17.}
+\end{figure}
+
+\begin{quote}
+\textbf{Nota sulla slide 17.} La slide aggiunge che i pesi non saranno ortogonali e che le unità avranno varianza approssimativamente uguale. Il sottospazio ricostruito non determina però una base unica del codice. Una riscalatura \(h'=c\,h\), compensata nel decoder mediante \(g'(h')=g(h'/c)\), mantiene la ricostruzione e moltiplica la varianza del codice per \(c^2\). L'ortogonalità dei pesi e l'uguaglianza delle varianze non sono quindi proprietà imposte dalla sola loss quadratica. Il confronto riguarda il sottospazio di ricostruzione.
+\end{quote}
+
+\section{Encoder, codice, decoder e ricostruzione (slide 19-20)}\label{ae-struttura}
+
+\subsection{Due trasformazioni con un codice intermedio (slide 19)}
+
+Un \textbf{autoencoder} è una rete addestrata a ricostruire il proprio ingresso attraverso una rappresentazione intermedia. Indichiamo con \(f_\theta\) l'encoder, con \(g_\phi\) il decoder e con \(h\) il codice, chiamato anche rappresentazione latente o bottleneck quando costituisce una strozzatura dimensionale. La composizione è
+\[
+\boxed{x\ \xrightarrow{\ f_\theta\ }\ h\ \xrightarrow{\ g_\phi\ }\ r,\qquad
+h=f_\theta(x),\qquad r=g_\phi(h).}
+\]
+\(\theta\) e \(\phi\) sono i parametri appresi delle due parti. Il vettore \(r\) è la ricostruzione. Nella convenzione usata in questo capitolo, \(x\), \(h\) e \(r\) sono vettori colonna.
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.24\linewidth}>{\raggedright\arraybackslash}p{.24\linewidth}>{\raggedright\arraybackslash}p{.44\linewidth}@{}}
+\toprule
+Oggetto & Forma & Ruolo \\
+\midrule
+\endhead
+Ingresso \(x\) & \(\mathbb R^d\) & Esempio da rappresentare e ricostruire. \\
+Encoder \(f_\theta\) & \(\mathbb R^d\to\mathbb R^m\) & Costruisce il codice a partire dai dati. \\
+Codice \(h\) & \(\mathbb R^m\) & Rappresentazione intermedia su cui imporre proprietà utili. \\
+Decoder \(g_\phi\) & \(\mathbb R^m\to\mathbb R^d\) & Ricostruisce un esempio nello spazio di ingresso. \\
+Ricostruzione \(r\) & \(\mathbb R^d\) & Quantità confrontata con il target. \\
+\bottomrule
+\end{longtable}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.62\linewidth,keepaspectratio]{figure/ae_slide_19_rete.png}
+\caption{Encoder e decoder attorno al codice intermedio, dalla slide 19.}
+\end{figure}
+
+Nel caso di MNIST, una rappresentazione vettoriale dell'immagine ha \(d=784\). Un possibile bottleneck ha \(m<784\), mentre il decoder deve produrre di nuovo 784 coordinate per consentire il confronto con l'ingresso. La compressione è in genere \emph{lossy}, cioè può perdere informazione. Il training cerca una perdita contenuta e coerente con il vincolo imposto al codice.
+
+Encoder e decoder possono essere MLP, reti convoluzionali, Transformer o combinazioni di questi blocchi. Nell'esempio misto illustrato oralmente, alcune convoluzioni estraggono feature, un MLP costruisce il codice e un altro MLP espande le feature per la ricostruzione. Quando si riduce la risoluzione spaziale, il decoder deve includere operazioni che la aumentino nuovamente.
+
+\begin{quote}
+\textbf{Precisazione sulla struttura speculare, slide 19-20 e spiegazione orale.} Il percorso descrive spesso encoder e decoder come due parti speculari. La simmetria è una scelta progettuale comoda, mentre la definizione richiede una codifica e una ricostruzione con forme compatibili. I parametri delle due funzioni vengono appresi e non sono automaticamente inversi esatti. Anche il richiamo orale a pooling e operazioni inverse va letto come riduzione ed espansione della risoluzione. Il normale pooling perde informazione e non viene invertito esattamente dal solo cambio dello stride.
+\end{quote}
+
+\subsection{Il target viene dall'ingresso stesso (slide 20)}
+
+Per addestrare il modello si confronta \(r=g_\phi(f_\theta(x))\) con \(x\). Non occorre una categoria annotata a mano. Per esempio, l'immagine della cifra costituisce sia il dato da codificare sia il target della ricostruzione, anche se il modello non riceve l'etichetta che indica quale cifra sia.
+
+La loss \(L(x,g(f(x)))\) penalizza la dissimilarità fra originale e ricostruzione. Con la mean squared error e un vettore di \(d\) coordinate si può usare
+\[
+\boxed{D(x,r)=\frac1d\sum_{j=1}^d(x_j-r_j)^2
+=\frac1d\lVert x-r\rVert_2^2.}
+\]
+\(D\) è uno scalare. La divisione per \(d\) dichiara che qui si considera una media sulle coordinate. La notazione \(D\) delle slide lascia aperta la scelta della dissimilarità. Nell'esempio della lezione si usa l'errore quadratico.
+
+Per \(n\) esempi di training, l'obiettivo medio diventa
+\[
+\mathcal L_{\mathrm{rec}}(\theta,\phi)
+=\frac1n\sum_{i=1}^n
+D\!\left(x^{(i)},g_\phi(f_\theta(x^{(i)}))\right).
+\]
+La backpropagation attraversa decoder ed encoder e aggiorna entrambe le famiglie di parametri. I ruoli di loss, gradiente e parametri sono quelli introdotti per gli MLP nell'argomento~\ref{fonte01}. Cambia il modo in cui si costruisce il target.
+
+\begin{figure}[H]
+\centering
+\pandocbounded{\includegraphics[keepaspectratio]{figure/ae_slide_20_annotata.png}}
+\caption{Schema completo della ricostruzione nella slide 20, con le annotazioni presenti nel materiale. I due comportamenti problematici sono sviluppati nella sezione~\ref{ae-soluzioni-degeneri}.}
+\end{figure}
+
+\subsection{Un esempio numerico di compressione e ricostruzione (slide 19-20)}
+
+Il seguente esempio esplicita le operazioni della formula con quattro coordinate e un codice scalare. I numeri sono scelti per seguire il calcolo, senza attribuire loro il significato di un esperimento su MNIST. Poniamo
+\[
+f(x)=\frac{x_1+x_2}{2},\qquad
+g(h)=\begin{bmatrix}h&h&0&0\end{bmatrix}^{\!\top}.
+\]
+Per l'ingresso \(x=(1,1,0,0)^\top\),
+\[
+\begin{aligned}
+h&=(1+1)/2=1,\\
+r&=(1,1,0,0)^\top=x,\\
+D(x,r)&=0.
+\end{aligned}
+\]
+Per \(x'=(1,0,0,1)^\top\), con le stesse due funzioni,
+\[
+\begin{aligned}
+h'&=(1+0)/2=0.5,\\
+r'&=(0.5,0.5,0,0)^\top,\\
+D(x',r')&=\frac{(1-0.5)^2+(0-0.5)^2+(0-0)^2+(1-0)^2}{4}\\
+&=\frac{0.25+0.25+0+1}{4}=0.375.
+\end{aligned}
+\]
+Un solo valore basta a ricostruire esattamente il primo esempio secondo la regola scelta. La stessa codifica non conserva la variazione descritta dal secondo. Il risultato dipende da ciò che il codice può rappresentare e dalle trasformazioni apprese.
+
+\section{Identità, collasso e limite del bottleneck (slide 21-23)}\label{ae-soluzioni-degeneri}
+
+\subsection{Ricostruire bene e apprendere caratteristiche utili (slide 21)}
+
+L'obiettivo di copiare l'ingresso contiene un rischio. Se il modello ha capacità sufficiente a realizzare
+\[
+g_\phi(f_\theta(x))=x
+\]
+per ogni ingresso considerato, può ridurre l'errore senza selezionare caratteristiche interessanti. Il caso più immediato è una rappresentazione molto ampia che consente una copia sostanzialmente diretta. Un errore piccolo sui dati di training, da solo, non descrive la qualità del codice per un futuro compito.
+
+Questo rischio viene chiamato apprendimento dell'\textbf{identità}. Va distinto dalla capacità desiderata di ricostruire bene dati nuovi appartenenti alla stessa struttura dei dati di training. L'obiettivo del vincolo è orientare le informazioni conservate dal codice.
+
+\subsection{Restituire sempre la media e collasso della rappresentazione (slide 20, spiegazione orale)}\label{ae-collasso}
+
+La spiegazione orale introduce un secondo comportamento. La rete può produrre una ricostruzione quasi uguale per molti ingressi, per esempio l'immagine media del dataset. Se anche i codici diventano sostanzialmente uguali, si parla di \textbf{collasso della rappresentazione}. Il codice smette di distinguere gli esempi. Una ricostruzione costante può comunque presentare un errore quadratico contenuto, soprattutto quando gli ingressi condividono una parte consistente dello sfondo.
+
+Per esplicitare perché compaia la media, consideriamo prima una ricostruzione costante \(r=c\in\mathbb R^d\). Il suo errore complessivo dipende da
+\[
+E(c)=\sum_{i=1}^n\lVert x^{(i)}-c\rVert_2^2.
+\]
+Derivando rispetto al vettore \(c\) e imponendo il gradiente nullo,
+\[
+\begin{aligned}
+\nabla_c E(c)&=2\sum_{i=1}^n(c-x^{(i)})=0,\\
+n c&=\sum_{i=1}^n x^{(i)},\\
+\boxed{c=\bar x}&=\frac1n\sum_{i=1}^n x^{(i)}.
+\end{aligned}
+\]
+La media minimizza dunque l'errore fra tutte le uscite costanti. Il modello completo può ottenere un errore inferiore usando l'ingresso per ricostruire ciascun esempio in modo diverso.
+
+Un piccolo esempio numerico della stessa proprietà usa due target scalari, 0 e 2. La loss media di un'uscita costante \(c\) è
+\[
+\frac{c^2+(2-c)^2}{2}
+=c^2-2c+2=(c-1)^2+1.
+\]
+Il valore migliore è \(c=1\), con errore medio 1. Ricostruire rispettivamente 0 e 2 produce invece errore zero. La media è la migliore scelta costante, ma perde la differenza fra i due esempi.
+
+\begin{quote}
+\textbf{Precisazione sui due comportamenti, slide 20-21 e spiegazione orale.} Identità e collasso vengono presentati insieme come problemi della rappresentazione. L'identità conserva anche dettagli che il vincolo dovrebbe costringere a selezionare. Il collasso elimina differenze fra gli esempi. Una bassa loss di training e una codifica utile vanno quindi controllate come aspetti distinti.
+\end{quote}
+
+\subsection{Undercomplete autoencoder e memorizzazione (slide 22-23)}
+
+Un \textbf{undercomplete autoencoder} impone
+\[
+\boxed{m<d,}
+\]
+cioè un numero di coordinate nel codice inferiore a quello dell'ingresso. È il primo vincolo considerato. Poiché il decoder riceve soltanto il codice, per ricostruire bene deve trovare una descrizione economica delle variazioni presenti nei dati. Con funzioni non lineari si ottiene una generalizzazione del progetto di compressione e ricostruzione della PCA.
+
+La slide 23 mostra però che anche un codice di una sola coordinata può essere usato male su un dataset finito. Il diagramma associa all'esempio \(x^{(i)}\) il codice \(h=i\). Un decoder molto capace può memorizzare come ricostruire ciascun esempio a partire dal suo indice. La rappresentazione distingue gli elementi di training ma non descrive necessariamente le somiglianze che consentirebbero di rappresentare nuovi esempi.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.83\linewidth,keepaspectratio]{figure/ae_slide_23_memorizzazione.png}
+\caption{L'indice del campione come codice scalare memorizzato, nella tabella e nel diagramma della slide 23.}
+\end{figure}
+
+\begin{quote}
+\textbf{Precisazione sul bottleneck, slide 22-23 e spiegazione orale.} Il richiamo orale alla possibilità di considerare un altro strato come codice evidenzia il rischio di attribuire un significato eccessivo al disegno della rete. In un'architettura fissata, tuttavia, la ricostruzione attraversa il bottleneck effettivo. La rete non può spostarlo o aggirarlo arbitrariamente. Il problema illustrato dalla slide 23 è la capacità di memorizzare dati finiti nonostante un codice ridotto. La sola disuguaglianza \(m<d\) non garantisce una rappresentazione utile.
+\end{quote}
+
+\section{Capacità e regolarizzazione (slide 25-26)}\label{ae-regolarizzazione}
+
+Una rete con capacità insufficiente può ricostruire male anche i dati di training. Aumentare la capacità consente trasformazioni più ricche, ma permette anche soluzioni che si limitano alla copia o alla memorizzazione. Il principio presentato nelle slide è fornire capacità sufficiente e \textbf{vincolare il modo in cui viene usata}.
+
+Negli MLP la regolarizzazione L1 o L2 già incontrata agisceva tipicamente sui pesi. Per gli autoencoder di questa lezione l'interesse si sposta sulle proprietà del codice o sulla ricostruzione a partire da ingressi alterati. Una rete può così essere ricca e, contemporaneamente, essere spinta a usare alcune caratteristiche dei dati con maggiore selettività o robustezza.
+
+Le varianti sviluppate sono sparse, denoising e contractive. La prima penalizza le attivazioni del codice, la seconda modifica il problema di ricostruzione introducendo una corruzione dell'ingresso, la terza penalizza la sensibilità del codice a piccole perturbazioni. In ogni caso l'errore di ricostruzione mantiene una pressione a conservare informazione, mentre il vincolo orienta le proprietà della rappresentazione.
+
+\section{Sparse autoencoder e dizionario di caratteristiche (slide 27-29)}\label{ae-sparse}
+
+\subsection{Una penalità L1 sulle attivazioni del codice (slide 27)}
+
+Uno \textbf{sparse autoencoder} aggiunge alla loss di ricostruzione una penalità di sparsità sul codice. La formula della slide 27 è \(L_{\mathrm{SAE}}=D(x,g(f(x)))+\lambda|h|\). Interpretando \(|h|\) come norma L1, secondo la spiegazione orale, per un singolo esempio si scrive
+\[
+\boxed{L_{\mathrm{SAE}}(x)
+=D\!\left(x,g_\phi(f_\theta(x))\right)
++\lambda\lVert f_\theta(x)\rVert_1,\qquad
+\lVert h\rVert_1=\sum_{j=1}^m|h_j|.}
+\]
+\(\lambda\geq0\) è un iperparametro che pesa il vincolo. La penalità viene calcolata sulle attivazioni \(h=f_\theta(x)\) e quindi dipende dal campione. Nel training si media la loss sugli esempi e il gradiente attraversa anche il termine di regolarizzazione.
+
+La norma L1 incoraggia un codice con molte attivazioni nulle o piccole. Il numero di coordinate disponibili può anche superare quello dell'ingresso, cioè \(m>d\). Si parla allora di rappresentazione \textbf{overcomplete}. Molte coordinate disponibili offrono un dizionario ampio, mentre il vincolo di sparsità incoraggia a usarne poche per ciascun ingresso.
+
+\begin{quote}
+\textbf{Nota sulla slide 27.} L'espressione «without the risk of learning the identity function» presenta il vantaggio perseguito dalla penalità. La sparsità è una pressione dell'obiettivo e la sua efficacia dipende anche da \(\lambda\), dalla capacità e dall'addestramento. La sola presenza di un termine L1 non costituisce una garanzia assoluta sulla rappresentazione appresa.
+\end{quote}
+
+\subsection{Che cosa penalizza la norma L1 (slide 27, spiegazione orale)}
+
+Per leggere il termine aggiunto, consideriamo il codice \(h=(2,-1,0)^\top\). Si ha
+\[
+\lVert h\rVert_1=|2|+|-1|+|0|=3.
+\]
+Se l'errore di ricostruzione vale \(D=0.02\) e \(\lambda=0.1\), la loss totale è
+\[
+L_{\mathrm{SAE}}=0.02+0.1\cdot3=0.32.
+\]
+Il termine misura le ampiezze delle attivazioni. Il codice \((0.2,-0.1,0)^\top\) ha ancora due componenti non nulle, ma norma L1 pari a 0.3. Il numero di componenti non nulle è una quantità diversa.
+
+\begin{quote}
+\textbf{Precisazione sulla derivata L1 nella spiegazione della slide 27.} Il passaggio orale descrive la derivata come un conteggio degli elementi non nulli e come 1 per un elemento attivo. Per la penalità effettivamente scritta,
+\[
+\frac{\partial |h_j|}{\partial h_j}
+=\begin{cases}1&h_j>0,\\-1&h_j<0.\end{cases}
+\]
+In zero si considera un sottogradiente nell'intervallo \([-1,1]\). Per attivazioni non negative il ramo positivo spiega l'intuizione del contributo pari a 1. Il conteggio degli elementi non nulli è invece \(\lVert h\rVert_0\). La norma L1 favorisce la sparsità attraverso la penalizzazione delle ampiezze e non coincide con quel conteggio.
+\end{quote}
+
+\subsection{Un dizionario appreso e il problema delle relazioni spaziali (slide 28-29)}
+
+L'interpretazione intuitiva è quella di un \textbf{dizionario di caratteristiche ricorrenti}. Se il dataset contiene spesso alberi, automobili o persone, alcune componenti possono diventare utili per ricostruire quei contenuti. Per descrivere un'immagine si attiva una parte ridotta del dizionario disponibile. La coordinata non riceve però automaticamente il nome umano di un oggetto, perché il training usa la ricostruzione e il vincolo di sparsità.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.32\linewidth,keepaspectratio]{figure/ae_slide_28_esempio.png}
+\caption{L'immagine della slide 28 motiva una descrizione composta da pochi contenuti ricorrenti.}
+\end{figure}
+
+Un modo intuitivo per osservare il ruolo di una componente è modificarla o azzerarla e confrontare la ricostruzione. Se cambia un aspetto dell'immagine, quella componente contribuisce a rappresentarlo. Questo confronto non implica che ogni coordinata abbia un significato isolato e perfettamente interpretabile.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.73\linewidth,keepaspectratio]{figure/ae_slide_29_dizionario.png}
+\caption{Codice sparso e dizionario illustrativo di concetti nella slide 29. Le componenti del codice non sono etichette fornite durante l'addestramento.}
+\end{figure}
+
+La spiegazione orale richiama un limite di una descrizione che indichi soltanto la presenza di persona, automobile e albero. Le tre presenze non specificano dove gli oggetti si trovino né come siano disposti fra loro. Una ricostruzione può conservare quei contenuti in una disposizione inattesa. La codifica deve conservare anche le informazioni spaziali necessarie a ricostruire l'esempio, nei limiti della capacità e del vincolo assegnati.
+
+La sparsità può produrre feature utilizzabili in un compito successivo, come la classificazione, ma non impone automaticamente il completo disaccoppiamento dei fattori di variazione. Il termine aggiunto alla loss specifica una proprietà desiderata delle attivazioni.
+
+\section{Denoising autoencoder e struttura del manifold (slide 30-31)}\label{ae-denoising}
+
+\subsection{Ingresso corrotto e target pulito (slide 30)}
+
+Nel percorso introduttivo si parte dallo schema undercomplete e si aggiunge un ulteriore vincolo al compito. Il bottleneck comprime la rappresentazione, mentre la corruzione richiede di recuperare strutture che resistano alle perturbazioni.
+
+Un \textbf{denoising autoencoder}, o DAE, riceve una versione corrotta dell'esempio e tenta di ricostruire quello originale. Manteniamo la notazione della slide 30, usando \(\widehat x\) per l'ingresso corrotto e \(r\) per la ricostruzione. La catena è
+\[
+x\ \xrightarrow{\ \text{corruzione}\ }\ \widehat x
+\ \xrightarrow{\ f_\theta\ }\ h
+\ \xrightarrow{\ g_\phi\ }\ r.
+\]
+La loss confronta \(r\) con il dato pulito \(x\),
+\[
+\boxed{L_{\mathrm{DAE}}(x,\widehat x)
+=D\!\left(x,g_\phi(f_\theta(\widehat x))\right).}
+\]
+L'identità applicata all'ingresso del modello restituirebbe \(\widehat x\) e copierebbe anche la corruzione. Per diminuire l'errore rispetto a \(x\), la rete deve utilizzare regolarità che consentano di recuperare l'informazione alterata.
+
+L'esempio della slide aggiunge rumore gaussiano bianco. Con \(x\in\mathbb R^d\),
+\[
+\begin{aligned}
+\varepsilon&\sim\mathcal N(0,\sigma^2I_d),\\
+\widehat x&=x+\varepsilon,\\
+\widehat x\mid x&\sim\mathcal N(x,\sigma^2I_d).
+\end{aligned}
+\]
+\(\sigma\) regola l'ampiezza del rumore, mentre \(I_d\) ha dimensione \(d\times d\). La covarianza diagonale descrive perturbazioni delle coordinate senza correlazioni incrociate nel modello di rumore usato. La slide menziona anche una corruzione tramite dropout, in cui alcune componenti vengono rimosse. Il target resta la versione pulita.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.73\linewidth,keepaspectratio]{figure/ae_slide_30_denoising.png}
+\caption{Dall'ingresso corrotto alla ricostruzione di una cifra, nel diagramma della slide 30.}
+\end{figure}
+
+\begin{quote}
+\textbf{Nota sulla notazione del diagramma, slide 30.} La formula della loss usa correttamente \(f(\widehat x)\). Sotto la rete resta l'etichetta generica \(h=f(x)\) del disegno di base. Nel denoising l'encoder riceve il dato corrotto e il codice della catena illustrata è quindi \(h=f_\theta(\widehat x)\).
+\end{quote}
+
+La corruzione va considerata anche nell'obiettivo di training. Esplicitando la media sui campioni di rumore si può scrivere
+\[
+\mathcal L_{\mathrm{DAE}}
+=\frac1n\sum_{i=1}^n
+\mathbb E_{\varepsilon}\!\left[
+D\!\left(x^{(i)},g_\phi(f_\theta(x^{(i)}+\varepsilon))\right)\right].
+\]
+Questa scrittura rende esplicito il campionamento descritto nella lezione. La stessa immagine può essere presentata con corruzioni diverse. Il modello viene così spinto a conservare caratteristiche che permettano di ricostruirla al variare della perturbazione.
+
+\subsection{Un calcolo della loss con quattro coordinate (slide 30)}
+
+Un esempio numerico della formula usa il dato pulito
+\[
+x=(1,0,1,0)^\top
+\]
+e la perturbazione \(\varepsilon=(-0.2,0.1,-0.1,0.2)^\top\). L'ingresso del modello è quindi
+\[
+\widehat x=(0.8,0.1,0.9,0.2)^\top.
+\]
+Se la rete si limita a copiarlo, l'errore rispetto al target pulito è
+\[
+D(x,\widehat x)
+=\frac{0.2^2+(-0.1)^2+0.1^2+(-0.2)^2}{4}=0.025.
+\]
+Supponiamo invece che produca \(r=(0.9,0.05,0.95,0.1)^\top\). Si ottiene
+\[
+D(x,r)
+=\frac{0.1^2+(-0.05)^2+0.05^2+(-0.1)^2}{4}
+=0.00625.
+\]
+Il secondo risultato ha loss inferiore perché è più vicino al dato pulito. I valori sono scelti per leggere il ruolo dei due ingressi della loss. Il target non viene sostituito dal vettore rumoroso.
+
+\subsection{Ricostruire una cifra e apprendere un campo di correzione (slide 31)}
+
+Nell'esempio delle cifre, una parte alterata di un 2 può essere ricostruita usando regolarità che ne descrivono la forma. Per completare un tratto mancante occorre utilizzare l'organizzazione dell'intera cifra. Il compito di denoising spinge quindi la rete a rappresentare strutture condivise fra molti esempi.
+
+La slide 31 esprime questa intuizione con una curva rossa e un insieme di frecce verdi. La curva rappresenta la struttura dei dati, mentre i punti perturbati si trovano nelle sue vicinanze. L'autoencoder impara un'operazione di ricostruzione che li riporta verso regioni plausibili.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.60\linewidth,keepaspectratio]{figure/ae_slide_31_campo.png}
+\caption{Il campo di correzione illustrato nella slide 31, con perturbazioni intorno alla curva dei dati.}
+\end{figure}
+
+Per esplicitare il significato geometrico della figura, poniamo
+\[
+R(u)=g_\phi(f_\theta(u)),\qquad
+v(u)=R(u)-u.
+\]
+\(v(u)\) ha la stessa dimensione di \(u\) e descrive lo spostamento dall'ingresso alla ricostruzione. La rete apprende questo comportamento di correzione attraverso gli esempi puliti e corrotti. Nel disegno, la geometria della curva viene descritta implicitamente dal comportamento delle frecce vicine, senza scriverne un'equazione esplicita.
+
+L'interpretazione riguarda il comportamento appreso intorno ai dati e alle perturbazioni viste durante l'addestramento. La ricostruzione di un punto lontano da quelle regioni dipende dal modello. Il disegno della slide presenta il principio geometrico, mentre il training effettivo determina quanto bene venga realizzato.
+
+\subsection{Il denoising e il collasso verso la media (slide 30-31, chiarimento orale finale)}
+
+La domanda conclusiva della lezione torna sulla possibilità di collasso. Anche con ingressi rumorosi il decoder può, in linea di principio, ignorare il codice e restituire una costante. Fra queste soluzioni, la media dei target puliti resta quella che minimizza l'errore quadratico, come nella sezione~\ref{ae-collasso}. Una soluzione che sfrutti l'ingresso per distinguere i campioni può però ricostruirli meglio.
+
+\begin{quote}
+\textbf{Precisazione sul chiarimento orale finale.} Nella risposta viene prima riconosciuta la possibilità teorica di collasso, poi si suggerisce che la media degli ingressi rumorosi sia lontana da quella pulita. Con il rumore gaussiano a media zero della slide 30 vale invece
+\[
+\mathbb E[\widehat x]=\mathbb E[x+\varepsilon]
+=\mathbb E[x]+\mathbb E[\varepsilon]=\mathbb E[x].
+\]
+Le medie empiriche su un numero finito di campioni possono differire, ma questo non impedisce matematicamente una ricostruzione costante. Il denoising rende la copia del dato rumoroso inadeguata al target pulito e può favorire una rappresentazione robusta. La sua efficacia va distinta da una garanzia assoluta contro il collasso.
+\end{quote}
+
+\Needspace{12\baselineskip}
+\section{Rilevamento delle anomalie tramite ricostruzione (slide 32)}\label{ae-anomalie}
+
+\subsection{Apprendere il comportamento normale e misurare lo scarto (slide 32)}
+
+Un uso del denoising autoencoder è l'\textbf{anomaly detection}. Il modello viene addestrato su esempi considerati normali e sulle loro versioni corrotte. Apprende così strutture ricorrenti dei dati normali. Quando arriva un nuovo campione, lo si confronta con la sua ricostruzione. Uno scarto elevato può segnalare che quel campione si discosta da ciò che il modello ha imparato a rappresentare.
+
+Per mantenere distinta la ricostruzione dalla corruzione usata nel training, scriviamo
+\[
+r(x)=g_\phi(f_\theta(x)),\qquad
+\boxed{e(x)=\lVert x-r(x)\rVert_2^2.}
+\]
+\(e(x)\) è uno score scalare. Nella slide 32 la stessa idea è scritta come \(\lVert x-\widehat x\rVert^2\), dove \(\widehat x\) indica la ricostruzione. Qui si usa \(r(x)\), perché nelle slide 30-31 \(\widehat x\) era l'ingresso corrotto. L'eventuale divisione per \(d\) converte lo score nella MSE media usata sopra e ne cambia la scala.
+
+La regola di segnalare score elevati può essere esplicitata mediante una soglia \(\tau\),
+\[
+e(x)>\tau\quad\Longrightarrow\quad\text{campione segnalato come possibile anomalia}.
+\]
+La soglia deve riferirsi alla scala dell'errore adottata e al comportamento su dati separati usati per valutarlo. La slide presenta il principio del rilevamento tramite ricostruzione e non sviluppa un algoritmo specifico di selezione della soglia.
+
+\subsection{Cifre, difetti industriali e serie temporali (slide 32, esempi orali)}
+
+Il primo esempio orale riprende una rete addestrata sulle cifre. Se riceve l'immagine di un'automobile, l'intuizione è che la ricostruzione venga orientata verso le strutture apprese dalle cifre e si discosti molto dall'immagine originale. L'errore elevato può quindi segnalare un dato fuori distribuzione. Il caso serve a visualizzare il criterio, mentre l'uscita effettiva per un ingresso così diverso dipende dal modello addestrato.
+
+Nell'esempio industriale si addestra il modello con immagini di prodotti integri, come piastrelle ceramiche. Una crepa altera una struttura che ricorre normalmente nei prodotti sani. Se la ricostruzione riproduce la superficie normale e perde la crepa, il confronto con l'immagine di ingresso evidenzia il difetto.
+
+Lo stesso principio si applica alle \textbf{serie temporali}. Un sensore di un motore registra il comportamento normale e le vibrazioni associate a un guasto possono modificare la sequenza. Se il modello ricostruisce soprattutto l'andamento normale, lo scarto fra sequenza osservata e ricostruita aiuta a localizzare l'alterazione. La rappresentazione dell'ingresso cambia rispetto all'immagine, mentre restano codifica, ricostruzione e confronto.
+
+La spiegazione menziona anche la possibilità di usare funzioni di codifica più ricche o informazioni aggiuntive, come una descrizione testuale o un segnale acustico. Sono estensioni dell'esempio applicativo. La loss e l'architettura multimodale specifiche non vengono sviluppate.
+
+\begin{quote}
+\textbf{Precisazione sul criterio della slide 32.} Un'alta ricostruzione errata è un possibile indizio di anomalia. Un modello molto capace può ricostruire anche dettagli anomali, mentre un esempio normale difficile può avere errore elevato. La distinzione va valutata sui dati del problema. Il confronto con il manifold è l'intuizione del metodo e non assicura da solo la separazione di tutti gli esempi normali e anomali.
+\end{quote}
+
+\Needspace{12\baselineskip}
+\section{Contractive autoencoder e sensibilità del codice (slide 33-35)}\label{ae-contractive}
+
+\subsection{Penalizzare quanto cambia la rappresentazione (slide 33)}
+
+Un \textbf{contractive autoencoder}, o CAE, costruisce il codice in modo che piccole perturbazioni dell'ingresso producano variazioni contenute della rappresentazione. L'errore di ricostruzione continua a richiedere informazione sufficiente per recuperare il dato. Il termine aggiunto penalizza invece quanto il codice è sensibile all'ingresso.
+
+Nella slide 33 compare
+\[
+L_{\mathrm{CAE}}=D(x,g(f(x)))+
+\lambda\left\lVert\frac{\partial f(x)}{\partial x}\right\rVert^2.
+\]
+Per \(f_\theta\colon\mathbb R^d\to\mathbb R^m\), la derivata rispetto al vettore di ingresso è la \textbf{matrice Jacobiana},
+\[
+J_f(x)=\frac{\partial f_\theta(x)}{\partial x}\in\mathbb R^{m\times d},
+\qquad [J_f(x)]_{jk}=\frac{\partial f_{\theta,j}(x)}{\partial x_k}.
+\]
+Una riga descrive come una componente del codice risponde alle coordinate dell'ingresso. Una colonna raccoglie le risposte del codice a una specifica coordinata di ingresso. Esplicitando la norma quadratica del Jacobiano come norma di Frobenius,
+\[
+\boxed{L_{\mathrm{CAE}}(x)
+=D\!\left(x,g_\phi(f_\theta(x))\right)
++\lambda\lVert J_f(x)\rVert_F^2,}
+\]
+\[
+\lVert J_f(x)\rVert_F^2
+=\sum_{j=1}^m\sum_{k=1}^d
+\left(\frac{\partial f_{\theta,j}(x)}{\partial x_k}\right)^2.
+\]
+La formula rende esplicite le forme degli oggetti sottintese nella notazione della slide. La penalità agisce sulle derivate del codice rispetto ai dati. Non è una norma dei soli parametri della rete.
+
+La spiegazione orale richiama il significato della derivata come misura di quanto cambia una quantità quando ne cambia un'altra. Per una perturbazione piccola \(\delta x\), la corrispondente esplicitazione locale è
+\[
+\begin{aligned}
+f_\theta(x+\delta x)&\simeq f_\theta(x)+J_f(x)\delta x,\\
+\delta h&\simeq J_f(x)\delta x.
+\end{aligned}
+\]
+Se le derivate sono piccole, piccole variazioni di ingresso producono variazioni contenute del codice. Questo è il comportamento che il termine contractive incoraggia.
+
+\subsection{Il compromesso con la ricostruzione (slide 33, esempio orale)}
+
+Una penalità molto forte potrebbe favorire un encoder quasi costante. L'errore di ricostruzione si oppone a questa soluzione, perché codici uguali non consentono a un decoder deterministico di distinguere ingressi diversi. \(\lambda\) controlla il compromesso fra stabilità e informazione conservata.
+
+L'esempio orale usa una cifra 2 leggermente ruotata. Una rotazione di uno o due gradi può modificare poco il contenuto utile e si desidera una rappresentazione stabile. Una rotazione di novanta gradi modifica molto l'immagine da ricostruire e può richiedere un codice diverso. L'entità della trasformazione e il suo effetto sui dati contano nel compromesso.
+
+Per un esempio numerico della penalità, scegliamo un encoder lineare con due ingressi e due componenti del codice,
+\[
+f(x)=Ax,\qquad
+A=\begin{bmatrix}0.5&0\\0&0.1\end{bmatrix}.
+\]
+Il Jacobiano è \(J_f=A\), quindi
+\[
+\lVert J_f\rVert_F^2=0.5^2+0.1^2=0.26.
+\]
+Con \(x=(2,1)^\top\) si ottiene \(h=(1,0.1)^\top\). Se \(\delta x=(0,0.1)^\top\),
+\[
+\delta h=A\delta x=(0,0.01)^\top.
+\]
+Una perturbazione \((0.1,0)^\top\) produce invece \((0.05,0)^\top\). Lo stesso encoder ha sensibilità diverse lungo le due direzioni. Supponendo un termine di ricostruzione pari a 0.02 e \(\lambda=0.1\), la loss completa vale
+\[
+L_{\mathrm{CAE}}=0.02+0.1\cdot0.26=0.046.
+\]
+I valori esplicitano la lettura della formula della slide 33 e non descrivono un addestramento sperimentale.
+
+\subsection{Direzioni tangenti e perturbazioni fuori dalla struttura dei dati (slide 34-35)}
+
+La slide 34 mostra una curva tratteggiata con esempi di cifre e due famiglie di direzioni. Le linee rosse indicano variazioni lungo le quali il codice deve conservare sensibilità per ricostruire differenze presenti nei dati. Le linee blu indicano perturbazioni rispetto alle quali la rappresentazione può essere più stabile, perché non descrivono variazioni osservate che occorre riprodurre.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.70\linewidth,keepaspectratio]{figure/ae_slide_34_contrazione.png}
+\caption{Direzioni di variazione utili in rosso e perturbazioni da attenuare in blu, dalla slide 34.}
+\end{figure}
+
+Il termine \emph{contractive} richiama il fatto che un piccolo intorno nello spazio di ingresso viene incoraggiato a produrre un intorno più piccolo nello spazio del codice. La ricostruzione mantiene le differenze necessarie lungo la struttura dei dati. In questa lettura, linee e piani tangenti forniscono approssimazioni locali della geometria del manifold.
+
+\begin{quote}
+\textbf{Precisazione sull'interpretazione geometrica, slide 34-35 e spiegazione orale.} I riferimenti a codice «costante», invarianza e sostituzione di curve con linee descrivono intuitivamente la stabilità locale desiderata. Una penalità finita sul Jacobiano incoraggia sensibilità ridotta, senza imporre che il codice sia identico su ogni intorno o che il manifold diventi letteralmente un piano. Il compromesso con la ricostruzione conserva le variazioni necessarie. Anche il numero di coordinate del codice resta quello definito dall'architettura.
+\end{quote}
+
+\section{Usare la rappresentazione appresa (slide 36, sviluppi orali)}\label{ae-usi}
+
+\subsection{Clustering, classificazione e ricostruzione}
+
+Dopo l'addestramento, il codice può essere usato in modi diversi. Per confrontare o raggruppare i dati si applica l'encoder e si esegue il clustering sulle rappresentazioni ottenute. Si valuta poi se i gruppi riflettano somiglianze significative per il problema.
+
+Per la classificazione si può collegare un classificatore all'encoder. Il decoder ha fornito il segnale di ricostruzione durante il pre-training e non è necessario per calcolare la classe dal codice. Nell'esempio orale si considera l'impiego di poche etichette, come cinque o dieci esempi per classe, per addestrare un classificatore sulle feature già apprese. Il fine-tuning può adattare la rappresentazione al nuovo compito secondo la configurazione di training scelta.
+
+Quando invece interessa misurare lo scarto dalla struttura normale dei dati, si conserva il decoder e si usa la ricostruzione come nella sezione~\ref{ae-anomalie}. La scelta delle parti da utilizzare dipende quindi dall'uscita richiesta dal compito successivo.
+
+L'addestramento usa gli stessi ingredienti delle reti già studiate, cioè funzioni parametrizzate, una loss e aggiornamenti tramite gradiente. Il vincolo sul codice o sull'ingresso rende specifico il problema di apprendimento della rappresentazione.
+
+\begin{quote}
+\textbf{Precisazione sulla convessità nella spiegazione conclusiva.} L'errore quadratico è convesso rispetto alla ricostruzione considerata come variabile libera. Dopo la composizione \(g_\phi(f_\theta(x))\), la loss di una rete non lineare non è in generale convessa rispetto ai parametri \(\theta\) e \(\phi\). La possibilità di usare backpropagation e discesa del gradiente dipende dalle derivate della composizione e non richiede la convessità dell'intero problema.
+\end{quote}
+
+\subsection{Il passaggio annunciato agli autoencoder variazionali (slide 36)}
+
+Il percorso successivo annunciato riguarda i \textbf{variational autoencoders}, o VAE. Per un autoencoder ordinario, ricostruire un campione fornisce una procedura per codificarlo e decodificarlo. Per generare nuovi campioni in modo controllato occorre anche modellare la distribuzione da cui scegliere i codici.
+
+La slide 36 introduce proprio il passaggio dall'apprendimento della struttura latente alla modellazione della sua distribuzione. La chiusura orale menziona il campionamento, l'inferenza variazionale e la divergenza KL come argomenti della lezione successiva. Qui resta il collegamento fra i due problemi. Le relative formule e derivazioni richiedono i materiali della prosecuzione.
+
+% Stesura diretta da 08 VAE  GAN.pdf e 12-11.txt, lezione del 2026-11-12.
+% La slide numerata 7 compare nelle pagine fisiche 7-13.
+% La lezione arriva all'architettura della slide 26, pagina fisica 32.
+% Le spiegazioni finali su generazione e likelihood provengono dalla trascrizione.
+\chapter{VAE - Autoencoder variazionali}\label{vae-capitolo}
+
+\begin{indiceargomento}
+\item \hyperref[vae-generativi]{Modellare una distribuzione e generare nuovi dati}
+\item \hyperref[vae-latenti]{Variabili osservabili e variabili latenti}
+\item \hyperref[vae-marginale]{Marginalizzazione e modello generativo}
+\item \hyperref[vae-montecarlo]{Approssimazione Monte Carlo e qualità dei campioni}
+\item \hyperref[vae-variazionale]{Una distribuzione approssimata per l'inferenza}
+\item \hyperref[vae-kl]{Valore atteso e divergenza KL}
+\item \hyperref[vae-derivazione]{Derivazione dell'ELBO passo per passo}
+\item \hyperref[vae-bound]{Significato del limite inferiore}
+\item \hyperref[vae-esempio]{Un esempio numerico completo dell'identità}
+\item \hyperref[vae-architettura]{Dall'obiettivo all'architettura del VAE}
+\item \hyperref[vae-encoder]{Encoder e parametri della distribuzione gaussiana}
+\item \hyperref[vae-decoder]{Decoder e termine di ricostruzione}
+\item \hyperref[vae-prior]{Regolarizzazione verso il prior}
+\item \hyperref[vae-utilizzo]{Generare dati e valutare un'osservazione}
+\end{indiceargomento}
+
+\section{Modellare una distribuzione e generare nuovi dati (slide 4-5)}\label{vae-generativi}
+
+\subsection{Dagli esempi osservati a un modello probabilistico (slide 4)}
+
+Un dataset contiene un insieme finito di osservazioni di un fenomeno. Se gli esempi sono immagini, ciascuna immagine \(x\) è un campione proveniente da una distribuzione dei dati \(p_{\mathrm{data}}(x)\). L'obiettivo della \textbf{modellazione generativa} è apprendere un modello parametrizzato \(p_\theta(x)\) che descriva quella distribuzione. I parametri \(\theta\) vengono adattati a partire dagli esempi disponibili.
+
+Per le immagini, il modello dovrebbe attribuire valori elevati a configurazioni plausibili rispetto ai dati di training e valori bassi a configurazioni incoerenti. Si cerca una descrizione della famiglia di immagini, così da poter sintetizzare esempi simili a quelli del dataset e diversi dai singoli esempi già osservati.
+
+\begin{quote}
+\textbf{Probabilità e densità, slide 4 e spiegazione orale.} Nelle formule si usa il simbolo \(p(x)\). Per una variabile discreta indica una probabilità, mentre per una variabile continua indica una densità. Nel secondo caso la probabilità di una regione si ottiene integrando la densità. Il valore della densità in un punto può anche superare 1. L'espressione orale «probabilità di un'immagine» descrive il valore assegnato dal modello, secondo il tipo di osservazione e di distribuzione adottati.
+\end{quote}
+
+\subsection{Campionamento e valutazione di nuovi esempi (slide 4, esempi orali)}
+
+Un primo uso del modello è il \textbf{campionamento}, cioè la generazione di nuove realizzazioni \(x\). Se la distribuzione appresa descrive un dataset di gatti, il campionamento dovrebbe produrre nuove immagini coerenti con quella famiglia. La spiegazione richiama anche la generazione condizionata, come una risposta testuale data una richiesta. In quel caso si considera una distribuzione condizionata, schematicamente \(p(x\mid y)\), dove \(y\) rappresenta l'informazione fornita al modello.
+
+Un secondo uso è valutare quanto una nuova osservazione sia plausibile secondo il modello appreso. Una rete addestrata su una classe normale può essere usata come base di un rilevatore di anomalie o di un classificatore \emph{one-class}. Nell'esempio orale, un'immagine di cane può risultare meno compatibile di un'immagine di gatto con un modello addestrato sui gatti. Il valore assegnato dal modello diventa un possibile indicatore della coerenza con i dati di training.
+
+Questo criterio riprende l'uso degli autoencoder per le anomalie nella sezione~\ref{ae-anomalie}. Qui si cerca anche una descrizione probabilistica dei dati. Il valore di una densità e la probabilità di appartenenza a una classe restano quantità diverse. L'efficacia del criterio su dati normali e anomali va valutata nel problema concreto.
+
+\subsection{Perché introdurre uno spazio più trattabile (slide 5)}
+
+I denoising e i contractive autoencoder aiutano a rappresentare la struttura dei dati e le variazioni vicine al loro manifold. Per generare nuovi esempi occorre anche stabilire da dove estrarre il codice da passare al decoder. Il passaggio successivo è quindi modellare una distribuzione che consenta il campionamento e il collegamento con lo spazio delle osservazioni.
+
+La difficoltà emerge già confrontando una singola grandezza con un'immagine. Nell'analogia orale, l'altezza di un gruppo di persone può essere descritta approssimativamente da una distribuzione normale, per esempio centrata intorno a 1.7 metri. Si sceglie una famiglia di distribuzioni semplice e se ne adattano i parametri. Un'immagine ha invece molti pixel e il loro significato dipende da relazioni fra posizioni, colori e strutture. Anche testo e video hanno molte unità correlate. Una descrizione separata di ogni coordinata non conserva automaticamente queste relazioni.
+
+L'idea è introdurre uno spazio latente nel quale alcune operazioni probabilistiche risultino più semplici, e apprendere il collegamento con i dati originali. Il richiamo alla trasformata di Fourier suggerisce questo modo di affrontare un problema cambiando rappresentazione. Nei VAE il collegamento fra gli spazi viene appreso mediante un modello probabilistico.
+
+\section{Variabili osservabili e variabili latenti (slide 6-7)}\label{vae-latenti}
+
+\subsection{Una variabile che descrive fattori nascosti (slide 6)}
+
+Un \textbf{modello a variabili latenti} collega i dati osservabili \(x\) a una variabile \(z\) che descrive fattori non direttamente osservati. Per esempio, un'immagine di gatto può dipendere da caratteristiche come aspetto, età, posa o razza. L'esempio serve a suggerire fattori che contribuiscono alla realizzazione dell'immagine. Una coordinata latente appresa senza etichette non riceve automaticamente uno di questi significati interpretabili.
+
+Nel modello generativo si procede da \(z\) a \(x\). Prima si estrae una configurazione latente e poi si genera un'osservazione compatibile con quella configurazione. Per ricostruire un dato già osservato si affronta invece la direzione inversa, cercando quali valori di \(z\) siano plausibili dopo aver visto \(x\).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.32\linewidth,keepaspectratio]{figure/vae_slide_06_modello_latente.png}
+\caption{Variabile latente \(z\) e osservazione \(x\) nel diagramma della slide 6. Il nodo ombreggiato rappresenta il dato osservato e \(N\) indica la ripetizione dello schema sulle osservazioni. La notazione dei parametri viene esplicitata nella sezione~\ref{vae-architettura}.}
+\end{figure}
+
+\subsection{L'esempio del meteo (slide 7)}
+
+Nell'esempio meteorologico le osservazioni possono raccogliere temperatura, umidità e velocità del vento. Sono grandezze che si possono misurare e inserire nel vettore \(x\). La loro evoluzione è collegata a fattori fisici ulteriori, come gradienti di pressione nell'atmosfera, profili di temperatura alle diverse altitudini, concentrazione di vapore e densità delle nubi.
+
+Questi fattori costituiscono le variabili latenti \(z\) nell'esempio. Sono considerati non osservati nel problema descritto, anche se possono influenzare le misure disponibili. Il modello cerca di esprimere la distribuzione delle osservazioni attraverso il collegamento con tali fattori.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.48\linewidth,keepaspectratio]{figure/vae_slide_07_meteo.png}
+\caption{Schema del ciclo idrologico usato nella slide 7 per collegare misure osservabili e fattori fisici sottostanti. La slide 7 occupa le pagine fisiche 7-13 del PDF con animazioni successive.}
+\end{figure}
+
+L'introduzione di \(z\) è una scelta di modellazione. Nel VAE le sue coordinate possono avere una distribuzione semplice, mentre una rete apprende come combinarle per descrivere osservazioni complesse. La semplicità riguarda la distribuzione scelta nello spazio latente. La trasformazione verso i dati può essere non lineare e ricca di parametri.
+
+\section{Marginalizzazione e modello generativo (slide 8-9)}\label{vae-marginale}
+
+\subsection{Da una distribuzione congiunta alla distribuzione osservata}
+
+Consideriamo \(x\in\mathbb R^d\) e \(z\in\mathbb R^m\). Il modello introduce un \textbf{prior} \(p(z)\), cioè la distribuzione della variabile latente prima di osservare un particolare \(x\), e una distribuzione condizionata \(p_\theta(x\mid z)\), che descrive come ottenere i dati a partire da \(z\). La distribuzione congiunta è
+\[
+p_\theta(x,z)=p_\theta(x\mid z)\,p(z).
+\]
+Per ottenere la distribuzione del solo \(x\) si eliminano le variabili latenti mediante marginalizzazione. Per \(z\) continuo,
+\[
+\boxed{p_\theta(x)=\int_{\mathbb R^m}p_\theta(x,z)\,dz
+=\int_{\mathbb R^m}p_\theta(x\mid z)\,p(z)\,dz.}
+\]
+La prima uguaglianza è la marginalizzazione della congiunta. La seconda usa la definizione della distribuzione condizionata. Con variabili latenti discrete, l'integrale viene sostituito da una somma sui loro possibili valori.
+
+Per un'osservazione \(x\) fissata, ogni possibile \(z\) contribuisce secondo due fattori. \(p(z)\) indica quanto quel valore latente è plausibile a priori, mentre \(p_\theta(x\mid z)\) indica quanto quel valore rende plausibile l'osservazione. L'integrale raccoglie tutti questi contributi. È il passaggio che consente di descrivere la distribuzione di immagini complesse attraverso una distribuzione latente e una trasformazione appresa.
+
+\subsection{Generare un esempio e valutare un esempio}
+
+La procedura generativa corrispondente contiene due estrazioni,
+\[
+z\sim p(z),\qquad x\sim p_\theta(x\mid z).
+\]
+Generare richiede una realizzazione di \(z\) e una della distribuzione condizionata. Valutare \(p_\theta(x)\) per un dato \(x\), invece, richiede di combinare i contributi di tutti i valori latenti. È qui che compare l'integrale potenzialmente intrattabile.
+
+\begin{quote}
+\textbf{Significato dell'uguaglianza, slide 8-9.} La marginalizzazione è un'identità esatta all'interno del modello. Non assicura che la distribuzione parametrizzata \(p_\theta(x)\) coincida già con la distribuzione reale dei dati. L'addestramento cerca di rendere il modello adatto alle osservazioni disponibili.
+\end{quote}
+
+\section{Approssimazione Monte Carlo e qualità dei campioni (slide 10-12)}\label{vae-montecarlo}
+
+\subsection{L'integrale come valore atteso (slide 10)}
+
+L'integrale della marginalizzazione ha la forma di un valore atteso rispetto al prior,
+\[
+p_\theta(x)=\mathbb E_{z\sim p(z)}\!\left[p_\theta(x\mid z)\right].
+\]
+La \textbf{stima Monte Carlo} sostituisce questo valore atteso con una media su un numero finito \(K\) di estrazioni. Si campionano \(z^{(1)},\ldots,z^{(K)}\) dal prior e si calcola
+\[
+\boxed{\widehat p_{\theta,K}(x)
+=\frac1K\sum_{k=1}^K p_\theta\!\left(x\mid z^{(k)}\right),
+\qquad z^{(k)}\sim p(z).}
+\]
+L'osservazione \(x\) resta fissata. A cambiare fra i termini della somma è il valore latente. Per campioni indipendenti estratti dalla distribuzione indicata, la media ha in aspettativa il valore dell'integrale. Una singola realizzazione con pochi campioni può però essere poco accurata.
+
+La spiegazione orale usa l'analogia dell'area sotto una curva e dei contributi raccolti in diversi punti. Un secondo esempio riguarda il conteggio degli alberi di una foresta. Si possono esaminare aree scelte casualmente, stimare il numero medio di alberi per area campionata e riportarlo alla superficie complessiva. Il fattore di scala dipende dall'area delle porzioni esaminate. L'analogia serve a mostrare come una quantità grande possa essere stimata attraverso un insieme limitato di osservazioni.
+
+\subsection{Un esempio numerico della media Monte Carlo (slide 10)}
+
+Per esplicitare il calcolo con pochi numeri, consideriamo una variabile latente discreta \(z\in\{0,1\}\), con
+\[
+p(z=0)=p(z=1)=0.5.
+\]
+Per una particolare osservazione discreta \(x=1\), supponiamo
+\[
+p_\theta(x=1\mid z=0)=0.2,\qquad
+p_\theta(x=1\mid z=1)=0.8.
+\]
+La marginale esatta è
+\[
+p_\theta(x=1)=0.5\cdot0.2+0.5\cdot0.8=0.5.
+\]
+Una possibile sequenza di quattro estrazioni dal prior è \((0,1,1,1)\). La stima ottenuta da quella sequenza è
+\[
+\widehat p_{\theta,4}(x=1)
+=\frac{0.2+0.8+0.8+0.8}{4}=0.65.
+\]
+La sequenza \((0,1,0,1)\) darebbe invece 0.5. I numeri sono scelti per illustrare la formula della slide. Mostrano perché una media casuale su pochi termini può variare, pur stimando la stessa quantità.
+
+\subsection{Perché il prior può produrre molti campioni poco informativi (slide 11-12)}
+
+Nello spazio latente di un'immagine complessa molti valori di \(z\) possono rendere una particolare immagine \(x\) molto poco plausibile. Campionare ripetutamente dal prior può quindi richiedere molte estrazioni prima di incontrare configurazioni che contribuiscano in modo sostanziale all'integrale per quell'immagine.
+
+Il problema ha due aspetti. Conta quanti campioni si usano e conta quanto la distribuzione da cui si campiona concentri le estrazioni in regioni informative per l'osservazione. L'idea sviluppata nelle slide successive è sfruttare \(x\) per individuare valori latenti plausibili dopo averlo osservato.
+
+\begin{quote}
+\textbf{Precisazione sul campionamento, slide 10-12 e spiegazione orale.} Le descrizioni di estrazioni «uniformi da meno infinito a più infinito» sono un'immagine intuitiva del campionamento disperso. Una distribuzione uniforme su tutta \(\mathbb R\) non è normalizzabile. Nella formula della slide 10 i campioni provengono dal prior \(p(z)\), che deve essere una distribuzione normalizzata. Non è richiesto che i campioni siano equidistanti o che riempiano uniformemente lo spazio.
+\end{quote}
+
+\section{Una distribuzione approssimata per l'inferenza (slide 13-14)}\label{vae-variazionale}
+
+\subsection{Dal prior al posterior}
+
+Il prior \(p(z)\) descrive la variabile latente prima di usare un'osservazione specifica. Dopo aver visto \(x\), interessa invece la distribuzione
+\[
+p_\theta(z\mid x),
+\]
+chiamata \textbf{posterior}. Indica quali valori latenti sono plausibili alla luce di quel dato. Nel caso del meteo, le misure osservate forniscono informazione sui fattori fisici che potrebbero averle prodotte. Nel caso di un'immagine, le strutture visibili forniscono informazione sulle configurazioni latenti compatibili.
+
+Il posterior esatto può essere difficile da valutare perché contiene la marginale \(p_\theta(x)\). L'\textbf{inferenza variazionale} introduce una distribuzione più trattabile \(q_\phi(z\mid x)\) che cerchi di approssimarlo. Nelle slide è chiamata anche \emph{proposal distribution} o posterior approssimato. \(\phi\) indica i parametri che controllano questa approssimazione.
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.25\linewidth}>{\raggedright\arraybackslash}p{.67\linewidth}@{}}
+\toprule
+Distribuzione & Significato \\
+\midrule
+\endhead
+\(p(z)\) & Prior della variabile latente, scelto nel modello prima di considerare un particolare dato. \\
+\(p_\theta(x\mid z)\) & Distribuzione generativa delle osservazioni condizionata al valore latente. \\
+\(p_\theta(z\mid x)\) & Posterior esatto del modello, ottenuto dopo aver osservato \(x\). \\
+\(q_\phi(z\mid x)\) & Posterior approssimato, costruito per rendere trattabile l'inferenza. \\
+\(p_\theta(x)\) & Marginale del modello, ottenuta integrando i valori latenti. \\
+\bottomrule
+\end{longtable}
+
+Il termine «posterior esatto» riguarda il posterior del modello parametrizzato. La corrispondenza del modello con il fenomeno reale è un ulteriore obiettivo dell'apprendimento. Tenere distinti questi ruoli permette di seguire la derivazione senza confondere \(p_\theta(z\mid x)\) con \(p(z)\).
+
+\subsection{L'obiettivo variazionale e la scelta della famiglia}
+
+L'obiettivo iniziale delle slide è scegliere \(q\) in modo che la divergenza dal posterior esatto sia piccola,
+\[
+\boxed{q^*(z\mid x)=\operatorname*{arg\,min}_{q}
+D_{\mathrm{KL}}\!\left[q(z\mid x)\,\Vert\,p_\theta(z\mid x)\right].}
+\]
+Nel VAE questa scelta viene parametrizzata mediante una rete. La famiglia di distribuzioni è fissata nel progetto e la rete ne produce i parametri in funzione dell'ingresso. La famiglia gaussiana usata più avanti è un esempio di questa scelta.
+
+\begin{quote}
+\textbf{Famiglia e regione di campionamento, slide 13-14 e 23-25.} La scelta di una famiglia trattabile precede l'apprendimento dei suoi parametri. Nel caso gaussiano, media e varianza controllano la concentrazione dei campioni. Il supporto resta tutto lo spazio latente e non diventa un intervallo con estremi appresi. Questo chiarisce il rapporto fra i parametri di \(q\) e le regioni da cui vengono estratti i valori latenti.
+\end{quote}
+
+\begin{quote}
+\textbf{Il ruolo della distribuzione di campionamento, slide 10 e 13.} La media di \(p_\theta(x\mid z)\) scritta nella slide 10 usa estrazioni dal prior. Cambiare la distribuzione di estrazione richiederebbe di compensarne il diverso peso per continuare a stimare direttamente la medesima marginale. La derivazione sviluppata qui utilizza \(q_\phi\) per costruire l'ELBO, un obiettivo collegato alla log-marginale.
+\end{quote}
+
+\section{Valore atteso e divergenza KL (slide 15)}\label{vae-kl}
+
+\subsection{Che cosa significa la media rispetto a una distribuzione}
+
+Il simbolo \(\mathbb E\) indica un \textbf{valore atteso}. Se \(a(z)\) è una funzione della variabile latente, la notazione
+\[
+\mathbb E_{z\sim q(z\mid x)}[a(z)]
+=\int q(z\mid x)\,a(z)\,dz
+\]
+descrive la media dei valori di \(a\) pesata dalla distribuzione \(q(z\mid x)\). L'osservazione \(x\) è fissata. Nei casi discreti si usa una somma sui possibili \(z\).
+
+Per esempio, se \(q(z=0\mid x)=0.4\), \(q(z=1\mid x)=0.6\), \(a(0)=2\) e \(a(1)=5\), allora
+\[
+\mathbb E_q[a(z)]=0.4\cdot2+0.6\cdot5=3.8.
+\]
+Il valore atteso è una media della funzione indicata nelle parentesi. La distribuzione scritta sotto \(\mathbb E\) stabilisce con quali pesi vengono considerati i valori.
+
+Due proprietà spiegano i passaggi successivi. La media di una somma è la somma delle medie e la media di una costante è la costante stessa. Per \(c\) indipendente da \(z\),
+\[
+\begin{aligned}
+\mathbb E_q[a(z)+b(z)]&=\mathbb E_q[a(z)]+\mathbb E_q[b(z)],\\
+\mathbb E_q[c]&=c\int q(z\mid x)\,dz=c.
+\end{aligned}
+\]
+
+\subsection{La KL confronta due distribuzioni}
+
+La \textbf{divergenza di Kullback--Leibler} misura una discrepanza fra due distribuzioni. Per confrontare il posterior approssimato \(q(z\mid x)\) con quello esatto \(p_\theta(z\mid x)\),
+\[
+\boxed{D_{\mathrm{KL}}[q\Vert p_\theta(\cdot\mid x)]
+=\mathbb E_{z\sim q(z\mid x)}
+\!\left[\log q(z\mid x)-\log p_\theta(z\mid x)\right].}
+\]
+Equivalentemente, la differenza di logaritmi può essere scritta come logaritmo del rapporto. La media è calcolata rispetto alla prima distribuzione, \(q\). Negli esempi numerici del capitolo si usano logaritmi naturali.
+
+La proprietà fondamentale per la derivazione è
+\[
+D_{\mathrm{KL}}[q\Vert p]\geq0,
+\]
+con valore zero quando le distribuzioni coincidono quasi ovunque. Una divergenza piccola indica quindi una buona corrispondenza nel senso del confronto scelto.
+
+\begin{quote}
+\textbf{Precisazione sul paragone con la MSE nella spiegazione orale.} La KL viene introdotta come un modo per confrontare distribuzioni, analogamente al ruolo dell'errore quadratico per due vettori. La KL non è però una distanza simmetrica. La nonnegatività è una proprietà della media pesata complessiva, mentre un singolo logaritmo del rapporto può essere negativo. Se la prima distribuzione attribuisce massa a una regione dove la seconda ha densità nulla, la divergenza può anche essere infinita. Nei passaggi seguenti si considerano i casi in cui le espressioni siano definite.
+\end{quote}
+
+\section{Derivazione dell'ELBO passo per passo (slide 15-17)}\label{vae-derivazione}
+
+\subsection{Applicare la regola di Bayes (slide 15)}
+
+Partiamo dalla divergenza fra il posterior approssimato e quello esatto. Per un \(x\) fissato con \(p_\theta(x)>0\), la regola di Bayes dà
+\[
+\boxed{p_\theta(z\mid x)
+=\frac{p_\theta(x,z)}{p_\theta(x)}
+=\frac{p_\theta(x\mid z)p(z)}{p_\theta(x)}.}
+\]
+Nel numeratore si usa la fattorizzazione della distribuzione congiunta. Il denominatore normalizza il posterior rispetto ai valori latenti. È proprio la marginale difficile da calcolare, da cui nasce il problema dell'ottimizzazione diretta della KL iniziale.
+
+Per rendere leggibili i passaggi, indichiamo temporaneamente con \(\mathbb E_q\) l'aspettativa rispetto a \(z\sim q_\phi(z\mid x)\). La distribuzione e il dato a cui si riferisce restano gli stessi lungo la derivazione.
+
+\subsection{Espandere i logaritmi e separare la costante}
+
+Sostituendo Bayes nella definizione della divergenza,
+\[
+\begin{aligned}
+D_{\mathrm{KL}}[q_\phi\Vert p_\theta(\cdot\mid x)]
+&=\mathbb E_q[\log q_\phi(z\mid x)-\log p_\theta(z\mid x)]\\
+&=\mathbb E_q\!\left[\log q_\phi(z\mid x)
+-\log\frac{p_\theta(x\mid z)p(z)}{p_\theta(x)}\right].
+\end{aligned}
+\]
+Si usano ora le proprietà \(\log(ab)=\log a+\log b\) e \(\log(a/b)=\log a-\log b\). Il segno meno davanti al logaritmo cambia i segni dei suoi termini,
+\[
+\begin{aligned}
+D_{\mathrm{KL}}[q_\phi\Vert p_\theta(\cdot\mid x)]
+&=\mathbb E_q\bigl[\log q_\phi(z\mid x)-\log p_\theta(x\mid z)\\
+&\hspace{25mm}-\log p(z)+\log p_\theta(x)\bigr].
+\end{aligned}
+\]
+\(\log p_\theta(x)\) dipende dal dato \(x\) e dai parametri del modello, ma non da \(z\). Per ogni estrazione latente ha lo stesso valore. La sua aspettativa è quindi
+\[
+\mathbb E_q[\log p_\theta(x)]
+=\log p_\theta(x)\int q_\phi(z\mid x)\,dz
+=\log p_\theta(x).
+\]
+Questo è il motivo per cui il termine può essere portato fuori dalle parentesi dell'aspettativa.
+
+\subsection{Riconoscere la seconda divergenza (slide 15-16)}
+
+Per linearità del valore atteso si raggruppano \(\log q_\phi(z\mid x)\) e \(-\log p(z)\), lasciando separato il termine che coinvolge la ricostruzione,
+\[
+\begin{aligned}
+D_{\mathrm{KL}}[q_\phi\Vert p_\theta(\cdot\mid x)]
+&=\mathbb E_q[\log q_\phi(z\mid x)-\log p(z)]\\
+&\quad-\mathbb E_q[\log p_\theta(x\mid z)]+\log p_\theta(x).
+\end{aligned}
+\]
+La prima aspettativa è una nuova divergenza KL. Questa volta il confronto è fra il posterior approssimato e il prior,
+\[
+\mathbb E_q[\log q_\phi(z\mid x)-\log p(z)]
+=D_{\mathrm{KL}}[q_\phi(z\mid x)\Vert p(z)].
+\]
+Si ottiene così
+\[
+\begin{aligned}
+D_{\mathrm{KL}}[q_\phi(z\mid x)\Vert p_\theta(z\mid x)]
+&=D_{\mathrm{KL}}[q_\phi(z\mid x)\Vert p(z)]\\
+&\quad-\mathbb E_q[\log p_\theta(x\mid z)]+\log p_\theta(x).
+\end{aligned}
+\]
+I due termini KL hanno distribuzioni di confronto diverse. Il primo misura la qualità dell'inferenza rispetto al posterior esatto. Il secondo confronta il posterior approssimato con il prior scelto nel modello.
+
+\subsection{Isolare il limite inferiore (slide 16-17)}
+
+Spostando i termini dell'uguaglianza si ricava l'identità centrale,
+\[
+\boxed{\begin{aligned}
+\log p_\theta(x)
+&-D_{\mathrm{KL}}[q_\phi(z\mid x)\Vert p_\theta(z\mid x)]\\
+&=\mathbb E_{q_\phi(z\mid x)}[\log p_\theta(x\mid z)]
+-D_{\mathrm{KL}}[q_\phi(z\mid x)\Vert p(z)].
+\end{aligned}}
+\]
+Il membro di destra viene chiamato \textbf{ELBO}, da \emph{Evidence Lower Bound},
+\[
+\boxed{\begin{aligned}
+\mathcal L_{\mathrm{ELBO}}(x;\theta,\phi)
+&=\underbrace{\mathbb E_{q_\phi(z\mid x)}[\log p_\theta(x\mid z)]}_{\text{termine di ricostruzione}}\\
+&\quad-\underbrace{D_{\mathrm{KL}}[q_\phi(z\mid x)\Vert p(z)]}_{\text{termine di regolarizzazione}}.
+\end{aligned}}
+\]
+La parola \emph{evidence} si riferisce alla marginale \(p_\theta(x)\). L'identità collega quindi l'obiettivo costruito con \(q_\phi\) alla quantità che si voleva modellare fin dall'inizio.
+
+\section{Significato del limite inferiore (slide 18-20)}\label{vae-bound}
+
+\subsection{Perché l'ELBO sta sotto la log-marginale (slide 18-19)}
+
+Scrivendo l'identità nella forma
+\[
+\log p_\theta(x)
+=\mathcal L_{\mathrm{ELBO}}(x;\theta,\phi)
++D_{\mathrm{KL}}[q_\phi(z\mid x)\Vert p_\theta(z\mid x)],
+\]
+si vede che la log-marginale è l'ELBO più una quantità non negativa. Di conseguenza,
+\[
+\boxed{\mathcal L_{\mathrm{ELBO}}(x;\theta,\phi)\leq\log p_\theta(x).}
+\]
+La differenza fra le due quantità è esattamente la divergenza fra posterior approssimato e posterior esatto. Se tale divergenza vale zero, l'ELBO coincide con la log-marginale. Se è positiva, rimane uno scarto.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.73\linewidth,keepaspectratio]{figure/vae_slide_20_bound.png}
+\caption{L'ELBO e lo scarto rispetto alla log-marginale nel diagramma della slide 20. L'altezza dei segmenti è illustrativa.}
+\end{figure}
+
+La figura visualizza il miglioramento del limite inferiore come una salita verso il valore superiore. Il riferimento allo zero nel disegno non impone che ELBO e log-marginale siano positivi. Nell'esempio discreto della sezione~\ref{vae-esempio} entrambi i valori sono negativi, pur rispettando la stessa disuguaglianza.
+
+\subsection{Che cosa si massimizza e quali parametri cambiano (slide 19-20)}
+
+Per un modello generativo fissato, cioè mantenendo \(\theta\) costante, anche \(\log p_\theta(x)\) è costante rispetto ai parametri dell'inferenza. In questo caso aumentare l'ELBO rispetto a \(\phi\) equivale a ridurre la divergenza dal posterior esatto. Si può ottimizzare il limite inferiore senza calcolare esplicitamente la log-marginale.
+
+Nel VAE vengono poi appresi sia i parametri dell'encoder sia quelli del decoder. L'obiettivo è aumentare l'ELBO medio sui dati,
+\[
+\max_{\theta,\phi}\frac1n\sum_{i=1}^n
+\mathcal L_{\mathrm{ELBO}}(x^{(i)};\theta,\phi).
+\]
+La ricostruzione e la distribuzione latente vengono adattate insieme attraverso questo criterio.
+
+\begin{quote}
+\textbf{Precisazione sulle slide 19-20 e sulla spiegazione orale.} L'affermazione secondo cui massimizzare l'ELBO equivale a minimizzare la KL iniziale vale direttamente rispetto all'inferenza con modello generativo fissato. Quando cambia anche \(\theta\), cambia il valore superiore \(\log p_\theta(x)\). L'obiettivo resta un limite inferiore da aumentare, ma il suo aumento non dimostra da solo che lo scarto sia diminuito o sia diventato nullo. Il riferimento della slide 19 all'avvicinamento alla distribuzione reale dei dati descrive l'obiettivo di apprendimento e non ne garantisce il raggiungimento esatto.
+\end{quote}
+
+\subsection{Tenere distinti i due confronti KL}
+
+La somiglianza dei simboli può nascondere due ruoli diversi. Nel diagramma del limite inferiore lo scarto è
+\[
+D_{\mathrm{KL}}[q_\phi(z\mid x)\Vert p_\theta(z\mid x)].
+\]
+Dentro l'ELBO, invece, il termine sottratto è
+\[
+D_{\mathrm{KL}}[q_\phi(z\mid x)\Vert p(z)].
+\]
+Far coincidere \(q_\phi\) con il posterior esatto rende accurata l'inferenza. Far coincidere \(q_\phi(z\mid x)\) con lo stesso prior per tutti gli ingressi rende invece la distribuzione del codice indipendente dal singolo dato. Il significato dipende dalla seconda distribuzione presente nella KL.
+
+Questa distinzione chiarisce la domanda orale sulla possibilità che le distribuzioni diventino uguali. L'uguaglianza con il posterior esatto è l'obiettivo dell'approssimazione variazionale. Il confronto con il prior fa parte del compromesso con la ricostruzione, sviluppato nella sezione~\ref{vae-prior}.
+
+\section{Un esempio numerico completo dell'identità (slide 15-20)}\label{vae-esempio}
+
+\subsection{Marginale e posterior esatto}
+
+Riprendiamo il modello discreto della sezione~\ref{vae-montecarlo}. L'esempio usa soltanto due valori latenti per rendere verificabili tutte le somme. È una costruzione esplicativa della formula delle slide, mentre il VAE descritto più avanti usa variabili latenti gaussiane continue.
+
+Per il dato \(x=1\), prior e likelihood sono
+\[
+p(z=0)=p(z=1)=0.5,\qquad
+p_\theta(x=1\mid z=0)=0.2,\quad p_\theta(x=1\mid z=1)=0.8.
+\]
+La marginale è \(p_\theta(x=1)=0.5\). Applicando Bayes separatamente ai due valori latenti,
+\[
+\begin{aligned}
+p_\theta(z=0\mid x=1)&=\frac{0.2\cdot0.5}{0.5}=0.2,\\
+p_\theta(z=1\mid x=1)&=\frac{0.8\cdot0.5}{0.5}=0.8.
+\end{aligned}
+\]
+Il prior dava ai due stati lo stesso peso. Dopo aver osservato \(x=1\), il secondo stato è più plausibile perché attribuisce all'osservazione una likelihood maggiore.
+
+\subsection{Calcolare i termini con un posterior approssimato}
+
+Scegliamo \(q(z=0\mid x=1)=0.4\) e \(q(z=1\mid x=1)=0.6\). Lo scarto rispetto al posterior esatto è
+\[
+\begin{aligned}
+D_{\mathrm{KL}}[q\Vert p_\theta(\cdot\mid x)]
+&=0.4\log\frac{0.4}{0.2}+0.6\log\frac{0.6}{0.8}\\
+&\simeq0.104650.
+\end{aligned}
+\]
+Il termine di ricostruzione dell'ELBO è la media pesata delle log-likelihood,
+\[
+R=0.4\log0.2+0.6\log0.8\simeq-0.777661.
+\]
+Il termine di regolarizzazione confronta invece \(q\) con il prior,
+\[
+\begin{aligned}
+D_{\mathrm{KL}}[q\Vert p(z)]
+&=0.4\log\frac{0.4}{0.5}+0.6\log\frac{0.6}{0.5}\\
+&\simeq0.020136.
+\end{aligned}
+\]
+Di conseguenza,
+\[
+\begin{aligned}
+\mathcal L_{\mathrm{ELBO}}
+&=R-D_{\mathrm{KL}}[q\Vert p(z)]\\
+&\simeq-0.777661-0.020136=-0.797797.
+\end{aligned}
+\]
+La log-marginale è \(\log0.5\simeq-0.693147\), quindi
+\[
+\log p_\theta(x)-\mathcal L_{\mathrm{ELBO}}
+\simeq-0.693147-(-0.797797)=0.104650.
+\]
+Si ritrova esattamente, entro gli arrotondamenti mostrati, la KL fra posterior approssimato e posterior esatto. Le due KL dell'identità hanno valori diversi perché confrontano distribuzioni diverse.
+
+\subsection{Il caso in cui il limite è raggiunto}
+
+Se si sceglie \(q=(0.2,0.8)\), uguale al posterior esatto, lo scarto diventa zero. In questo caso
+\[
+R\simeq-0.500402,\qquad
+D_{\mathrm{KL}}[q\Vert p(z)]\simeq0.192745,
+\]
+e quindi
+\[
+\mathcal L_{\mathrm{ELBO}}\simeq-0.693147=\log p_\theta(x).
+\]
+Il termine di regolarizzazione verso il prior rimane positivo. Questo mostra che la coincidenza dell'ELBO con la log-marginale richiede lo zero dello scarto dal posterior esatto, e non lo zero della KL verso il prior.
+
+\section{Dall'obiettivo all'architettura del VAE (slide 21-22)}\label{vae-architettura}
+
+\subsection{Le due reti realizzano i due ruoli probabilistici}
+
+Un \textbf{variational autoencoder}, o VAE, usa una rete di codifica e una rete di decodifica per apprendere il modello massimizzando l'ELBO. L'encoder realizza \(q_\phi(z\mid x)\), mentre il decoder parametrizza \(p_\theta(x\mid z)\). Il codice latente passato al decoder è campionato dalla distribuzione prodotta dall'encoder.
+
+In questo capitolo si usa la convenzione della slide 21, con \(\phi\) per i parametri dell'encoder e \(\theta\) per quelli del decoder e del modello generativo. Nel capitolo~\ref{ae-capitolo} i simboli dei parametri erano assegnati nell'ordine opposto. Il ruolo delle due funzioni resta dichiarato dai rispettivi pedici.
+
+Per un dato \(x\), il percorso di ricostruzione è
+\[
+x\ \xrightarrow{\ \text{encoder}\ }\ q_\phi(z\mid x),
+\qquad z\sim q_\phi(z\mid x),
+\qquad z\ \xrightarrow{\ \text{decoder}\ }\ p_\theta(x\mid z).
+\]
+La rete di codifica determina i parametri della distribuzione latente in funzione dell'ingresso. L'estrazione produce un vettore \(z\). Il decoder usa quel vettore per descrivere una possibile ricostruzione del dato.
+
+\subsection{Ricostruzione e regolarizzazione nell'ELBO}
+
+Il primo termine dell'obiettivo premia la capacità del decoder di assegnare alta likelihood al dato originale quando riceve valori latenti estratti da \(q_\phi(z\mid x)\). Il secondo termine incoraggia la distribuzione prodotta dall'encoder ad avvicinarsi al prior.
+
+Nelle formule l'ELBO viene \textbf{massimizzata}. Se si usa un ottimizzatore che minimizza una loss, si considera il suo opposto,
+\[
+\boxed{J_{\mathrm{VAE}}(x;\theta,\phi)
+=-\mathbb E_{q_\phi(z\mid x)}[\log p_\theta(x\mid z)]
++D_{\mathrm{KL}}[q_\phi(z\mid x)\Vert p(z)].}
+\]
+La minimizzazione penalizza quindi sia una cattiva ricostruzione probabilistica sia una divergenza elevata rispetto al prior. Su un dataset si media questo criterio sugli esempi.
+
+Il collegamento con gli autoencoder regolarizzati è quello discusso oralmente. Nello sparse autoencoder il vincolo agiva sulle attivazioni del codice per incoraggiare la sparsità. Nel VAE si impone una struttura probabilistica al codice e si confronta il posterior approssimato con una distribuzione latente scelta.
+
+\section{Encoder e parametri della distribuzione gaussiana (slide 23)}\label{vae-encoder}
+
+\subsection{Due vettori per descrivere un posterior approssimato}
+
+L'encoder del caso trattato produce i parametri di una distribuzione gaussiana. Con un codice latente di \(m\) coordinate si usa la forma
+\[
+\boxed{q_\phi(z\mid x)
+=\mathcal N\!\left(z;\mu_\phi(x),
+\operatorname{diag}\bigl(\sigma_\phi^2(x)\bigr)\right).}
+\]
+\(\mu_\phi(x)\in\mathbb R^m\) contiene le medie. Il vettore \(\sigma_\phi^2(x)\in\mathbb R_{>0}^m\) contiene le varianze. La matrice di covarianza corrispondente ha forma \(m\times m\) e nella scelta diagonale usa queste varianze sulla diagonale, con elementi fuori diagonale nulli.
+
+La notazione della slide \(\mathcal N(z\mid\mu(x),\sigma^2(x))\) sottintende questa convenzione. Un'eventuale covarianza piena richiederebbe una matrice, mentre la spiegazione descrive il caso frequente in cui si producono soltanto i suoi elementi diagonali.
+
+\begin{quote}
+\textbf{Precisazione sul termine «standard» nella trascrizione.} Il posterior approssimato appartiene a una famiglia gaussiana con media e varianze dipendenti da \(x\). La gaussiana standard scelta per il prior ha invece media zero e covarianza identità. La parola «standard» usata anche per la distribuzione prodotta dall'encoder non deve far perdere questa differenza fra i parametri.
+\end{quote}
+
+\subsection{Forme delle uscite e significato dei parametri}
+
+Per ogni ingresso l'encoder deve produrre due vettori di lunghezza \(m\). La spiegazione orale descrive anche la possibilità di interpretare un'uscita di lunghezza \(2m\) come due parti, una per le medie e una per le varianze. Le varianze devono essere positive per descrivere una distribuzione valida. Il meccanismo specifico usato dall'implementazione per imporre questa proprietà non viene sviluppato in questa lezione.
+
+Come esempio di forme, un batch di tre immagini vettorializzate di MNIST, ciascuna con 784 coordinate, e uno spazio latente di dimensione 2 danno
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.52\linewidth}>{\raggedright\arraybackslash}p{.39\linewidth}@{}}
+\toprule
+Quantità & Forma nell'esempio \\
+\midrule
+\endhead
+Batch di immagini & \(3\times784\) \\
+Medie del posterior approssimato & \(3\times2\) \\
+Varianze diagonali del posterior approssimato & \(3\times2\) \\
+Un campione latente per immagine & \(3\times2\) \\
+Ricostruzioni nello spazio delle immagini & \(3\times784\) \\
+\bottomrule
+\end{longtable}
+
+Per una delle immagini, una possibile uscita è \(\mu=(1,-1)^\top\) e \(\sigma^2=(0.25,1)^\top\). La distribuzione è allora
+\[
+q_\phi(z\mid x)=\mathcal N\!\left(
+z;\begin{bmatrix}1\\-1\end{bmatrix},
+\begin{bmatrix}0.25&0\\0&1\end{bmatrix}\right).
+\]
+Le deviazioni standard lungo le due coordinate sono 0.5 e 1. Il vettore \((1,-1)^\top\) descrive il centro della distribuzione. Un vettore estratto da essa può assumere un valore diverso da quel centro. I parametri descrivono quindi una famiglia di possibili codici per il dato osservato.
+
+Il tipo di famiglia è fissato dal progetto. La rete impara quali parametri assegnarle per ciascun ingresso. Questa è la formulazione concreta dell'idea di apprendere una distribuzione proposta a partire da \(x\).
+
+\section{Decoder e termine di ricostruzione (slide 24)}\label{vae-decoder}
+
+\subsection{Dal campione latente alla likelihood dell'ingresso}
+
+Dopo aver ottenuto il posterior approssimato, si estrae \(z\sim q_\phi(z\mid x)\) e lo si passa al decoder. Il decoder parametrizza \(p_\theta(x\mid z)\). Per l'esempio di MNIST la ricostruzione visualizzata ha la stessa forma dell'immagine originale e viene confrontata con essa.
+
+Il termine dell'ELBO è
+\[
+R(x)=\mathbb E_{z\sim q_\phi(z\mid x)}[\log p_\theta(x\mid z)].
+\]
+Il modello deve assegnare un valore elevato alla log-likelihood del dato originale per i codici estratti dalla distribuzione che l'encoder gli associa. Se si esplicita l'aspettativa tramite \(K\) estrazioni, il calcolo approssimato di questo termine è
+\[
+\widehat R_K(x)=\frac1K\sum_{k=1}^K
+\log p_\theta(x\mid z^{(k)}),
+\qquad z^{(k)}\sim q_\phi(z\mid x).
+\]
+Qui si media una log-likelihood rispetto al posterior approssimato. La quantità stimata è il termine di ricostruzione dell'ELBO. La media della slide 10 stimava invece la marginale usando likelihood e campioni dal prior.
+
+\subsection{Quando la massimizzazione corrisponde alla MSE}
+
+La slide 24 collega l'aumento di \(\log p_\theta(x\mid z)\) alla diminuzione della MSE fra originale e ricostruzione. Per esplicitare le condizioni di questo collegamento, consideriamo un modello gaussiano delle osservazioni con varianza fissata,
+\[
+p_\theta(x\mid z)=\mathcal N(x;g_\theta(z),\tau^2I_d).
+\]
+\(g_\theta(z)\in\mathbb R^d\) è la ricostruzione media prodotta dal decoder. \(\tau^2>0\) è la varianza del modello delle osservazioni. È distinta dalle varianze del posterior latente prodotte dall'encoder.
+
+La log-densità della gaussiana è
+\[
+\log p_\theta(x\mid z)
+=-\frac d2\log(2\pi\tau^2)
+-\frac{1}{2\tau^2}\lVert x-g_\theta(z)\rVert_2^2.
+\]
+Ponendo \(C=-\frac d2\log(2\pi\tau^2)\), che è costante rispetto alla ricostruzione per \(\tau^2\) fissata,
+\[
+\begin{aligned}
+\log p_\theta(x\mid z)
+&=C-\frac{1}{2\tau^2}\sum_{j=1}^d(x_j-g_{\theta,j}(z))^2\\
+&=C-\frac{d}{2\tau^2}\operatorname{MSE}(x,g_\theta(z)).
+\end{aligned}
+\]
+Una MSE inferiore aumenta quindi la log-likelihood in questo modello. L'identificazione fra i due obiettivi deriva dalla forma gaussiana scelta per le osservazioni e dalla varianza fissata.
+
+\begin{quote}
+\textbf{Precisazione sul collegamento della slide 24.} Il testo della slide presenta la MSE come modo per massimizzare la log-probabilità condizionata. La formula precedente rende esplicita l'ipotesi probabilistica che giustifica quel passaggio. Per una diversa distribuzione delle osservazioni occorre usare la corrispondente log-likelihood. La MSE, presa da sola, non definisce in generale tutte le possibili distribuzioni del decoder.
+\end{quote}
+
+\subsection{Un piccolo confronto numerico fra ricostruzioni}
+
+Consideriamo due coordinate, \(x=(1,0)^\top\), e varianza fissata \(\tau^2=0.25\). Supponiamo che due possibili codici producano le ricostruzioni medie \(r_A=(0.8,0.1)^\top\) e \(r_B=(0.5,0.5)^\top\). Le distanze quadratiche sono
+\[
+\begin{aligned}
+\lVert x-r_A\rVert_2^2&=0.2^2+(-0.1)^2=0.05,\\
+\lVert x-r_B\rVert_2^2&=0.5^2+(-0.5)^2=0.5.
+\end{aligned}
+\]
+Le MSE sono rispettivamente 0.025 e 0.25. Con \(d=2\), la costante vale \(C=-\log(\pi/2)\simeq-0.451583\). Le log-likelihood corrispondenti sono
+\[
+\begin{aligned}
+\log p_\theta(x\mid z_A)&\simeq-0.451583-2\cdot0.05=-0.551583,\\
+\log p_\theta(x\mid z_B)&\simeq-0.451583-2\cdot0.5=-1.451583.
+\end{aligned}
+\]
+La ricostruzione più vicina al dato assegna dunque log-likelihood maggiore. L'esempio serve a seguire il passaggio della slide e non descrive risultati sperimentali su immagini.
+
+\Needspace{12\baselineskip}
+\section{Regolarizzazione verso il prior (slide 25)}\label{vae-prior}
+
+\subsection{Una distribuzione latente scelta nel modello}
+
+Il termine di regolarizzazione confronta \(q_\phi(z\mid x)\) con il prior \(p(z)\). Nel caso presentato si sceglie una gaussiana standard multivariata,
+\[
+\boxed{p(z)=\mathcal N(z;0,I_m).}
+\]
+Il vettore medio è nullo e la matrice di covarianza è l'identità \(m\times m\). Questo prior è fissato nel modello e offre una distribuzione semplice da cui estrarre nuovi valori latenti.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.37\linewidth,keepaspectratio]{figure/vae_slide_26_prior.png}
+\caption{La distribuzione normale standard illustrata nel diagramma della slide 26. Nel testo \(I_m\) specifica la dimensione della covarianza.}
+\end{figure}
+
+L'encoder produce gaussiane diverse per ingressi diversi. Minimizzare \(D_{\mathrm{KL}}[q_\phi(z\mid x)\Vert p(z)]\) incoraggia queste distribuzioni ad avvicinarsi alla distribuzione comune. La slide 25 segnala che, quando entrambe hanno forma gaussiana, la KL ha un'espressione chiusa. La sua derivazione analitica non viene sviluppata nella trascrizione di questa lezione.
+
+\subsection{Il compromesso con l'informazione sul dato}
+
+La ricostruzione favorisce codici che distinguano gli ingressi abbastanza da recuperarne le differenze. La regolarizzazione verso lo stesso prior favorisce distribuzioni latenti più simili fra loro. La spiegazione orale usa il caso di un gatto e di un cane per rendere visibile questo compromesso. Per ricostruire le due immagini in modo accurato serve conservarne informazioni diverse. Se si imponesse la stessa distribuzione del codice per qualunque ingresso, questa distribuzione smetterebbe di portare informazione specifica sul singolo esempio.
+
+Il termine KL viene perciò descritto oralmente come un termine che tende a «far collassare» la rappresentazione verso la gaussiana comune. La sua funzione nell'obiettivo è regolarizzare l'inferenza verso il prior. L'errore di ricostruzione contrasta una perdita eccessiva di informazione. Il risultato dipende dal compromesso realizzato nell'addestramento.
+
+Anche l'esempio discreto aiuta a leggere i ruoli. Scegliere \(q=(0.5,0.5)\), identico al prior, annulla la KL di regolarizzazione. Il termine di ricostruzione diventa però
+\[
+R=0.5\log0.2+0.5\log0.8\simeq-0.916291.
+\]
+L'ELBO è quindi \(-0.916291\), inferiore al valore \(-0.693147\) ottenuto usando il posterior esatto. Annullare il solo termine di regolarizzazione non massimizza necessariamente l'obiettivo complessivo.
+
+\section{Generare dati e valutare un'osservazione (slide 26)}\label{vae-utilizzo}
+
+\subsection{Leggere il percorso completo del training}
+
+Il diagramma finale riunisce i ruoli già introdotti. Un'immagine entra nell'encoder. L'encoder determina media e varianze di \(q_\phi(z\mid x)\). Si estrae un codice latente da questa distribuzione e lo si passa al decoder. La ricostruzione viene confrontata con l'originale, mentre un secondo termine confronta il posterior approssimato con il prior.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.88\linewidth,keepaspectratio]{figure/vae_slide_26_architettura.png}
+\caption{Architettura del VAE nella slide 26, pagina fisica 32 del PDF. Il ramo di ricostruzione e il confronto con il prior contribuiscono insieme all'ELBO.}
+\end{figure}
+
+La rete viene addestrata congiuntamente sul criterio \(J_{\mathrm{VAE}}=-\mathcal L_{\mathrm{ELBO}}\). La ricostruzione fornisce un segnale per rendere il dato plausibile a partire dal codice. La regolarizzazione fornisce un segnale per organizzare le distribuzioni latenti secondo il prior scelto. Il campionamento resta una parte esplicita del percorso probabilistico.
+
+\subsection{Estrarre nuovi codici dal prior}
+
+Per generare un nuovo esempio dopo l'addestramento si parte dal prior,
+\[
+\boxed{z_{\mathrm{nuovo}}\sim p(z),\qquad
+x_{\mathrm{nuovo}}\sim p_\theta(x\mid z_{\mathrm{nuovo}}).}
+\]
+Quando si visualizza direttamente l'uscita media del decoder gaussiano, l'immagine mostrata è \(g_\theta(z_{\mathrm{nuovo}})\). Questa è la versione del procedimento suggerita dalla lettura del diagramma con l'immagine in uscita. La formulazione probabilistica completa prevede la distribuzione condizionata delle osservazioni.
+
+L'encoder serve a individuare codici plausibili per un'immagine osservata. Per creare un nuovo campione, il codice viene invece estratto dalla distribuzione semplice scelta a priori. Il confronto KL durante il training incoraggia compatibilità fra il prior da cui si vuole generare e le distribuzioni usate per addestrare il decoder.
+
+L'estrazione deve quindi rispettare \(p(z)\). Il richiamo orale a «z casuali» indica campioni della distribuzione scelta, come la gaussiana standard, e non valori presi da una distribuzione arbitraria. La famiglia di immagini che si cerca di ottenere dipende dal modello appreso sui dati di training.
+
+\subsection{Usare l'ELBO per valutare il dato}
+
+Per una nuova osservazione \(x\), si applica l'encoder per ottenere \(q_\phi(z\mid x)\), si valutano la KL verso il prior e il termine di ricostruzione e si combina il risultato nell'ELBO. Il termine atteso di ricostruzione può essere stimato tramite campionamento. Si ottiene così un limite inferiore della log-marginale, utile come quantità trattabile collegata alla plausibilità dell'esempio secondo il modello.
+
+Il rapporto esatto resta
+\[
+\log p_\theta(x)-\mathcal L_{\mathrm{ELBO}}(x;\theta,\phi)
+=D_{\mathrm{KL}}[q_\phi(z\mid x)\Vert p_\theta(z\mid x)].
+\]
+L'accuratezza dell'ELBO come approssimazione della log-marginale dipende quindi dalla qualità del posterior approssimato per quel dato.
+
+\begin{quote}
+\textbf{Precisazione sulla conclusione orale.} Nella chiusura si afferma che, dopo aver massimizzato l'ELBO, la KL dello scarto «svanisce» e il limite coincide con \(\log p(x)\). La coincidenza richiede \(q_\phi(z\mid x)=p_\theta(z\mid x)\), entro il confronto della KL. La famiglia scelta, per esempio gaussiana diagonale, e l'ottimizzazione effettiva possono lasciare uno scarto positivo. Il training cerca di rendere utile il limite, senza garantirne in generale la coincidenza con la log-marginale. Anche la valutazione di un dato tramite ELBO coinvolge prima l'encoder e poi il decoder, secondo la catena del modello.
+\end{quote}
 
 \end{document}

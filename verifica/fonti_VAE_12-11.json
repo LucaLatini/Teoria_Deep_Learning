@@ -1,0 +1,341 @@
+{
+  "data": "2026-11-12",
+  "tipo": "stesura diretta nel sorgente LaTeX corrente",
+  "capitolo": 8,
+  "argomento": "VAE - Autoencoder variazionali",
+  "fonti": [
+    {
+      "file": "03_Fonti/Slide/08 VAE  GAN.pdf",
+      "bytes": 24961473,
+      "sha256": "95ebf7a446e07de073522f523177bdd70df66d7c9f2e4fe396402eb5b4befbe5"
+    },
+    {
+      "file": "03_Fonti/Trascrizioni/12-11.txt",
+      "bytes": 52164,
+      "sha256": "510afd95ec4c63ed30a132f968a7f86505c3e1c69ebeaedc1188da47dbb4b183"
+    }
+  ],
+  "trascrizione": {
+    "file": "03_Fonti/Trascrizioni/12-11.txt",
+    "caratteri_decodificati": 52154,
+    "intervalli_letti": [
+      [
+        0,
+        15000
+      ],
+      [
+        15000,
+        30000
+      ],
+      [
+        30000,
+        45000
+      ],
+      [
+        45000,
+        52154
+      ]
+    ],
+    "letta_integralmente": true
+  },
+  "slide": {
+    "file": "03_Fonti/Slide/08 VAE  GAN.pdf",
+    "pagine_pdf": 60,
+    "slide_stampate": 54,
+    "pagine_lette_e_renderizzate": [
+      1,
+      60
+    ],
+    "animazioni": [
+      {
+        "slide_stampata": 7,
+        "pagine_fisiche": [
+          7,
+          13
+        ]
+      }
+    ],
+    "perimetro_didattico_odierno": {
+      "slide_stampate": [
+        4,
+        26
+      ],
+      "pagine_fisiche": [
+        4,
+        32
+      ]
+    },
+    "criterio_del_limite": "La trascrizione termina dopo architettura, generazione e valutazione tramite ELBO. La riparametrizzazione e le GAN sono successive nel PDF e non sono sviluppate nella lezione.",
+    "prosecuzione": {
+      "riparametrizzazione": [
+        27,
+        29
+      ],
+      "esempi_VAE": 30,
+      "GAN": [
+        31,
+        53
+      ]
+    },
+    "annotazioni_manoscritte_presenti": []
+  },
+  "mappa_sezioni": [
+    {
+      "slide": [
+        4,
+        5
+      ],
+      "tema": "Modellazione generativa, campionamento, likelihood e anomalie, complessita e analogie con altezze e Fourier"
+    },
+    {
+      "slide": [
+        6,
+        7
+      ],
+      "tema": "Variabili latenti e esempio meteorologico"
+    },
+    {
+      "slide": [
+        8,
+        9
+      ],
+      "tema": "Congiunta, marginalizzazione e direzione generativa"
+    },
+    {
+      "slide": [
+        10,
+        12
+      ],
+      "tema": "Monte Carlo, area sotto una curva e conteggio degli alberi"
+    },
+    {
+      "slide": [
+        13,
+        14
+      ],
+      "tema": "Posterior approssimato e obiettivo variazionale"
+    },
+    {
+      "slide": [
+        15,
+        15
+      ],
+      "tema": "Valore atteso, KL e Bayes"
+    },
+    {
+      "slide": [
+        15,
+        17
+      ],
+      "tema": "Derivazione integrale passo per passo dell identita ELBO"
+    },
+    {
+      "slide": [
+        18,
+        20
+      ],
+      "tema": "Nonnegativita, limite inferiore e condizioni dell ottimizzazione"
+    },
+    {
+      "slide": [
+        21,
+        22
+      ],
+      "tema": "Reti, notazione dei parametri e loss da minimizzare"
+    },
+    {
+      "slide": [
+        23,
+        23
+      ],
+      "tema": "Media, varianze, covarianza diagonale e forme"
+    },
+    {
+      "slide": [
+        24,
+        24
+      ],
+      "tema": "Likelihood e collegamento condizionato fra modello gaussiano e MSE"
+    },
+    {
+      "slide": [
+        25,
+        25
+      ],
+      "tema": "Prior gaussiano e compromesso con la ricostruzione"
+    },
+    {
+      "slide": [
+        26,
+        26
+      ],
+      "tema": "Architettura completa e chiusura orale su generazione ed ELBO come limite inferiore"
+    }
+  ],
+  "refusi_ricostruiti": [
+    {
+      "trascrizione": [
+        "genetic model",
+        "genetic modeling"
+      ],
+      "termine": "generative model, generative modeling"
+    },
+    {
+      "trascrizione": [
+        "Latin variable",
+        "Latin space"
+      ],
+      "termine": "latent variable, latent space"
+    },
+    {
+      "trascrizione": [
+        "Borussia",
+        "ocean",
+        "notion"
+      ],
+      "termine": "Gaussian o normal distribution dove il contesto identifica la famiglia gaussiana",
+      "nota": "Borussia compare in un periodo corrotto dopo la domanda sulla regione di campionamento. Media, varianza e famiglia gaussiana sono confermate nelle slide 23-25. Gli altri frammenti irrecuperabili del periodo non sono usati per inventare dettagli."
+    },
+    {
+      "trascrizione": [
+        "elbow",
+        "angle",
+        "eligible"
+      ],
+      "termine": "ELBO nei passaggi riferiti alla relativa identita"
+    },
+    {
+      "trascrizione": [
+        "Bias rule",
+        "Bayer rule"
+      ],
+      "termine": "regola di Bayes"
+    },
+    {
+      "trascrizione": [
+        "parallel divergence",
+        "pullback-liber divergence"
+      ],
+      "termine": "divergenza di Kullback-Leibler"
+    },
+    {
+      "trascrizione": [
+        "age",
+        "aids",
+        "eights"
+      ],
+      "termine": "height nell esempio di altezza centrato su 1.7 metri"
+    },
+    {
+      "trascrizione": [
+        "GAT"
+      ],
+      "termine": "cat nell esempio di immagini di gatti e cani"
+    },
+    {
+      "trascrizione": [
+        "M-list",
+        "NIST"
+      ],
+      "termine": "MNIST nel contesto delle cifre"
+    }
+  ],
+  "precisazioni_scientifiche_locali": [
+    "Probabilita e densita",
+    "Identita di marginalizzazione rispetto all accuratezza del modello",
+    "Campionamento dal prior e assenza di uniforme normalizzabile su R",
+    "Ruolo di q nella costruzione dell ELBO, distinto da una media non pesata per la marginale",
+    "Posterior esatto rispetto al prior",
+    "KL non simmetrica e nonnegativita della media complessiva",
+    "Equivalenza con minimizzazione della KL a modello generativo fissato",
+    "Parametri encoder e decoder dichiarati nella convenzione delle slide",
+    "Varianze diagonali e prior gaussiano standard",
+    "MSE equivalente alla log likelihood nel modello gaussiano delle osservazioni a varianza fissata",
+    "L ELBO e un limite inferiore e non coincide necessariamente con la log marginale dopo il training"
+  ],
+  "esempi_esplicativi_costruiti": [
+    "Modello discreto binario per marginale, Monte Carlo, Bayes e identita ELBO",
+    "Valore atteso di una funzione a due valori",
+    "Forme con batch di tre immagini e codice di dimensione due",
+    "Lettura di una media e di una covarianza diagonale",
+    "Due ricostruzioni con likelihood gaussiana a varianza fissata"
+  ],
+  "esclusioni": [
+    "Copertina, agenda e divisori come pagine autonome",
+    "Ripetizioni identiche delle animazioni della slide 7",
+    "Passaggi foneticamente corrotti non ricostruibili oltre il contenuto confermato dalle formule",
+    "Interruzioni e scambi privi di contenuto didattico",
+    "Slide 27-54 successive al punto raggiunto dalla lezione"
+  ],
+  "figure": [
+    {
+      "pagina_pdf": 6,
+      "slide": 6,
+      "file": "figure/vae_slide_06_modello_latente.png",
+      "tipo": "immagine originale estratta",
+      "xref": 299,
+      "sha256": "4012ed601a58da5d560f285b3d8ee2642c9728b2e0ab343337d94f7b65c246d7"
+    },
+    {
+      "pagina_pdf": 13,
+      "slide": 7,
+      "file": "figure/vae_slide_07_meteo.png",
+      "tipo": "immagine originale estratta",
+      "xref": 301,
+      "sha256": "1d596474344716c97cf9bb638bd48043888cedd2f751264237eee54deaa15e0e"
+    },
+    {
+      "pagina_pdf": 26,
+      "slide": 20,
+      "file": "figure/vae_slide_20_bound.png",
+      "tipo": "immagine renderizzata sul fondo della slide per mantenere la maschera di trasparenza",
+      "xref": 53,
+      "sha256": "5519c6bdea293d04a8e8f42e5b3c4b73ce26228aace3051ed544a36d939f3f13",
+      "rettangolo": [
+        233.72584533691406,
+        86.11874389648438,
+        442.945068359375,
+        238.65293884277344
+      ]
+    },
+    {
+      "pagina_pdf": 32,
+      "slide": 26,
+      "file": "figure/vae_slide_26_prior.png",
+      "tipo": "immagine renderizzata sul fondo della slide per mantenere la maschera di trasparenza",
+      "xref": 307,
+      "sha256": "92da95ac04b42b4b4075c2eb319cf3d7b2bcc97c97c03b43f9bf1ab463293aca",
+      "rettangolo": [
+        323.0855712890625,
+        107.43571472167969,
+        375.5666809082031,
+        146.83413696289062
+      ]
+    },
+    {
+      "pagina_pdf": 32,
+      "slide": 26,
+      "file": "figure/vae_slide_26_architettura.png",
+      "tipo": "diagramma renderizzato",
+      "rettangolo": [
+        90,
+        50,
+        385,
+        236
+      ],
+      "sha256": "3a5075cda6192615aa627f02d57e0112de974acc120fe2d1ef46265a7444c3d4"
+    }
+  ],
+  "conteggi": {
+    "Math": 217,
+    "Image": 5,
+    "Table": 2,
+    "Header": 51,
+    "Para": 98
+  },
+  "conservazione": {
+    "sette_capitoli_precedenti_identici_byte_per_byte": true,
+    "backup": "C:\\Users\\Luca\\OneDrive\\Desktop\\Deep Learning\\_archivio\\Dispensa_prima_VAE_2026-11-12"
+  },
+  "fonti_web_usate": false
+}

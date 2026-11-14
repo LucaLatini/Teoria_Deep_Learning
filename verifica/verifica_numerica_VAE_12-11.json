@@ -1,0 +1,181 @@
+{
+  "data": "2026-11-12",
+  "logaritmi": "naturali",
+  "tutti_pass": true,
+  "controlli": [
+    {
+      "nome": "Marginale del modello discreto",
+      "risultato": 0.5,
+      "atteso": 0.5,
+      "esito": "PASS"
+    },
+    {
+      "nome": "Posterior da Bayes",
+      "risultato": [
+        0.2,
+        0.8
+      ],
+      "atteso": [
+        0.2,
+        0.8
+      ],
+      "esito": "PASS"
+    },
+    {
+      "nome": "Monte Carlo sequenza 0 1 1 1",
+      "risultato": 0.65,
+      "atteso": 0.65,
+      "esito": "PASS"
+    },
+    {
+      "nome": "Monte Carlo sequenza 0 1 0 1",
+      "risultato": 0.5,
+      "atteso": 0.5,
+      "esito": "PASS"
+    },
+    {
+      "nome": "Valore atteso della funzione 2 5",
+      "risultato": 3.8,
+      "atteso": 3.8,
+      "esito": "PASS"
+    },
+    {
+      "nome": "KL rispetto al posterior esatto",
+      "risultato": 0.10464962875290948,
+      "atteso": 0.10465,
+      "esito": "PASS"
+    },
+    {
+      "nome": "Termine di ricostruzione",
+      "risultato": -0.777661295762166,
+      "atteso": -0.777661,
+      "esito": "PASS"
+    },
+    {
+      "nome": "KL rispetto al prior",
+      "risultato": 0.020135513550688863,
+      "atteso": 0.020136,
+      "esito": "PASS"
+    },
+    {
+      "nome": "ELBO",
+      "risultato": -0.7977968093128549,
+      "atteso": -0.797797,
+      "esito": "PASS"
+    },
+    {
+      "nome": "Log marginale",
+      "risultato": -0.6931471805599453,
+      "atteso": -0.693147,
+      "esito": "PASS"
+    },
+    {
+      "nome": "Identita ELBO piu gap",
+      "risultato": -0.6931471805599454,
+      "atteso": -0.6931471805599453,
+      "esito": "PASS"
+    },
+    {
+      "nome": "Gap come differenza dalla log marginale",
+      "risultato": 0.10464962875290962,
+      "atteso": 0.10464962875290948,
+      "esito": "PASS"
+    },
+    {
+      "nome": "Ricostruzione con posterior esatto",
+      "risultato": -0.5004024235381879,
+      "atteso": -0.500402,
+      "esito": "PASS"
+    },
+    {
+      "nome": "Regolarizzazione con posterior esatto",
+      "risultato": 0.19274475702175753,
+      "atteso": 0.192745,
+      "esito": "PASS"
+    },
+    {
+      "nome": "ELBO al posterior esatto",
+      "risultato": -0.6931471805599454,
+      "atteso": -0.6931471805599453,
+      "esito": "PASS"
+    },
+    {
+      "nome": "KL gap nullo",
+      "risultato": 0.0,
+      "atteso": 0.0,
+      "esito": "PASS"
+    },
+    {
+      "nome": "KL prior nullo",
+      "risultato": 0.0,
+      "atteso": 0.0,
+      "esito": "PASS"
+    },
+    {
+      "nome": "ELBO con q uguale al prior",
+      "risultato": -0.916290731874155,
+      "atteso": -0.916291,
+      "esito": "PASS"
+    },
+    {
+      "nome": "Deviazioni standard dal vettore di varianze",
+      "risultato": [
+        0.5,
+        1.0
+      ],
+      "atteso": [
+        0.5,
+        1.0
+      ],
+      "esito": "PASS"
+    },
+    {
+      "nome": "Errori quadratici delle ricostruzioni",
+      "risultato": [
+        0.04999999999999998,
+        0.5
+      ],
+      "atteso": [
+        0.05,
+        0.5
+      ],
+      "esito": "PASS"
+    },
+    {
+      "nome": "MSE delle ricostruzioni",
+      "risultato": [
+        0.02499999999999999,
+        0.25
+      ],
+      "atteso": [
+        0.025,
+        0.25
+      ],
+      "esito": "PASS"
+    },
+    {
+      "nome": "Costante gaussiana con tau quadro 0.25",
+      "risultato": -0.4515827052894548,
+      "atteso": -0.451583,
+      "esito": "PASS"
+    },
+    {
+      "nome": "Log likelihood delle ricostruzioni",
+      "risultato": [
+        -0.5515827052894547,
+        -1.4515827052894548
+      ],
+      "atteso": [
+        -0.551583,
+        -1.451583
+      ],
+      "esito": "PASS"
+    },
+    {
+      "nome": "Differenza fra le log likelihood",
+      "risultato": 0.9,
+      "atteso": 0.9,
+      "esito": "PASS"
+    }
+  ]
+}

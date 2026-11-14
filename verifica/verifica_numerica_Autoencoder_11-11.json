@@ -1,0 +1,122 @@
+{
+  "data": "2026-11-11",
+  "tutti_pass": true,
+  "calcoli": [
+    {
+      "nome": "784 coordinate e cardinalita binaria",
+      "risultato": 1.0174582569701927,
+      "atteso": 1.0174582569701927,
+      "esito": "PASS"
+    },
+    {
+      "nome": "MSE esempio bottleneck",
+      "risultato": 0.0,
+      "atteso": 0,
+      "esito": "PASS"
+    },
+    {
+      "nome": "MSE esempio bottleneck",
+      "risultato": 0.375,
+      "atteso": 0.375,
+      "esito": "PASS"
+    },
+    {
+      "nome": "media come migliore costante per 0 e 2",
+      "risultato": 1.0,
+      "atteso": 1.0,
+      "esito": "PASS"
+    },
+    {
+      "nome": "L1 e conteggio non coincidenti",
+      "risultato": [
+        3.0,
+        2.0
+      ],
+      "atteso": [
+        3,
+        2
+      ],
+      "esito": "PASS"
+    },
+    {
+      "nome": "loss sparse",
+      "risultato": 0.32000000000000006,
+      "atteso": 0.32,
+      "esito": "PASS"
+    },
+    {
+      "nome": "L1 codice riscalato",
+      "risultato": 0.30000000000000004,
+      "atteso": 0.3,
+      "esito": "PASS"
+    },
+    {
+      "nome": "input corrotto",
+      "risultato": [
+        0.8,
+        0.1,
+        0.9,
+        0.2
+      ],
+      "atteso": [
+        0.8,
+        0.1,
+        0.9,
+        0.2
+      ],
+      "esito": "PASS"
+    },
+    {
+      "nome": "MSE copia rumorosa",
+      "risultato": 0.024999999999999994,
+      "atteso": 0.025,
+      "esito": "PASS"
+    },
+    {
+      "nome": "MSE ricostruzione denoising",
+      "risultato": 0.00625,
+      "atteso": 0.00625,
+      "esito": "PASS"
+    },
+    {
+      "nome": "Jacobiano lineare norma Frobenius",
+      "risultato": 0.26,
+      "atteso": 0.26,
+      "esito": "PASS"
+    },
+    {
+      "nome": "codice CAE",
+      "risultato": [
+        1.0,
+        0.1
+      ],
+      "atteso": [
+        1.0,
+        0.1
+      ],
+      "esito": "PASS"
+    },
+    {
+      "nome": "perturbazioni codice CAE",
+      "risultato": [
+        0.0,
+        0.010000000000000002,
+        0.05,
+        0.0
+      ],
+      "atteso": [
+        0.0,
+        0.01,
+        0.05,
+        0.0
+      ],
+      "esito": "PASS"
+    },
+    {
+      "nome": "loss CAE",
+      "risultato": 0.046,
+      "atteso": 0.046,
+      "esito": "PASS"
+    }
+  ]
+}

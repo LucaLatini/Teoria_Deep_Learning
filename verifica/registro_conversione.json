@@ -1,5 +1,5 @@
 {
-  "ambito": "Dispensa per argomenti MLP, CNN, RNN, TCN, Transformer e GNN. Primi quattro Markdown conservati nella conversione preesistente. GNN integra le lezioni del 29 e 30/10/2026 fino alla slide stampata 56 (pagina PDF 58), con ripasso dalle slide 20-22 e nuova parte dalle slide 30-56. Manuale introduttivo escluso. Nessun riepilogo o errata finale.",
+  "ambito": "Dispensa per argomenti MLP, CNN, RNN, TCN, Transformer, GNN, Autoencoder e VAE. Le conversioni Markdown e le lezioni GNN fino al 30 ottobre sono documentate nelle verifiche storiche. Autoencoder e VAE sono stesure dirette nel sorgente LaTeX: Autoencoder da Autoencoders.pdf e 11-11.txt fino alla slide 36; VAE da 08 VAE  GAN.pdf e 12-11.txt fino alla slide stampata 26, pagina fisica 32. Manuale introduttivo separato.",
   "fonti": [
     {
       "file": "mlp_appunti_completi.md",
@@ -64638,6 +64638,147 @@
       "sha256": "8162460233278d7442ebf722b5b0d009fd068119a4ba4815a303e1a12f5ffaff",
       "byte": 1129405,
       "tipo": "immagine originale"
+    },
+    "ae_slide_04_supervisione.png": {
+      "origine": "Autoencoders.pdf",
+      "tipo": "ritaglio renderizzato",
+      "slide": 4,
+      "sha256": "6e7c59c7d0b8b5d627ca2affbf4fbda6d549fe6d276b72f1e0db21844603f187"
+    },
+    "ae_slide_08_pretraining.png": {
+      "origine": "Autoencoders.pdf",
+      "tipo": "ritaglio renderizzato",
+      "slide": 8,
+      "sha256": "df1a7b49daded3c71d01fccb623b7ac8e3a3c3a655f30707a47d3267585d51e0"
+    },
+    "ae_slide_10_mnist.png": {
+      "origine": "Autoencoders.pdf",
+      "tipo": "immagine originale estratta",
+      "slide": 10,
+      "sha256": "c88d43331e840e624b76621536205646a2d82eed1b1014353704f95033c02600"
+    },
+    "ae_slide_12_manifold.png": {
+      "origine": "Autoencoders.pdf",
+      "tipo": "immagine originale estratta",
+      "slide": 12,
+      "sha256": "24e0975acc008a543c7a007872cde5f83bebbbcdc98a4f44722f604777ac32a7"
+    },
+    "ae_slide_16_pca.png": {
+      "origine": "Autoencoders.pdf",
+      "tipo": "immagine originale estratta",
+      "slide": 16,
+      "sha256": "f1cf7c9fe29219f66fa5c19d7a5e993bd9f8dc6af5ca655559932c8eb5db182c"
+    },
+    "ae_slide_17_bottleneck.png": {
+      "origine": "Autoencoders.pdf",
+      "tipo": "immagine originale estratta",
+      "slide": 17,
+      "sha256": "3f6246773eaa052bce122c723e60b53aa94d71b9ba4415cf2ab814e567bd14ca"
+    },
+    "ae_slide_19_rete.png": {
+      "origine": "Autoencoders.pdf",
+      "tipo": "ritaglio renderizzato",
+      "slide": 19,
+      "sha256": "ea8a0834bb2708f52bd0cc35068c8299eaed798ce40b734c0b99a4390055d529"
+    },
+    "ae_slide_20_annotata.png": {
+      "origine": "Autoencoders.pdf",
+      "tipo": "slide completa annotata",
+      "slide": 20,
+      "sha256": "ff5a1f5713498294005e0d12f122521d72c3be2219245f2de69256c22933d115"
+    },
+    "ae_slide_23_memorizzazione.png": {
+      "origine": "Autoencoders.pdf",
+      "tipo": "ritaglio renderizzato",
+      "slide": 23,
+      "sha256": "5d69624b1a07d1c4a9d7fb5a3891eccb9171e9a1969ee863e1064299191c8271"
+    },
+    "ae_slide_28_esempio.png": {
+      "origine": "Autoencoders.pdf",
+      "tipo": "immagine originale estratta",
+      "slide": 28,
+      "sha256": "ef056b149f4514bd69e5782f5efb0528ac52b33af4ed6ce2b666dc89f0ac6565"
+    },
+    "ae_slide_29_dizionario.png": {
+      "origine": "Autoencoders.pdf",
+      "tipo": "ritaglio renderizzato",
+      "slide": 29,
+      "sha256": "90b3352da8faeabcba5ecffd0b9d292de497582bfb6bd9f8e7a21f8895d470b0"
+    },
+    "ae_slide_30_denoising.png": {
+      "origine": "Autoencoders.pdf",
+      "tipo": "ritaglio renderizzato",
+      "slide": 30,
+      "sha256": "98a039378b9c9afa9098ea3f23441d0b93082707e2406bb0bde223e867e8cc3a"
+    },
+    "ae_slide_31_campo.png": {
+      "origine": "Autoencoders.pdf",
+      "tipo": "immagine originale estratta",
+      "slide": 31,
+      "sha256": "95bed2835e9f85215bec14693aa50c8f708a2a66c10d7bd4753bf76bf1d494ca"
+    },
+    "ae_slide_34_contrazione.png": {
+      "origine": "Autoencoders.pdf",
+      "tipo": "ritaglio renderizzato",
+      "slide": 34,
+      "sha256": "7226b1878739458a91c8f88d79b1701414c04396811d6c1c6564d9f959599796"
+    },
+    "vae_slide_06_modello_latente.png": {
+      "origine": "08 VAE  GAN.pdf",
+      "pagina_pdf": 6,
+      "slide": 6,
+      "tipo": "immagine originale estratta",
+      "xref": 299,
+      "sha256": "4012ed601a58da5d560f285b3d8ee2642c9728b2e0ab343337d94f7b65c246d7"
+    },
+    "vae_slide_07_meteo.png": {
+      "origine": "08 VAE  GAN.pdf",
+      "pagina_pdf": 13,
+      "slide": 7,
+      "tipo": "immagine originale estratta",
+      "xref": 301,
+      "sha256": "1d596474344716c97cf9bb638bd48043888cedd2f751264237eee54deaa15e0e"
+    },
+    "vae_slide_20_bound.png": {
+      "origine": "08 VAE  GAN.pdf",
+      "pagina_pdf": 26,
+      "slide": 20,
+      "tipo": "immagine renderizzata sul fondo della slide per mantenere la maschera di trasparenza",
+      "xref": 53,
+      "sha256": "5519c6bdea293d04a8e8f42e5b3c4b73ce26228aace3051ed544a36d939f3f13",
+      "rettangolo": [
+        233.72584533691406,
+        86.11874389648438,
+        442.945068359375,
+        238.65293884277344
+      ]
+    },
+    "vae_slide_26_prior.png": {
+      "origine": "08 VAE  GAN.pdf",
+      "pagina_pdf": 32,
+      "slide": 26,
+      "tipo": "immagine renderizzata sul fondo della slide per mantenere la maschera di trasparenza",
+      "xref": 307,
+      "sha256": "92da95ac04b42b4b4075c2eb319cf3d7b2bcc97c97c03b43f9bf1ab463293aca",
+      "rettangolo": [
+        323.0855712890625,
+        107.43571472167969,
+        375.5666809082031,
+        146.83413696289062
+      ]
+    },
+    "vae_slide_26_architettura.png": {
+      "origine": "08 VAE  GAN.pdf",
+      "pagina_pdf": 32,
+      "slide": 26,
+      "tipo": "diagramma renderizzato",
+      "rettangolo": [
+        90,
+        50,
+        385,
+        236
+      ],
+      "sha256": "3a5075cda6192615aa627f02d57e0112de974acc120fe2d1ef46265a7444c3d4"
     }
   },
   "verifiche": [],
@@ -64648,12 +64789,14 @@
       "RNN",
       "TCN",
       "Transformer",
-      "GNN"
+      "GNN",
+      "Autoencoder",
+      "VAE"
     ],
     "indice_generale": "soli argomenti principali",
     "indici_locali": "uno per ciascun argomento",
     "separazione_sorgente_condivisa": "TCN e Transformer separati allo stesso livello",
-    "verifica": "sei capitoli conservati; indici locali aggiornati per esclusione dei soli finali autorizzati"
+    "verifica": "Otto capitoli; un indice generale e un indice locale per argomento. Nessun finale autonomo di riepilogo o errata."
   },
   "stesure_da_fonti": [
     {
@@ -64677,6 +64820,40 @@
       "ambito": "Rimuovere i finali autonomi di riepilogo ed errata; conservare quanto espresso nelle fonti e le note locali; nessun altro cambiamento teorico.",
       "rapporto": "verifica/Revisione_finali_2026-10-30.md",
       "registro": "verifica/revisione_finali_2026-10-30.json"
+    }
+  ],
+  "stesure_latex_dirette": [
+    {
+      "data": "2026-11-11",
+      "capitolo": 7,
+      "argomento": "Autoencoder",
+      "sorgente": "Dispensa_Deep_Learning.tex",
+      "fonti": [
+        "03_Fonti/Slide/Autoencoders.pdf",
+        "03_Fonti/Trascrizioni/11-11.txt"
+      ],
+      "slide_finale": 36,
+      "pagina_pdf_finale": 36,
+      "rapporto": "verifica/Verifica_Autoencoder_2026-11-11.md",
+      "controllo_fonti": "verifica/fonti_Autoencoder_11-11.json"
+    },
+    {
+      "data": "2026-11-12",
+      "capitolo": 8,
+      "argomento": "VAE - Autoencoder variazionali",
+      "sorgente": "Dispensa_Deep_Learning.tex",
+      "fonti": [
+        "03_Fonti/Slide/08 VAE  GAN.pdf",
+        "03_Fonti/Trascrizioni/12-11.txt"
+      ],
+      "slide_finale": 26,
+      "pagina_pdf_finale": 32,
+      "pagine_capitolo_nella_dispensa": [
+        238,
+        254
+      ],
+      "rapporto": "verifica/Verifica_VAE_2026-11-12.md",
+      "controllo_fonti": "verifica/fonti_VAE_12-11.json"
     }
   ]
 }

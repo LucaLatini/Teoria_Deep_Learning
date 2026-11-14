@@ -1,5 +1,21 @@
 # Verifica della dispensa di teoria
 
+## Aggiornamento del 12 novembre 2026
+
+La dispensa corrente comprende otto capitoli e conta 254 pagine. Il nuovo capitolo 8, VAE - Autoencoder variazionali, integra l'intera trascrizione `12-11.txt` e le slide di `08 VAE  GAN.pdf` fino alla slide stampata 26, pagina fisica 32. Occupa le pagine fisiche 238-254 e comprende cinque figure, due tabelle e la derivazione completa dell'ELBO. La ripresa delle slide parte dalla 27.
+
+Il corpo dei sette capitoli precedenti resta identico byte per byte nel sorgente; le 24 annotazioni personali sono conservate nel PDF. Sono stati verificati i 24 calcoli numerici, tutte le 4.950 occorrenze di parole della nuova prosa nel PDF, gli indici e i riferimenti. Due passaggi finali XeLaTeX riusciti, senza nuovi avvisi nel capitolo VAE. Le 17 pagine nuove sono state ispezionate dopo il rendering.
+
+Il rapporto `verifica/Verifica_VAE_2026-11-12.md` documenta copertura, refusi ricostruiti dal contesto e precisazioni locali. Impronte delle fonti, calcoli, compilazione e conservazione sono nei JSON associati. Le sezioni successive descrivono le versioni storiche.
+
+## Aggiornamento del 11 novembre 2026
+
+La dispensa corrente comprende sette capitoli, da MLP ad Autoencoder, e conta 237 pagine. Il nuovo capitolo 7, scritto direttamente nel `.tex`, integra `Autoencoders.pdf` fino alla slide 36 e l'intera trascrizione `11-11.txt`. Occupa le pagine fisiche 218-237 e contiene 14 figure, due tabelle e gli esempi numerici esplicativi verificati. Le 24 annotazioni personali del PDF precedente sono conservate.
+
+Il corpo dei sei capitoli precedenti resta identico byte per byte nel sorgente. La nuova stesura ha una verifica distinta dalle conversioni Markdown riportate nelle sezioni storiche seguenti. Il rapporto completo è `verifica/Verifica_Autoencoder_2026-11-11.md`, con impronte delle fonti, calcoli, compilazione e controlli del PDF nei relativi JSON. Per le prossime lezioni si aggiorna il sorgente `.tex` corrente.
+
+## Conversione e lezioni fino al 30 ottobre 2026
+
 Dispensa per argomenti MLP, CNN, RNN, TCN, Transformer e GNN. Primi quattro Markdown conservati nella conversione preesistente. GNN integra le lezioni del 29 e 30/10/2026 fino alla slide stampata 56 (pagina PDF 58), con ripasso dalle slide 20-22 e nuova parte dalle slide 30-56. Manuale introduttivo escluso. Nessun riepilogo o errata finale.
 
 I quattro Markdown precedenti a GNN sono conservati senza modifiche: il loro trasferimento non costituisce una nuova revisione scientifica. GNN è una redazione da slide e trascrizioni, aggiornata con le lezioni richieste; i relativi rapporti distinguono la verifica delle fonti dalla conversione. Il Markdown di lavorazione corrente è conservato fra gli originali della conversione e le versioni precedenti sono archiviate.

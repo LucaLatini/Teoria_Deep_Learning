@@ -1,7 +1,7 @@
 ---
 tipo: istruzioni
 formato_destinazione: LaTeX e PDF
-aggiornato: 2026-10-30
+aggiornato: 2026-11-12
 standard_di_riferimento: 00_Istruzioni_Appunti.md
 tags: [istruzioni, deep-learning, latex, appunti]
 ---
@@ -40,7 +40,7 @@ Non aggiungere teoremi collaterali, dimostrazioni astratte, approfondimenti spec
 
 Distinguere ciò che è stato spiegato da ciò che compare soltanto nelle slide. Se manca una fonte, registrarlo nel rapporto di lavoro; non presentare il controllo delle fonti come completo.
 
-Per la dispensa attuale il percorso autorizzato è **MLP → CNN → RNN → TCN → Transformer → GNN**. `Manuale_Studio_Machine_Learning_to_Deep_Learning.md` resta escluso finché l’utente non ne richiede esplicitamente l’inclusione. I richiami a quel documento non autorizzano a importarne i capitoli. I laboratori non fanno parte della dispensa teorica attuale.
+Per la dispensa attuale il percorso autorizzato è **MLP → CNN → RNN → TCN → Transformer → GNN → Autoencoder → VAE**. `Manuale_Studio_Machine_Learning_to_Deep_Learning.md` resta escluso finché l’utente non ne richiede esplicitamente l’inclusione. I richiami a quel documento non autorizzano a importarne i capitoli. I laboratori non fanno parte della dispensa teorica attuale.
 
 ## 3. Struttura e continuità della spiegazione
 
@@ -56,6 +56,8 @@ L’unità organizzativa è l’argomento, non il file sorgente o la data di lez
 | TCN | Convoluzione 1D, dilatazione, causalità, campo recettivo temporale e blocchi convoluzionali per sequenze. |
 | Transformer | Token, embedding e posizione, encoder, attention, Q/K/V, multi-head, MLP, LayerNorm e aggregazione finale. |
 | GNN | Grafi, message passing, GCN e derivazione spettrale; compiti sui nodi, coppie e grafi, pooling, grafi spazio-temporali, GAT e GraphCast. Distinguere i dettagli soltanto nelle slide, come la formula GATv2, dalle spiegazioni effettivamente svolte. |
+| Autoencoder | Rappresentazioni e manifold, rapporto con la PCA, encoder e decoder, ricostruzione, bottleneck e collasso; varianti sparse, denoising e contractive e applicazioni alle anomalie, entro il programma svolto. |
+| VAE | Modelli a variabili latenti, marginalizzazione, Monte Carlo, inferenza variazionale, derivazione dell’ELBO, encoder e decoder gaussiani, generazione e valutazione dei dati. Proseguire dalla slide 27 con le lezioni successive. |
 
 L’indice generale deve mostrare soltanto gli argomenti principali, allo stesso livello. Ogni capitolo deve aprirsi con un elenco navigabile dei propri sottoargomenti. Sezioni e sottosezioni restano all’interno dell’argomento a cui appartengono, con numerazione e riferimenti coerenti.
 
