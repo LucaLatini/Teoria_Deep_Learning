@@ -1,0 +1,209 @@
+{
+  "data": "2026-11-17",
+  "logaritmi": "naturali",
+  "tutti_pass": true,
+  "numero_controlli": 27,
+  "controlli": [
+    {
+      "nome": "Parametri di una matrice 512 per 512",
+      "risultato": 262144,
+      "atteso": 262144,
+      "tolleranza": 5e-07,
+      "esito": "PASS"
+    },
+    {
+      "nome": "Media Monte Carlo della KL del ripasso",
+      "risultato": 0.10464962875290947,
+      "atteso": 0.10465,
+      "tolleranza": 5e-07,
+      "esito": "PASS"
+    },
+    {
+      "nome": "Riparametrizzazione scalare",
+      "risultato": 5.5,
+      "atteso": 5.5,
+      "tolleranza": 5e-07,
+      "esito": "PASS"
+    },
+    {
+      "nome": "Varianza con deviazione standard 3",
+      "risultato": 9,
+      "atteso": 9,
+      "tolleranza": 5e-07,
+      "esito": "PASS"
+    },
+    {
+      "nome": "Campione quando 3 e la varianza",
+      "risultato": 4.866025403784438,
+      "atteso": 4.866025,
+      "tolleranza": 5e-07,
+      "esito": "PASS"
+    },
+    {
+      "nome": "Riparametrizzazione bidimensionale",
+      "risultato": [
+        2.0,
+        -1.5
+      ],
+      "atteso": [
+        2.0,
+        -1.5
+      ],
+      "tolleranza": 5e-07,
+      "esito": "PASS"
+    },
+    {
+      "nome": "Varianze della trasformazione diagonale",
+      "risultato": [
+        0.25,
+        1.0
+      ],
+      "atteso": [
+        0.25,
+        1.0
+      ],
+      "tolleranza": 5e-07,
+      "esito": "PASS"
+    },
+    {
+      "nome": "Gradiente locale rispetto alla media",
+      "risultato": 2,
+      "atteso": 2,
+      "tolleranza": 5e-07,
+      "esito": "PASS"
+    },
+    {
+      "nome": "Gradiente locale rispetto alla deviazione standard",
+      "risultato": 1.0,
+      "atteso": 1,
+      "tolleranza": 5e-07,
+      "esito": "PASS"
+    },
+    {
+      "nome": "Valore iniziale del gioco GAN",
+      "risultato": -0.328504066972036,
+      "atteso": -0.328504,
+      "tolleranza": 5e-07,
+      "esito": "PASS"
+    },
+    {
+      "nome": "Valore del gioco dopo miglioramento D",
+      "risultato": -0.15665381004537687,
+      "atteso": -0.156654,
+      "tolleranza": 5e-07,
+      "esito": "PASS"
+    },
+    {
+      "nome": "Termine G per D(G(z))=0.2",
+      "risultato": -0.2231435513142097,
+      "atteso": -0.223144,
+      "tolleranza": 5e-07,
+      "esito": "PASS"
+    },
+    {
+      "nome": "Termine G per D(G(z))=0.8",
+      "risultato": -1.6094379124341003,
+      "atteso": -1.609438,
+      "tolleranza": 5e-07,
+      "esito": "PASS"
+    },
+    {
+      "nome": "Loss saturante s=0.01",
+      "risultato": -0.010050335853501442,
+      "atteso": -0.01005,
+      "tolleranza": 5e-07,
+      "esito": "PASS"
+    },
+    {
+      "nome": "Loss non saturante s=0.01",
+      "risultato": 4.605170185988091,
+      "atteso": 4.60517,
+      "tolleranza": 5e-07,
+      "esito": "PASS"
+    },
+    {
+      "nome": "Derivata saturante per differenze finite s=0.01",
+      "risultato": -0.00999999999976714,
+      "atteso": -0.01,
+      "tolleranza": 1e-07,
+      "esito": "PASS"
+    },
+    {
+      "nome": "Derivata non saturante per differenze finite s=0.01",
+      "risultato": -0.989999999978508,
+      "atteso": -0.99,
+      "tolleranza": 1e-07,
+      "esito": "PASS"
+    },
+    {
+      "nome": "Loss saturante s=0.5",
+      "risultato": -0.6931471805599453,
+      "atteso": -0.693147,
+      "tolleranza": 5e-07,
+      "esito": "PASS"
+    },
+    {
+      "nome": "Loss non saturante s=0.5",
+      "risultato": 0.6931471805599453,
+      "atteso": 0.693147,
+      "tolleranza": 5e-07,
+      "esito": "PASS"
+    },
+    {
+      "nome": "Derivata saturante per differenze finite s=0.5",
+      "risultato": -0.4999999999921733,
+      "atteso": -0.5,
+      "tolleranza": 1e-07,
+      "esito": "PASS"
+    },
+    {
+      "nome": "Derivata non saturante per differenze finite s=0.5",
+      "risultato": -0.4999999999921733,
+      "atteso": -0.5,
+      "tolleranza": 1e-07,
+      "esito": "PASS"
+    },
+    {
+      "nome": "Loss saturante s=0.99",
+      "risultato": -4.605170185988091,
+      "atteso": -4.60517,
+      "tolleranza": 5e-07,
+      "esito": "PASS"
+    },
+    {
+      "nome": "Loss non saturante s=0.99",
+      "risultato": 0.01005033585350145,
+      "atteso": 0.01005,
+      "tolleranza": 5e-07,
+      "esito": "PASS"
+    },
+    {
+      "nome": "Derivata saturante per differenze finite s=0.99",
+      "risultato": -0.9900000003337793,
+      "atteso": -0.99,
+      "tolleranza": 1e-07,
+      "esito": "PASS"
+    },
+    {
+      "nome": "Derivata non saturante per differenze finite s=0.99",
+      "risultato": -0.01000000000314985,
+      "atteso": -0.010000000000000009,
+      "tolleranza": 1e-07,
+      "esito": "PASS"
+    },
+    {
+      "nome": "Rapporto magnitudini s=.01",
+      "risultato": 99.0,
+      "atteso": 99,
+      "tolleranza": 5e-07,
+      "esito": "PASS"
+    },
+    {
+      "nome": "Derivata del campione rispetto alla varianza",
+      "risultato": 0.0833333333449815,
+      "atteso": 0.08333333333333333,
+      "tolleranza": 1e-08,
+      "esito": "PASS"
+    }
+  ]
+}

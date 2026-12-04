@@ -1,0 +1,96 @@
+{
+  "pagine": 280,
+  "inizio_vq_pdf": 272,
+  "pagine_precedenti_3_271_render_identico": true,
+  "annotazioni": 42,
+  "pagine_annotate_verificate": [
+    188,
+    189,
+    192,
+    194,
+    195,
+    196,
+    197,
+    203,
+    204,
+    205,
+    208,
+    209,
+    224,
+    225,
+    229,
+    232,
+    233,
+    235,
+    236,
+    241,
+    244,
+    246
+  ],
+  "sha256_pdf": "627fbf4c630b9c908faef09b7e4540c78c10fbfe9c3929aa5cd60b39cf9f7887",
+  "sha256_tex": "8bd736d9ff126da17a0ce42e33cc6936cd2f85851ead5d46214ad91eb2aaadbc",
+  "corpo_precedente_tex_identico": true,
+  "link_indici": {
+    "generale": 10,
+    "vq": 9
+  },
+  "conteggi": {
+    "Math": 134,
+    "Header": 16,
+    "Image": 5,
+    "Table": 2,
+    "CodeBlock": 2
+  },
+  "occorrenze_parole_prosa": 3230,
+  "parole_mancanti": {},
+  "avvisi_compilazione": [
+    "Overfull \\hbox (0.123pt too wide) in alignment at lines 1787--1805",
+    "Overfull \\hbox (0.123pt too wide) in alignment at lines 1805--1807",
+    "Overfull \\hbox (0.123pt too wide) in alignment at lines 1807--1810",
+    "Underfull \\hbox (badness 3590) in paragraph at lines 2588--2589",
+    "Underfull \\hbox (badness 1442) in paragraph at lines 2871--2873",
+    "Underfull \\hbox (badness 2302) in paragraph at lines 2871--2873",
+    "Underfull \\hbox (badness 1983) in paragraph at lines 3787--3788",
+    "Underfull \\hbox (badness 10000) in paragraph at lines 4165--4166",
+    "Underfull \\hbox (badness 4441) in paragraph at lines 5834--5836",
+    "Underfull \\hbox (badness 2134) in paragraph at lines 8720--8722",
+    "Underfull \\hbox (badness 2426) in paragraph at lines 9085--9087",
+    "Underfull \\hbox (badness 1509) in paragraph at lines 10961--10963",
+    "Underfull \\hbox (badness 1831) in paragraph at lines 13539--13540"
+  ],
+  "nuovi_avvisi": [
+    "Underfull \\hbox (badness 1831) in paragraph at lines 13539--13540"
+  ],
+  "controlli_numerici": 26,
+  "secondo_riscontro_trascrizione": {
+    "sezioni": [
+      "10.6.2",
+      "10.7"
+    ],
+    "pagine_pdf_riesaminate": [
+      278,
+      280
+    ]
+  },
+  "revisione_chiarezza": {
+    "capitolo": 10,
+    "sezioni_modificate": [
+      "10.2",
+      "10.3",
+      "10.4",
+      "10.5",
+      "10.6",
+      "10.7",
+      "10.9"
+    ],
+    "equazioni_in_display_codice_figure_conservati": true,
+    "controllo_visuale": {
+      "pagine": [
+        272,
+        280
+      ],
+      "esito": "PASS"
+    },
+    "backup": "_archivio/Dispensa_prima_revisione_chiarezza_VQVAE"
+  }
+}

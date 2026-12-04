@@ -1,0 +1,530 @@
+{
+  "data": "2026-11-17",
+  "pagine": 271,
+  "inizio_vae": 238,
+  "inizio_gan": 259,
+  "annotazioni_conservate": 36,
+  "oggetti_annotazione_con_popup": 41,
+  "annotazioni_riposizionate": [
+    {
+      "pagina_precedente": 241,
+      "pagina_nuova": 241,
+      "ancora": "Per z continuo,",
+      "delta_y": 0.0,
+      "rect_originale_pdf": [
+        419.277751,
+        493.202995,
+        589.5,
+        543.642787
+      ],
+      "rect_nuovo_pdf": [
+        419.277751,
+        493.202995,
+        589.5,
+        543.642787
+      ],
+      "testo": "Durante questo calcolo:\n- X resta fissato: è l’osservazione che stiamo valutando;\n- z varia: consideriamo tutti i suoi possibili valori;\n- l’integrale combina i contributi: il risultato dipende soltanto da x."
+    },
+    {
+      "pagina_precedente": 244,
+      "pagina_nuova": 244,
+      "ancora": "casi discreti si usa una somma sui possibili",
+      "delta_y": 0.0,
+      "rect_originale_pdf": [
+        290.609017,
+        621.172535,
+        589.533693,
+        641.666712
+      ],
+      "rect_nuovo_pdf": [
+        290.609017,
+        621.172535,
+        589.533693,
+        641.666712
+      ],
+      "testo": "Attenzione: z e a(z) sono due cose diverse. Il primo è il valore latente; il secondo è il risultato di una funzione applicata a quel valore."
+    }
+  ],
+  "pagine_contenuto_3_237_render_identico_scala_0_65": true,
+  "pagine_annotate_inalterate_scala_1_5": [
+    188,
+    189,
+    192,
+    194,
+    195,
+    196,
+    197,
+    203,
+    204,
+    205,
+    208,
+    209,
+    224,
+    225,
+    229,
+    232,
+    233,
+    235,
+    236
+  ],
+  "link_indici": {
+    "generale": 9,
+    "vae": 16,
+    "gan": 11
+  },
+  "destinazioni_interne_valide": true,
+  "annotazioni": [
+    {
+      "pagina": 188,
+      "tipo": "Highlight",
+      "testo": "",
+      "rect": [
+        62.36199951171875,
+        624.1102905273438,
+        532.90869140625,
+        663.7537231445312
+      ]
+    },
+    {
+      "pagina": 189,
+      "tipo": "FreeText",
+      "testo": "Questo è il nuovo embedding del nodo v, pronto per lo strato successivo.",
+      "rect": [
+        334.1879577636719,
+        123.48211669921875,
+        589.8296508789062,
+        147.59759521484375
+      ]
+    },
+    {
+      "pagina": 192,
+      "tipo": "FreeText",
+      "testo": "la sommatoria rappresenta il contributo dei vicini",
+      "rect": [
+        338.0574951171875,
+        86.4337158203125,
+        563.387939453125,
+        98.940673828125
+      ]
+    },
+    {
+      "pagina": 192,
+      "tipo": "FreeText",
+      "testo": "Il senso è confrontare il valore del nodo con il contributo normalizzato del suo vicinato.",
+      "rect": [
+        211.00828552246094,
+        144.47650146484375,
+        525.9826049804688,
+        154.40374755859375
+      ]
+    },
+    {
+      "pagina": 192,
+      "tipo": "FreeText",
+      "testo": "Significa che, applicandogli L, otteniamo lo stesso vettore moltiplicato per un numero",
+      "rect": [
+        284.5291442871094,
+        389.38116455078125,
+        589.8296508789062,
+        408.3373107910156
+      ]
+    },
+    {
+      "pagina": 192,
+      "tipo": "FreeText",
+      "testo": "Questo permette di costruire un filtro che conserva alcune componenti del segnale e attenua altre, scegliendo opportunamente il polinomio.",
+      "rect": [
+        65.90133666992188,
+        460.32232666015625,
+        464.0703125,
+        479.27850341796875
+      ]
+    },
+    {
+      "pagina": 192,
+      "tipo": "FreeText",
+      "testo": "È un prodotto scalare: moltiplichiamo le componenti corrispondenti e sommiamo. Il risultato è un numero, il coefficiente di \\(u_r\\).",
+      "rect": [
+        40.10454559326172,
+        747.3116455078125,
+        179.01577758789062,
+        784.3255615234375
+      ]
+    },
+    {
+      "pagina": 194,
+      "tipo": "FreeText",
+      "testo": "Sottrarre I significa sottrarre 1 a ogni elemento diagonale. Otteniamo così una matrice diagonale contenente i valori \\(\\tilde\\lambda_r\\).",
+      "rect": [
+        389.00616455078125,
+        534.2611083984375,
+        589.8296508789062,
+        562.24609375
+      ]
+    },
+    {
+      "pagina": 194,
+      "tipo": "FreeText",
+      "testo": "i coefficienti \\(c_k\\) sono gli stessi per tutti gli autovalori. Il risultato cambia perché cambia l’argomento in cui valutiamo i polinomi.",
+      "rect": [
+        408.3537292480469,
+        633.5787353515625,
+        554.3590698242188,
+        670.5926513671875
+      ]
+    },
+    {
+      "pagina": 194,
+      "tipo": "FreeText",
+      "testo": "Perché compare \\(\\simeq\\) invece di = ?  Un filtro generale potrebbe non coincidere esattamente con un polinomio di grado finito. In quel caso lo stiamo approssimando.",
+      "rect": [
+        73.64037322998047,
+        792.22900390625,
+        515.0189819335938,
+        811.1851806640625
+      ]
+    },
+    {
+      "pagina": 194,
+      "tipo": "FreeText",
+      "testo": "imparando coefficienti diversi, la rete impara filtri diversi.",
+      "rect": [
+        80.73448944091797,
+        816.7359619140625,
+        378.94091796875,
+        830.5327758789062
+      ]
+    },
+    {
+      "pagina": 195,
+      "tipo": "FreeText",
+      "testo": "Non serve che x sia un autovettore. Nella 6.9.2 avevamo studiato l’effetto su un singolo autovettore; qui abbiamo ottenuto un’uguaglianza fra operatori, valida per tutti i segnali.",
+      "rect": [
+        44.93422317504883,
+        512.9775390625,
+        589.5,
+        529.35400390625
+      ]
+    },
+    {
+      "pagina": 195,
+      "tipo": "FreeText",
+      "testo": "formula spettrale",
+      "rect": [
+        315.48529052734375,
+        594.8226318359375,
+        368.6221923828125,
+        603.4600219726562
+      ]
+    },
+    {
+      "pagina": 196,
+      "tipo": "FreeText",
+      "testo": "Ogni \\(v_k\\) è un vettore con un valore per nodo, ottenuto applicando al segnale il polinomio di ordine k.",
+      "rect": [
+        129.1034698486328,
+        98.818359375,
+        473.0992126464844,
+        108.1007080078125
+      ]
+    },
+    {
+      "pagina": 196,
+      "tipo": "FreeText",
+      "testo": "\\(-c_1Sx\\ : I contributi normalizzati dei vicini, moltiplicati per \\(-c_1\\)",
+      "rect": [
+        329.0285949707031,
+        537.6336669921875,
+        551.134521484375,
+        546.916015625
+      ]
+    },
+    {
+      "pagina": 196,
+      "tipo": "FreeText",
+      "testo": "Prima avevamo due coefficienti indipendenti. Ora scegliamo di legarli usando un solo parametro apprendibile \\(\\theta\\)",
+      "rect": [
+        306.4564208984375,
+        566.0101318359375,
+        568.5473022460938,
+        583.0315551757812
+      ]
+    },
+    {
+      "pagina": 197,
+      "tipo": "FreeText",
+      "testo": "S tilde ha dimensione NxN ,\nH^l ha dimensione NxF_in\nW^l ha dimensione F_in x F_out \nin output si avrà dimensione N x F_out \nquindi il numero di nodi è lo stesso della partenza mentre il numero di feature può cambiare",
+      "rect": [
+        397.3901062011719,
+        377.5275573730469,
+        574.9965209960938,
+        428.08477783203125
+      ]
+    },
+    {
+      "pagina": 203,
+      "tipo": "FreeText",
+      "testo": "Il decoder è la funzione che combina le due rappresentazioni.",
+      "rect": [
+        343.86175537109375,
+        212.8267822265625,
+        545.3302001953125,
+        232.42779541015625
+      ]
+    },
+    {
+      "pagina": 204,
+      "tipo": "FreeText",
+      "testo": "Il vettore a_pool contiene i parametri che il modello usa per attribuire un punteggio a ogni riga. Durante l’addestramento, il modello impara i coefficienti di a_pool in base al compito di classificazione.",
+      "rect": [
+        348.3761901855469,
+        691.6712646484375,
+        589.8296508789062,
+        730.6199340820312
+      ]
+    },
+    {
+      "pagina": 205,
+      "tipo": "FreeText",
+      "testo": "qK^T La query q si confronta con una chiave per nodo e produce tre score.",
+      "rect": [
+        269.0510559082031,
+        346.5782165527344,
+        549.19970703125,
+        366.1792907714844
+      ]
+    },
+    {
+      "pagina": 205,
+      "tipo": "FreeText",
+      "testo": "Gli score diventano tre pesi, uno per nodo.",
+      "rect": [
+        405.7740783691406,
+        376.88946533203125,
+        568.5473022460938,
+        386.81671142578125
+      ]
+    },
+    {
+      "pagina": 205,
+      "tipo": "FreeText",
+      "testo": "I pesi combinano le tre righe di \\(V\\) in un unico vettore.",
+      "rect": [
+        320.6446533203125,
+        394.94720458984375,
+        532.4318237304688,
+        404.8744812011719
+      ]
+    },
+    {
+      "pagina": 208,
+      "tipo": "Highlight",
+      "testo": "",
+      "rect": [
+        62.36199951171875,
+        355.5862731933594,
+        529.2852172851562,
+        381.6817321777344
+      ]
+    },
+    {
+      "pagina": 209,
+      "tipo": "Highlight",
+      "testo": "",
+      "rect": [
+        62.36199951171875,
+        565.3242797851562,
+        532.9127807617188,
+        591.4187622070312
+      ]
+    },
+    {
+      "pagina": 224,
+      "tipo": "Highlight",
+      "testo": "",
+      "rect": [
+        190.71847534179688,
+        625.8822631835938,
+        518.864013671875,
+        638.427734375
+      ]
+    },
+    {
+      "pagina": 225,
+      "tipo": "FreeText",
+      "testo": "Restituire sempre l’immagine media del dataset, facendo collassare la rappresentazione in un unico codice (representation collapse).",
+      "rect": [
+        133.20156860351562,
+        697.8499755859375,
+        589.5,
+        715.795654296875
+      ]
+    },
+    {
+      "pagina": 229,
+      "tipo": "FreeText",
+      "testo": "La L1 incoraggia quindi a usare le attivazioni quando il loro contributo alla ricostruzione ne giustifica il costo.",
+      "rect": [
+        66.33547973632812,
+        367.4549865722656,
+        442.35418701171875,
+        376.48065185546875
+      ]
+    },
+    {
+      "pagina": 232,
+      "tipo": "FreeText",
+      "testo": "esprime l’errore medio di ricostruzione, considerando sia i diversi dati sia le diverse perturbazioni di rumore:",
+      "rect": [
+        411.02862548828125,
+        149.73193359375,
+        567.2337646484375,
+        196.98602294921875
+      ]
+    },
+    {
+      "pagina": 232,
+      "tipo": "FreeText",
+      "testo": "La stessa immagine può essere alterata in molti modi. Ogni perturbazione può produrre un errore diverso. Vogliamo che la ricostruzione sia buona in media rispetto a queste perturbazioni. Infine consideriamo tutti gli \\(n\\) esempi del dataset: sommiamo i loro errori medi e dividiamo per \\(n\\).",
+      "rect": [
+        32.759910583496094,
+        151.643310546875,
+        197.24789428710938,
+        207.18023681640625
+      ]
+    },
+    {
+      "pagina": 233,
+      "tipo": "Highlight",
+      "testo": "",
+      "rect": [
+        62.36199951171875,
+        344.5312805175781,
+        511.1316833496094,
+        357.0767517089844
+      ]
+    },
+    {
+      "pagina": 235,
+      "tipo": "FreeText",
+      "testo": "penalità sulla sensibilità del codice",
+      "rect": [
+        393.18865966796875,
+        201.81103515625,
+        506.0682678222656,
+        212.1109619140625
+      ]
+    },
+    {
+      "pagina": 235,
+      "tipo": "FreeText",
+      "testo": "la derivata Misura quanto cambia il codice prodotto dall’encoder quando modifichiamo l’ingresso. Penalizzarne la grandezza incoraggia l’encoder a reagire in modo contenuto alle piccole perturbazioni.",
+      "rect": [
+        272.7690734863281,
+        167.40545654296875,
+        542.38525390625,
+        195.54534912109375
+      ]
+    },
+    {
+      "pagina": 236,
+      "tipo": "FreeText",
+      "testo": "| Direzione nel disegno | Comportamento desiderato del codice |\n|---|---|\n| Rossa, lungo la struttura dei dati | Conservare la sensibilità necessaria alla ricostruzione |\n| Blu, trasversale alla struttura | Attenuare la sensibilità alle perturbazioni |",
+      "rect": [
+        76.52973175048828,
+        340.5649108886719,
+        370.9944152832031,
+        377.6247253417969
+      ]
+    },
+    {
+      "pagina": 236,
+      "tipo": "FreeText",
+      "testo": "La curva tratteggiata rappresenta schematicamente il manifold dei dati nello spazio di ingresso: la struttura lungo cui si organizzano le immagini plausibili delle cifre.",
+      "rect": [
+        46.77714920043945,
+        297.87646484375,
+        579.1464233398438,
+        316.459228515625
+      ]
+    },
+    {
+      "pagina": 241,
+      "tipo": "FreeText",
+      "testo": "Durante questo calcolo:\n- X resta fissato: è l’osservazione che stiamo valutando;\n- z varia: consideriamo tutti i suoi possibili valori;\n- l’integrale combina i contributi: il risultato dipende soltanto da x.",
+      "rect": [
+        419.2777404785156,
+        298.24725341796875,
+        589.5,
+        348.68701171875
+      ]
+    },
+    {
+      "pagina": 244,
+      "tipo": "FreeText",
+      "testo": "Attenzione: z e a(z) sono due cose diverse. Il primo è il valore latente; il secondo è il risultato di una funzione applicata a quel valore.",
+      "rect": [
+        290.6090087890625,
+        200.22332763671875,
+        589.53369140625,
+        220.71746826171875
+      ]
+    }
+  ],
+  "sha256_pdf": "c89e5654820958467dca221ba78b2a647246944ca3c0d933fa1540fa1ad99d6c",
+  "sha256_tex": "e3abf59d86ac2af3ef98b6f6199804fc54401c107c30c62662c12b5ecef0ccd9",
+  "contenuto": {
+    "data": "2026-11-17",
+    "capitoli_1_7_identici_byte_per_byte": true,
+    "formule_vae_precedenti_conservate": 217,
+    "conteggi_vae_gan": {
+      "Math": 389,
+      "Header": 90,
+      "Image": 16,
+      "Table": 3
+    },
+    "occorrenze_parole_prosa": 9504,
+    "parole_mancanti_nel_pdf": {},
+    "etichette_duplicate": [],
+    "riferimenti_irrisolti": [],
+    "asset_tutti_presenti": true,
+    "blocchi_fuori_area_controllata": [],
+    "sha256_tex": "e3abf59d86ac2af3ef98b6f6199804fc54401c107c30c62662c12b5ecef0ccd9",
+    "tavole_per_ispezione_visuale": [
+      "qa_238.png",
+      "qa_244.png",
+      "qa_250.png",
+      "qa_256.png",
+      "qa_262.png",
+      "qa_268.png"
+    ]
+  },
+  "conservazione_blocchi_vae": {
+    "blocchi_vae_precedenti": 140,
+    "tutti_riscontrati": true
+  },
+  "controlli_numerici_pass": 27,
+  "controllo_visuale": {
+    "completato": true,
+    "pagine_renderizzate_e_ispezionate": [
+      238,
+      271
+    ],
+    "copertina_e_indice": [
+      1,
+      2
+    ],
+    "dettagli_formula": [
+      256,
+      257,
+      263,
+      264
+    ],
+    "titoli_isolati_corretti": true,
+    "esito": "PASS"
+  },
+  "ritagli_annotazioni_vae_render_identici_scala_1_5": [
+    241,
+    244
+  ]
+}

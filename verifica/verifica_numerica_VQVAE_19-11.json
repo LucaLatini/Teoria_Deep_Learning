@@ -1,0 +1,162 @@
+{
+  "data": "2026-11-19",
+  "controlli": [
+    {
+      "nome": "Livelli RGB per canale",
+      "risultato": 256,
+      "atteso": 256,
+      "esito": "PASS"
+    },
+    {
+      "nome": "Loss hard iniziale",
+      "risultato": 400,
+      "atteso": 400,
+      "esito": "PASS"
+    },
+    {
+      "nome": "Loss senza cambio indice",
+      "risultato": 400,
+      "atteso": 400,
+      "esito": "PASS"
+    },
+    {
+      "nome": "Loss con cambio indice",
+      "risultato": 2500,
+      "atteso": 2500,
+      "esito": "PASS"
+    },
+    {
+      "nome": "Obiettivo beta-VAE beta=1",
+      "risultato": -3.4,
+      "atteso": -3.4,
+      "esito": "PASS"
+    },
+    {
+      "nome": "Obiettivo beta-VAE beta=0.25",
+      "risultato": -3.1,
+      "atteso": -3.1,
+      "esito": "PASS"
+    },
+    {
+      "nome": "Distanza quadratica codice 1",
+      "risultato": 0.6800000000000002,
+      "atteso": 0.68,
+      "esito": "PASS"
+    },
+    {
+      "nome": "Distanza quadratica codice 2",
+      "risultato": 0.07999999999999999,
+      "atteso": 0.08,
+      "esito": "PASS"
+    },
+    {
+      "nome": "Distanza quadratica codice 3",
+      "risultato": 1.2800000000000002,
+      "atteso": 1.28,
+      "esito": "PASS"
+    },
+    {
+      "nome": "Indice selezionato a base uno",
+      "risultato": 2,
+      "atteso": 2,
+      "esito": "PASS"
+    },
+    {
+      "nome": "Valore forward STE, coordinata 1",
+      "risultato": 1.0,
+      "atteso": 1,
+      "esito": "PASS"
+    },
+    {
+      "nome": "Jacobiano STE a correzione fissata, coordinata 1",
+      "risultato": 1.000000000001,
+      "atteso": 1,
+      "esito": "PASS"
+    },
+    {
+      "nome": "Gradiente VQ per differenze finite, coordinata 1",
+      "risultato": 0.4000000000004,
+      "atteso": 0.4,
+      "esito": "PASS"
+    },
+    {
+      "nome": "Gradiente commitment per differenze finite, coordinata 1",
+      "risultato": -0.09999999999957958,
+      "atteso": -0.1,
+      "esito": "PASS"
+    },
+    {
+      "nome": "Passo del prototipo, coordinata 1",
+      "risultato": 0.95999999999996,
+      "atteso": 0.96,
+      "esito": "PASS"
+    },
+    {
+      "nome": "Valore forward STE, coordinata 2",
+      "risultato": 0.0,
+      "atteso": 0,
+      "esito": "PASS"
+    },
+    {
+      "nome": "Jacobiano STE a correzione fissata, coordinata 2",
+      "risultato": 1.000000000001,
+      "atteso": 1,
+      "esito": "PASS"
+    },
+    {
+      "nome": "Gradiente VQ per differenze finite, coordinata 2",
+      "risultato": -0.4000000000004,
+      "atteso": -0.4,
+      "esito": "PASS"
+    },
+    {
+      "nome": "Gradiente commitment per differenze finite, coordinata 2",
+      "risultato": 0.1000000000001,
+      "atteso": 0.1,
+      "esito": "PASS"
+    },
+    {
+      "nome": "Passo del prototipo, coordinata 2",
+      "risultato": 0.040000000000040004,
+      "atteso": 0.04,
+      "esito": "PASS"
+    },
+    {
+      "nome": "Commitment pesato",
+      "risultato": 0.019999999999999997,
+      "atteso": 0.02,
+      "esito": "PASS"
+    },
+    {
+      "nome": "Indici nella griglia",
+      "risultato": 1024,
+      "atteso": 1024,
+      "esito": "PASS"
+    },
+    {
+      "nome": "Bit per indice",
+      "risultato": 9.0,
+      "atteso": 9,
+      "esito": "PASS"
+    },
+    {
+      "nome": "Bit della griglia",
+      "risultato": 9216,
+      "atteso": 9216,
+      "esito": "PASS"
+    },
+    {
+      "nome": "Bit di RGB non compresso",
+      "risultato": 393216,
+      "atteso": 393216,
+      "esito": "PASS"
+    },
+    {
+      "nome": "Rapporto fra dimensioni illustrative",
+      "risultato": 42.666666666666664,
+      "atteso": 42.67,
+      "esito": "PASS"
+    }
+  ],
+  "tutti_pass": true
+}

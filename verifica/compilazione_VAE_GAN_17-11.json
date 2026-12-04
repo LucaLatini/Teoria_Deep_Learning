@@ -1,0 +1,21 @@
+{
+  "data": "2026-11-17",
+  "passaggi": [
+    0,
+    0
+  ],
+  "avvisi": [
+    "Overfull \\hbox (0.123pt too wide) in alignment at lines 1787--1805",
+    "Overfull \\hbox (0.123pt too wide) in alignment at lines 1805--1807",
+    "Overfull \\hbox (0.123pt too wide) in alignment at lines 1807--1810",
+    "Underfull \\hbox (badness 3590) in paragraph at lines 2588--2589",
+    "Underfull \\hbox (badness 1442) in paragraph at lines 2871--2873",
+    "Underfull \\hbox (badness 2302) in paragraph at lines 2871--2873",
+    "Underfull \\hbox (badness 1983) in paragraph at lines 3787--3788",
+    "Underfull \\hbox (badness 10000) in paragraph at lines 4165--4166",
+    "Underfull \\hbox (badness 4441) in paragraph at lines 5834--5836",
+    "Underfull \\hbox (badness 2134) in paragraph at lines 8720--8722",
+    "Underfull \\hbox (badness 2426) in paragraph at lines 9085--9087",
+    "Underfull \\hbox (badness 1509) in paragraph at lines 10961--10963"
+  ]
+}

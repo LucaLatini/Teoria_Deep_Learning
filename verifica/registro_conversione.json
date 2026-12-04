@@ -1,5 +1,5 @@
 {
-  "ambito": "Dispensa per argomenti MLP, CNN, RNN, TCN, Transformer, GNN, Autoencoder e VAE. Le conversioni Markdown e le lezioni GNN fino al 30 ottobre sono documentate nelle verifiche storiche. Autoencoder e VAE sono stesure dirette nel sorgente LaTeX: Autoencoder da Autoencoders.pdf e 11-11.txt fino alla slide 36; VAE da 08 VAE  GAN.pdf e 12-11.txt fino alla slide stampata 26, pagina fisica 32. Manuale introduttivo separato.",
+  "ambito": "Dispensa in dieci capitoli fino al VQ-VAE. L’aggiornamento del 19 novembre 2026 arriva al prior appreso della slide stampata 33 (pagina PDF 39). Le lezioni precedenti sono documentate nei rispettivi rapporti.",
   "fonti": [
     {
       "file": "mlp_appunti_completi.md",
@@ -64779,6 +64779,199 @@
         236
       ],
       "sha256": "3a5075cda6192615aa627f02d57e0112de974acc120fe2d1ef46265a7444c3d4"
+    },
+    "vae_slide_27_annotata.png": {
+      "origine": "08 VAE  GAN.pdf",
+      "pagina_pdf": 33,
+      "slide": 27,
+      "rettangolo": null,
+      "tipo": "slide intera annotata",
+      "sha256": "589aae2aa0d7e64430556d1c160dfbf67c672604e4216fcb413fa707dd9852ca"
+    },
+    "vae_slide_30_campioni.png": {
+      "origine": "08 VAE  GAN.pdf",
+      "pagina_pdf": 36,
+      "slide": 30,
+      "rettangolo": [
+        12,
+        50,
+        445,
+        240
+      ],
+      "tipo": "ritaglio della porzione visibile della slide",
+      "sha256": "7aef4c55980e257e238206ee317dba344de9761bec9d5cb775a1332c9d694ef7"
+    },
+    "gan_slide_35_architettura.png": {
+      "origine": "08 VAE  GAN.pdf",
+      "pagina_pdf": 41,
+      "slide": 35,
+      "rettangolo": [
+        143,
+        88,
+        418,
+        213
+      ],
+      "tipo": "ritaglio della porzione visibile della slide",
+      "sha256": "2150dec0187b059a93c17245113a6b3621eb04baffc81dce5b1f184b0133d599"
+    },
+    "gan_slide_40_obiettivi.png": {
+      "origine": "08 VAE  GAN.pdf",
+      "pagina_pdf": 46,
+      "slide": 40,
+      "rettangolo": [
+        250,
+        90,
+        448,
+        230
+      ],
+      "tipo": "ritaglio della porzione visibile della slide",
+      "sha256": "f52b9ddc719b96b740817583c568509ebc5bc0c09219818d1e0d88be55821bd2"
+    },
+    "gan_slide_43_cifre_vicini.png": {
+      "origine": "08 VAE  GAN.pdf",
+      "pagina_pdf": 49,
+      "slide": 43,
+      "rettangolo": [
+        92,
+        62,
+        453.54,
+        242
+      ],
+      "tipo": "ritaglio della porzione visibile della slide",
+      "sha256": "cf20a802cbbb8c8c4112f8a4c4e4151f95513489c0e0bd0b072ebddf938b9389"
+    },
+    "gan_slide_44_volti_vicini.png": {
+      "origine": "08 VAE  GAN.pdf",
+      "pagina_pdf": 50,
+      "slide": 44,
+      "rettangolo": [
+        92,
+        64,
+        453.54,
+        244
+      ],
+      "tipo": "ritaglio della porzione visibile della slide",
+      "sha256": "f87792226f2822a57a636f076d63ce773207a15c494d6d3ac275e3fb04db2004"
+    },
+    "gan_slide_45_cifar_vicini.png": {
+      "origine": "08 VAE  GAN.pdf",
+      "pagina_pdf": 51,
+      "slide": 45,
+      "rettangolo": [
+        92,
+        63,
+        453.54,
+        243
+      ],
+      "tipo": "ritaglio della porzione visibile della slide",
+      "sha256": "399c443c9b963296435e087eb0dc78527afe2e3736fe30d20f793898e7ab27f5"
+    },
+    "gan_slide_46_interni.png": {
+      "origine": "08 VAE  GAN.pdf",
+      "pagina_pdf": 52,
+      "slide": 46,
+      "rettangolo": [
+        110,
+        75,
+        453,
+        241
+      ],
+      "tipo": "ritaglio della porzione visibile della slide",
+      "sha256": "29878878b2553d5ecd52bc31f0d83237e7e5bd1903de4f48a7db75bbcccc29d5"
+    },
+    "gan_slide_47_interpolazione.png": {
+      "origine": "08 VAE  GAN.pdf",
+      "pagina_pdf": 53,
+      "slide": 47,
+      "rettangolo": [
+        50,
+        60,
+        402,
+        239
+      ],
+      "tipo": "ritaglio della porzione visibile della slide",
+      "sha256": "b213f3cf2aba5a421ff7c25d72e685c9ee72a333cc1597d450caad92f2bb564c"
+    },
+    "gan_slide_48_aritmetica.png": {
+      "origine": "08 VAE  GAN.pdf",
+      "pagina_pdf": 54,
+      "slide": 48,
+      "rettangolo": [
+        74,
+        68,
+        378,
+        224
+      ],
+      "tipo": "ritaglio della porzione visibile della slide",
+      "sha256": "8433444754a72b69f9d15d6d16f55ad4ebe55180f6d57f6658b7a9228f917ee3"
+    },
+    "gan_slide_50_cyclegan.png": {
+      "origine": "08 VAE  GAN.pdf",
+      "pagina_pdf": 56,
+      "slide": 50,
+      "rettangolo": [
+        62,
+        62,
+        448,
+        223
+      ],
+      "tipo": "ritaglio della porzione visibile della slide",
+      "sha256": "732962e9848a0c537185914f51c787b0a22443d7f044d13a1a0f809a4ffb5c38"
+    },
+    "vq_slide_11_annotata.png": {
+      "origine": "09 Discrete AI VQVAE and PixelCNN.pdf",
+      "slide": 11,
+      "pagina_pdf": 12,
+      "ritaglio": null,
+      "sha256": "3ac8c0d1735d923ecb46553178f381f34d06b9d3d5a39d6c3db3c50a60bfc1cb"
+    },
+    "vq_slide_15_confronto.png": {
+      "origine": "09 Discrete AI VQVAE and PixelCNN.pdf",
+      "slide": 15,
+      "pagina_pdf": 17,
+      "ritaglio": [
+        77,
+        94,
+        380,
+        190
+      ],
+      "sha256": "5def16306dc11ffedb4ec688d7f0addf2be3014a8f6885314bac0c881f8b6ac6"
+    },
+    "vq_slide_22_architettura.png": {
+      "origine": "09 Discrete AI VQVAE and PixelCNN.pdf",
+      "slide": 22,
+      "pagina_pdf": 26,
+      "ritaglio": [
+        11,
+        42,
+        442,
+        176
+      ],
+      "sha256": "23eb71f6cd39ec93e6cc4f1db078cdd2d16032a856574460bfca0ab38f8dfed9"
+    },
+    "vq_slide_29_compressione.png": {
+      "origine": "09 Discrete AI VQVAE and PixelCNN.pdf",
+      "slide": 29,
+      "pagina_pdf": 33,
+      "ritaglio": [
+        62,
+        130,
+        395,
+        217
+      ],
+      "sha256": "d9fe00c6faf79aaf3d9a636f9081ded1c55c00b7d41f859d304a25602209926a"
+    },
+    "vq_slide_31_campioni.png": {
+      "origine": "09 Discrete AI VQVAE and PixelCNN.pdf",
+      "slide": 31,
+      "pagina_pdf": 35,
+      "ritaglio": [
+        38,
+        44,
+        414,
+        184
+      ],
+      "sha256": "a5c781216087290778706e66ae2c7d646fe7da01a4a39e119b1b49fd16b41b06"
     }
   },
   "verifiche": [],
@@ -64791,12 +64984,14 @@
       "Transformer",
       "GNN",
       "Autoencoder",
-      "VAE"
+      "VAE",
+      "GAN",
+      "VQ-VAE"
     ],
     "indice_generale": "soli argomenti principali",
     "indici_locali": "uno per ciascun argomento",
     "separazione_sorgente_condivisa": "TCN e Transformer separati allo stesso livello",
-    "verifica": "Otto capitoli; un indice generale e un indice locale per argomento. Nessun finale autonomo di riepilogo o errata."
+    "verifica": "Dieci capitoli, con indice generale e indici navigabili per argomento."
   },
   "stesure_da_fonti": [
     {
@@ -64854,6 +65049,47 @@
       ],
       "rapporto": "verifica/Verifica_VAE_2026-11-12.md",
       "controllo_fonti": "verifica/fonti_VAE_12-11.json"
+    },
+    {
+      "data": "2026-11-17",
+      "capitoli": [
+        8,
+        9
+      ],
+      "argomenti": [
+        "VAE",
+        "GAN"
+      ],
+      "sorgente": "Dispensa_Deep_Learning.tex",
+      "fonti": [
+        "03_Fonti/Slide/08 VAE  GAN.pdf",
+        "03_Fonti/Trascrizioni/17-11.txt"
+      ],
+      "ripasso_integrato": [
+        "KL",
+        "famiglia gaussiana",
+        "prior",
+        "generazione"
+      ],
+      "vae_slide_finale": 30,
+      "gan_slide_finale": 53,
+      "pagina_pdf_fonte_finale": 59,
+      "rapporto": "verifica/Verifica_VAE_GAN_2026-11-17.md",
+      "controllo_fonti": "verifica/fonti_VAE_GAN_17-11.json"
+    },
+    {
+      "data": "2026-11-19",
+      "capitolo": 10,
+      "argomento": "VQ-VAE",
+      "sorgente": "Dispensa_Deep_Learning.tex",
+      "fonti": [
+        "03_Fonti/Slide/09 Discrete AI VQVAE and PixelCNN.pdf",
+        "03_Fonti/Trascrizioni/19-11.txt"
+      ],
+      "slide_finale": 33,
+      "pagina_pdf_finale": 39,
+      "rapporto": "verifica/Verifica_VQVAE_2026-11-19.md",
+      "controllo_fonti": "verifica/fonti_VQVAE_19-11.json"
     }
   ]
 }

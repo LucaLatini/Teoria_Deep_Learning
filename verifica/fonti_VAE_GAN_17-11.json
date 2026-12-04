@@ -1,0 +1,288 @@
+{
+  "data": "2026-11-17",
+  "fonti": [
+    {
+      "file": "03_Fonti\\Slide\\08 VAE  GAN.pdf",
+      "bytes": 24980213,
+      "sha256": "75a3fa10072591547df8e2d2ee5d14f87c83f1a187bffb01869de787edf56bf0"
+    },
+    {
+      "file": "03_Fonti\\Trascrizioni\\17-11.txt",
+      "bytes": 50092,
+      "sha256": "3e6355ec302f23ae91b4385dee36c711e4ad3ccc268258ca11c1220da2e2f0ff"
+    }
+  ],
+  "trascrizione": {
+    "caratteri_decodificati": 50075,
+    "intervalli_letti": [
+      [
+        0,
+        18000
+      ],
+      [
+        18000,
+        36000
+      ],
+      [
+        36000,
+        50075
+      ]
+    ],
+    "letta_integralmente": true
+  },
+  "slide": {
+    "pagine_fisiche": 60,
+    "numeri_stampati": 54,
+    "lette_e_renderizzate": [
+      1,
+      60
+    ],
+    "animazioni_slide_7": [
+      7,
+      13
+    ],
+    "vae_nuovo": [
+      27,
+      30
+    ],
+    "gan": [
+      32,
+      53
+    ],
+    "ultima_pagina_didattica": 59,
+    "annotazioni_presenti": [
+      {
+        "pagina": 33,
+        "tipo": [
+          2,
+          "FreeText"
+        ],
+        "contenuto": "standar destribution",
+        "rect": [
+          318.64447021484375,
+          224.39125061035156,
+          411.0242004394531,
+          236.5579833984375
+        ]
+      },
+      {
+        "pagina": 33,
+        "tipo": [
+          2,
+          "FreeText"
+        ],
+        "contenuto": "means and covarians",
+        "rect": [
+          364.4070129394531,
+          184.7989501953125,
+          432.6199951171875,
+          193.3663787841797
+        ]
+      }
+    ]
+  },
+  "ripasso_integrato": [
+    {
+      "destinazione": "8.5",
+      "tema": "significato della scelta variazionale"
+    },
+    {
+      "destinazione": "8.6",
+      "tema": "stima Monte Carlo della KL e distinzione fra i confronti"
+    },
+    {
+      "destinazione": "8.11",
+      "tema": "trattabilita delle gaussiane e campionamento nell inizializzazione"
+    },
+    {
+      "destinazione": "8.13",
+      "tema": "prior fissato, parametri dipendenti da x, compromesso con la ricostruzione"
+    },
+    {
+      "destinazione": "8.14",
+      "tema": "perche il decoder puo ricevere nuovi campioni dal prior"
+    }
+  ],
+  "precisazioni_locali": [
+    "Minimizzazione dell opposto dell ELBO",
+    "Varianza rispetto a deviazione standard nei diagrammi 27-29 e nell esempio orale",
+    "Campioni di uguale distribuzione, non necessariamente uguali numericamente",
+    "Limiti del richiamo al posterior collapse per spiegare la sfocatura",
+    "Convenzione reale=1 nelle formule GAN",
+    "Correzione del limite nella slide 39: D(G(z)) tende a 0 nel caso discusso",
+    "Gradiente della loss rispetto al logit, distinto dalla sola derivata del logaritmo",
+    "Stesso intento delle loss G, non equivalenza algebrica",
+    "Valutazione del rapporto passi D/G come iperparametro",
+    "Vicino nel training set non prova da solo memorizzazione",
+    "Loss learned riferito al feedback discriminativo",
+    "No evaluation metric non interpretato come impossibilita assoluta di valutazione",
+    "Diffusione solo come cenno finale, non semplicemente VAE piu profondo"
+  ],
+  "refusi_ricostruiti": {
+    "genetic model": "generative model",
+    "Latin variable": "latent variable",
+    "anonymous detection": "anomaly detection",
+    "elbow / angle / ELVO": "ELBO",
+    "AL / Keyel": "KL",
+    "oceans / junctions": "Gaussian, dove il contesto e univoco",
+    "Q / U nelle formule corrotte": "q come posterior approssimato",
+    "genetic adversarial / giant battery cell networks": "generative adversarial networks",
+    "DGG / RASNA": "VGG / ResNet nel richiamo alle reti preaddestrate",
+    "Munchi-Tarlo": "Monte Carlo",
+    "C part 10": "CIFAR-10"
+  },
+  "parti_solo_slide": [
+    "Interpolazione DCGAN, slide 47, senza sviluppo tecnico orale",
+    "LSGAN e varianti Wasserstein, solo richiamate",
+    "Progressive GAN e StyleGAN, slide 51-52"
+  ],
+  "esclusioni": [
+    "Ripetizioni verbali senza informazioni nuove, fuse con i punti pertinenti",
+    "Interruzioni e risposte prive di contenuto didattico",
+    "Frammenti fonetici irrecuperabili e nomi di esempi non univoci",
+    "Divisori, agenda e ringraziamenti come pagine autonome",
+    "Ripetizione della griglia di cifre della slide 42, rappresentata nella 43 con vicini",
+    "Nessuna derivazione aggiunta per Wasserstein, CycleGAN o diffusione"
+  ],
+  "figure": [
+    {
+      "file": "figure/vae_slide_27_annotata.png",
+      "pagina_pdf": 33,
+      "slide": 27,
+      "rettangolo": null,
+      "tipo": "slide intera annotata",
+      "sha256": "589aae2aa0d7e64430556d1c160dfbf67c672604e4216fcb413fa707dd9852ca"
+    },
+    {
+      "file": "figure/vae_slide_30_campioni.png",
+      "pagina_pdf": 36,
+      "slide": 30,
+      "rettangolo": [
+        12,
+        50,
+        445,
+        240
+      ],
+      "tipo": "ritaglio della porzione visibile della slide",
+      "sha256": "7aef4c55980e257e238206ee317dba344de9761bec9d5cb775a1332c9d694ef7"
+    },
+    {
+      "file": "figure/gan_slide_35_architettura.png",
+      "pagina_pdf": 41,
+      "slide": 35,
+      "rettangolo": [
+        143,
+        88,
+        418,
+        213
+      ],
+      "tipo": "ritaglio della porzione visibile della slide",
+      "sha256": "2150dec0187b059a93c17245113a6b3621eb04baffc81dce5b1f184b0133d599"
+    },
+    {
+      "file": "figure/gan_slide_40_obiettivi.png",
+      "pagina_pdf": 46,
+      "slide": 40,
+      "rettangolo": [
+        250,
+        90,
+        448,
+        230
+      ],
+      "tipo": "ritaglio della porzione visibile della slide",
+      "sha256": "f52b9ddc719b96b740817583c568509ebc5bc0c09219818d1e0d88be55821bd2"
+    },
+    {
+      "file": "figure/gan_slide_43_cifre_vicini.png",
+      "pagina_pdf": 49,
+      "slide": 43,
+      "rettangolo": [
+        92,
+        62,
+        453.54,
+        242
+      ],
+      "tipo": "ritaglio della porzione visibile della slide",
+      "sha256": "cf20a802cbbb8c8c4112f8a4c4e4151f95513489c0e0bd0b072ebddf938b9389"
+    },
+    {
+      "file": "figure/gan_slide_44_volti_vicini.png",
+      "pagina_pdf": 50,
+      "slide": 44,
+      "rettangolo": [
+        92,
+        64,
+        453.54,
+        244
+      ],
+      "tipo": "ritaglio della porzione visibile della slide",
+      "sha256": "f87792226f2822a57a636f076d63ce773207a15c494d6d3ac275e3fb04db2004"
+    },
+    {
+      "file": "figure/gan_slide_45_cifar_vicini.png",
+      "pagina_pdf": 51,
+      "slide": 45,
+      "rettangolo": [
+        92,
+        63,
+        453.54,
+        243
+      ],
+      "tipo": "ritaglio della porzione visibile della slide",
+      "sha256": "399c443c9b963296435e087eb0dc78527afe2e3736fe30d20f793898e7ab27f5"
+    },
+    {
+      "file": "figure/gan_slide_46_interni.png",
+      "pagina_pdf": 52,
+      "slide": 46,
+      "rettangolo": [
+        110,
+        75,
+        453,
+        241
+      ],
+      "tipo": "ritaglio della porzione visibile della slide",
+      "sha256": "29878878b2553d5ecd52bc31f0d83237e7e5bd1903de4f48a7db75bbcccc29d5"
+    },
+    {
+      "file": "figure/gan_slide_47_interpolazione.png",
+      "pagina_pdf": 53,
+      "slide": 47,
+      "rettangolo": [
+        50,
+        60,
+        402,
+        239
+      ],
+      "tipo": "ritaglio della porzione visibile della slide",
+      "sha256": "b213f3cf2aba5a421ff7c25d72e685c9ee72a333cc1597d450caad92f2bb564c"
+    },
+    {
+      "file": "figure/gan_slide_48_aritmetica.png",
+      "pagina_pdf": 54,
+      "slide": 48,
+      "rettangolo": [
+        74,
+        68,
+        378,
+        224
+      ],
+      "tipo": "ritaglio della porzione visibile della slide",
+      "sha256": "8433444754a72b69f9d15d6d16f55ad4ebe55180f6d57f6658b7a9228f917ee3"
+    },
+    {
+      "file": "figure/gan_slide_50_cyclegan.png",
+      "pagina_pdf": 56,
+      "slide": 50,
+      "rettangolo": [
+        62,
+        62,
+        448,
+        223
+      ],
+      "tipo": "ritaglio della porzione visibile della slide",
+      "sha256": "732962e9848a0c537185914f51c787b0a22443d7f044d13a1a0f809a4ffb5c38"
+    }
+  ],
+  "fonti_web_usate": false
+}

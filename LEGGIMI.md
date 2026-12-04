@@ -1,6 +1,6 @@
 # Dispensa di teoria — Deep Learning
 
-La dispensa comprende, nell’ordine, MLP, CNN, RNN, TCN, Transformer, GNN, Autoencoder e VAE. Il manuale introduttivo di Machine Learning è escluso come richiesto.
+La dispensa comprende, nell’ordine, MLP, CNN, RNN, TCN, Transformer, GNN, Autoencoder, VAE, GAN, VQ-VAE, PixelCNN, Gumbel-Softmax, self-supervised learning, apprendimento contrastivo, SimCLR, Barlow Twins, reti siamesi e DINO, CLIP. Il manuale introduttivo di Machine Learning è escluso come richiesto.
 
 - `Dispensa_Deep_Learning.pdf`: documento pronto da leggere, con indice navigabile.
 - `Dispensa_Deep_Learning.tex`: unico sorgente LaTeX, contenente tutto il testo.
@@ -35,7 +35,7 @@ Il rapporto tecnico conserva anche i casi in cui il lettore LaTeX di Pandoc inte
 
 ## Struttura per argomento
 
-L’indice generale contiene soltanto gli otto argomenti principali. Ogni capitolo apre su una nuova pagina e contiene il proprio elenco navigabile delle sezioni. TCN e Transformer sono capitoli separati; il corpo teorico preesistente è conservato integralmente.
+L’indice generale contiene soltanto i dieci argomenti principali. Ogni capitolo apre su una nuova pagina e contiene il proprio elenco navigabile delle sezioni. TCN e Transformer sono capitoli separati; il corpo teorico preesistente è conservato integralmente.
 
 La revisione dei soli finali è descritta in `verifica/Revisione_finali_2026-10-30.md`; la corrispondenza di ogni voce esclusa con il corpo è documentata in `verifica/revisione_finali_2026-10-30.json`. I blocchi precedenti sono conservati in `verifica/prima_revisione_finali/` per un confronto ripetibile.
 
@@ -55,6 +55,20 @@ Per le prossime lezioni si prosegue sul `.tex` corrente e si compila con il coma
 
 ## VAE, lezione del 12 novembre 2026
 
-Il capitolo 8 integra l’intera trascrizione `12-11.txt` e `08 VAE  GAN.pdf` fino alla slide stampata 26, corrispondente alla pagina fisica 32. La slide stampata 7 ha sette pagine di animazione. Le formule sono ricostruite nel testo e la derivazione dell’ELBO conserva tutti i passaggi. Gli esempi numerici esplicativi sono verificati e le precisazioni sulle fonti restano locali. Il rapporto `verifica/Verifica_VAE_2026-11-12.md` documenta anche i refusi della trascrizione e il perimetro della lezione. La prosecuzione comincia dalla slide 27.
+Il capitolo 8 integra l’intera trascrizione `12-11.txt` e `08 VAE  GAN.pdf` fino alla slide stampata 26, corrispondente alla pagina fisica 32. La slide stampata 7 ha sette pagine di animazione. Le formule sono ricostruite nel testo e la derivazione dell’ELBO conserva tutti i passaggi. Gli esempi numerici esplicativi sono verificati e le precisazioni sulle fonti restano locali. Il rapporto `verifica/Verifica_VAE_2026-11-12.md` documenta anche i refusi della trascrizione e il perimetro della lezione. La lezione del 17 novembre riprende dalla slide 27 e completa questa parte.
 
 La versione corrente conserva tutte le annotazioni personali presenti nel PDF prima di questo aggiornamento. Prima di una compilazione autonoma occorre conservarne una copia e riportare poi le annotazioni nel nuovo PDF. La compilazione del solo sorgente produce il testo e le figure della dispensa.
+
+## VAE e GAN, lezione del 17 novembre 2026
+
+Il ripasso di `17-11.txt` integra le sezioni esistenti su scelta gaussiana, KL, prior e generazione. Il capitolo 8 prosegue con riparametrizzazione e campioni, fino alla slide stampata 30, pagina fisica 36. Il nuovo capitolo 9 contiene le GAN fino alla slide stampata 53, pagina fisica 59. Le parti richiamate soltanto nelle slide sono segnalate; le correzioni restano accanto ai passaggi pertinenti.
+
+Il rapporto `verifica/Verifica_VAE_GAN_2026-11-17.md` documenta copertura, refusi e controlli. Le 36 annotazioni personali presenti all’inizio dell’aggiornamento sono conservate; le due note del capitolo VAE seguono i relativi passaggi dopo la nuova impaginazione.
+
+## VQ-VAE, lezione del 19 novembre 2026
+
+Il capitolo 10 integra `19-11.txt` e `09 Discrete AI VQVAE and PixelCNN.pdf` fino alla slide stampata 33, pagina fisica 39. Il testo tratta rappresentazioni discrete, quantizzazione vettoriale, STE, training, compressione e introduzione al prior appreso. La trattazione di PixelCNN comincia dalla slide 34. Il rapporto della lezione è `verifica/Verifica_VQVAE_2026-11-19.md`.
+
+## PixelCNN e Gumbel-Softmax, aggiornamento del 24 novembre 2026
+
+Il ripasso di `24-11.txt` integra il capitolo 10 nei passaggi su posterior gaussiano, griglia di indici e prior appreso. Il capitolo 11 usa la trascrizione e le slide stampate 34–54. Il capitolo 12 tratta le slide 55–65, dedicate a Gumbel-Softmax. Il rapporto `verifica/Verifica_PixelCNN_2026-11-24.md` documenta la copertura e le verifiche.

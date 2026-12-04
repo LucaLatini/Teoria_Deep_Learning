@@ -1,0 +1,383 @@
+{
+  "data": "2026-11-19",
+  "fonti": [
+    {
+      "file": "03_Fonti/Slide/09 Discrete AI VQVAE and PixelCNN.pdf",
+      "byte": 7434582,
+      "sha256": "f5caf99cd3bd2157cdbfd5181011458d5e66bc59272c82b605bf3ea53d25eb6c"
+    },
+    {
+      "file": "03_Fonti/Trascrizioni/19-11.txt",
+      "byte": 37461,
+      "sha256": "e028dd3d5d33354d742345c421c9db3ffa889813109b1d168bee3adeb6bcae5f"
+    }
+  ],
+  "slide": {
+    "totale_pagine_fisiche": 89,
+    "numerazione_stampata_finale": 70,
+    "letto_e_renderizzato": [
+      1,
+      89
+    ],
+    "perimetro_stampato": [
+      4,
+      33
+    ],
+    "perimetro_pagine_fisiche": [
+      4,
+      39
+    ],
+    "annotazione_slide_11_pagina_12_conservata": true,
+    "pixelcnn_trattazione_dalla_slide": 34,
+    "gumbel_softmax_dalla_slide": 55
+  },
+  "trascrizione": {
+    "caratteri_decodificati": 37455,
+    "intervalli_letti": [
+      [
+        0,
+        15000
+      ],
+      [
+        15000,
+        27500
+      ],
+      [
+        27500,
+        37455
+      ]
+    ],
+    "criterio_di_arresto": "La spiegazione chiude dopo il prior appreso e rinvia PixelCNN. Gumbel-Softmax viene annunciato, senza svolgimento."
+  },
+  "copertura": [
+    {
+      "slide_stampate": [
+        4,
+        8
+      ],
+      "pagine_fisiche": [
+        4,
+        8
+      ],
+      "sezione": "10.1",
+      "copertura": "Discretizzazione, Kant e Cartesio, parole e fonemi, pixel e note, vocabolari, compressione, logica e scelta di esperti."
+    },
+    {
+      "slide_stampate": [
+        9,
+        12
+      ],
+      "pagine_fisiche": [
+        9,
+        14
+      ],
+      "sezione": "10.2",
+      "copertura": "Esempio PyTorch, forme, argmax, perdita del collegamento ai punteggi, nota alla slide 11, anticipazioni sui diversi metodi per scelte discrete."
+    },
+    {
+      "slide_stampate": [
+        14,
+        17
+      ],
+      "pagine_fisiche": [
+        16,
+        21
+      ],
+      "sezione": "10.3",
+      "copertura": "VAE gaussiano, confronto dei campioni, posterior collapse, distinzione dal mode collapse, beta-VAE e motivazione della quantizzazione."
+    },
+    {
+      "slide_stampate": [
+        18,
+        22
+      ],
+      "pagine_fisiche": [
+        22,
+        26
+      ],
+      "sezione": "10.4",
+      "copertura": "Proposta continua, codebook K per D, indice, posterior deterministico, lookup, analogia con attenzione e k-means, forma della griglia."
+    },
+    {
+      "slide_stampate": [
+        23,
+        24,
+        28
+      ],
+      "pagine_fisiche": [
+        27,
+        28,
+        32
+      ],
+      "sezione": "10.5",
+      "copertura": "STE, forward discreto e gradiente surrogato, identità implementata da detach, gate e replica."
+    },
+    {
+      "slide_stampate": [
+        25,
+        26
+      ],
+      "pagine_fisiche": [
+        29,
+        30
+      ],
+      "sezione": "10.6",
+      "copertura": "Loss e percorsi dei gradienti, segno della log-likelihood, detachment e derivazione componente per componente."
+    },
+    {
+      "slide_stampate": [
+        27,
+        28
+      ],
+      "pagine_fisiche": [
+        31,
+        32
+      ],
+      "sezione": "10.7",
+      "copertura": "Pseudocodice, aggiornamento dei parametri e chiarimenti su scelta e utilizzo di K. Esempi di cifre, gatti e testo."
+    },
+    {
+      "slide_stampate": [
+        29,
+        30
+      ],
+      "pagine_fisiche": [
+        33,
+        34
+      ],
+      "sezione": "10.8",
+      "copertura": "Compressione appresa, griglie ImageNet, codifica entropica, bit e dipendenza dal dominio."
+    },
+    {
+      "slide_stampate": [
+        31,
+        33
+      ],
+      "pagine_fisiche": [
+        35,
+        39
+      ],
+      "sezione": "10.9",
+      "copertura": "Campioni e prior appreso sugli indici. PixelCNN come raccordo alla lezione successiva."
+    }
+  ],
+  "figure": [
+    {
+      "file": "figure/vq_slide_11_annotata.png",
+      "slide": 11,
+      "pagina_pdf": 12,
+      "ritaglio": null,
+      "sha256": "3ac8c0d1735d923ecb46553178f381f34d06b9d3d5a39d6c3db3c50a60bfc1cb"
+    },
+    {
+      "file": "figure/vq_slide_15_confronto.png",
+      "slide": 15,
+      "pagina_pdf": 17,
+      "ritaglio": [
+        77,
+        94,
+        380,
+        190
+      ],
+      "sha256": "5def16306dc11ffedb4ec688d7f0addf2be3014a8f6885314bac0c881f8b6ac6"
+    },
+    {
+      "file": "figure/vq_slide_22_architettura.png",
+      "slide": 22,
+      "pagina_pdf": 26,
+      "ritaglio": [
+        11,
+        42,
+        442,
+        176
+      ],
+      "sha256": "23eb71f6cd39ec93e6cc4f1db078cdd2d16032a856574460bfca0ab38f8dfed9"
+    },
+    {
+      "file": "figure/vq_slide_29_compressione.png",
+      "slide": 29,
+      "pagina_pdf": 33,
+      "ritaglio": [
+        62,
+        130,
+        395,
+        217
+      ],
+      "sha256": "d9fe00c6faf79aaf3d9a636f9081ded1c55c00b7d41f859d304a25602209926a"
+    },
+    {
+      "file": "figure/vq_slide_31_campioni.png",
+      "slide": 31,
+      "pagina_pdf": 35,
+      "ritaglio": [
+        38,
+        44,
+        414,
+        184
+      ],
+      "sha256": "a5c781216087290778706e66ae2c7d646fe7da01a4a39e119b1b49fd16b41b06"
+    }
+  ],
+  "refusi": [
+    [
+      "Kahn",
+      "Kant"
+    ],
+    [
+      "Days 2, 1637",
+      "La Géométrie, 1637, confermato dalla slide 6"
+    ],
+    [
+      "dot problem",
+      "dot product"
+    ],
+    [
+      "0 to 2025",
+      "0–255 nell’esempio per un canale a 8 bit"
+    ],
+    [
+      "requirementization",
+      "riparametrizzazione"
+    ],
+    [
+      "K-I divergence",
+      "divergenza KL"
+    ],
+    [
+      "beta y",
+      "beta-VAE"
+    ],
+    [
+      "Bukuvai / BQI / Vicky VAR / VTY",
+      "VQ-VAE"
+    ],
+    [
+      "Vandenort",
+      "van den Oord"
+    ],
+    [
+      "hyperbarometer",
+      "iperparametro"
+    ],
+    [
+      "Luca table / loop-up",
+      "lookup table / lookup"
+    ],
+    [
+      "one-off vector",
+      "vettore one-hot"
+    ],
+    [
+      "stop graph / common detachment",
+      "stop-gradient / detach()"
+    ],
+    [
+      "straight worst",
+      "straight-through"
+    ],
+    [
+      "cognitive term",
+      "commitment term"
+    ],
+    [
+      "NIST",
+      "MNIST nell’esempio delle cifre"
+    ],
+    [
+      "Ackman coding",
+      "codifica Huffman"
+    ],
+    [
+      "PCCNN / pixel NN",
+      "PixelCNN"
+    ],
+    [
+      "Gumbel-Sothman",
+      "Gumbel-Softmax"
+    ]
+  ],
+  "precisazioni": [
+    "La slide 6 usa la discretizzazione come analogia per le coordinate cartesiane reali.",
+    "Argmax sceglie il massimo. Un campionamento categoriale estrae una categoria. Nel codice della slide 10 il backward solleva un’eccezione prima della stampa.",
+    "Isotropia, posterior collapse, sfocatura e mode collapse sono distinti. La capacità del codebook non garantisce l’utilizzo di ogni riga.",
+    "Il diagramma e il testo distinguono il vettore continuo ze, l’indice k e il vettore reale zq scelto fra K prototipi.",
+    "Il testo della slide 25 usa log p(z|zq) e il segno + davanti alla log-likelihood. La loss minimizzata usa -log p(x|zq) o un errore di ricostruzione appropriato.",
+    "I termini latenti usano distanze quadratiche, scritte esplicitamente nelle slide 25-26 e abbreviate nello pseudocodice della slide 27.",
+    "La replica di valori a indici fissati ha un gradiente esatto. Lo STE del quantizzatore è un gradiente surrogato.",
+    "Le equivalenze gaussiane e il calcolo del bitrate dichiarano le loro condizioni. La ricostruzione da una griglia quantizzata può perdere informazione."
+  ],
+  "fuori_perimetro": [
+    "Organizzazione della visita aziendale e interruzioni senza contenuto disciplinare",
+    "Frammenti ambigui o ripetizioni prive di informazioni aggiuntive",
+    "Copertina, agenda e divisori come pagine autonome",
+    "Sviluppo di PixelCNN e Gumbel-Softmax, rinviato",
+    "Pretesa di primato storico della slide 17, non necessaria al funzionamento del modello"
+  ],
+  "fonti_web_usate": false,
+  "riscontro_spiegazioni_orali": [
+    {
+      "righe": [
+        63,
+        76
+      ],
+      "sezione": "10.2",
+      "passaggio": "Esperimento con i punteggi di attenzione e la scelta del massimo."
+    },
+    {
+      "righe": [
+        211,
+        218
+      ],
+      "sezione": "10.4",
+      "passaggio": "Analogia con k-means e apprendimento simultaneo dello spazio e dei prototipi."
+    },
+    {
+      "righe": [
+        223,
+        236
+      ],
+      "sezione": "10.5",
+      "passaggio": "Copia del gradiente a monte della quantizzazione."
+    },
+    {
+      "righe": [
+        362,
+        373
+      ],
+      "sezione": "10.6.2",
+      "passaggio": "Il prototipo più vicino può avere una distanza assoluta grande e la ricostruzione valuta il gradiente nel punto quantizzato."
+    },
+    {
+      "righe": [
+        316,
+        322
+      ],
+      "sezione": "10.7",
+      "passaggio": "Esempio delle cifre con 10 e 70 codici."
+    },
+    {
+      "righe": [
+        377,
+        392
+      ],
+      "sezione": "10.7",
+      "passaggio": "Inizializzazione da un autoencoder preaddestrato, righe inutilizzate e analisi delle frequenze."
+    },
+    {
+      "righe": [
+        460,
+        485
+      ],
+      "sezione": "10.8",
+      "passaggio": "Costo del codebook, compressione entropica e dipendenza dal dominio."
+    },
+    {
+      "righe": [
+        488,
+        505
+      ],
+      "sezione": "10.9",
+      "passaggio": "Rinvio di PixelCNN dopo la motivazione del prior appreso."
+    }
+  ]
+}

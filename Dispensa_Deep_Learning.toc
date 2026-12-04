@@ -1,0 +1,455 @@
+\babel@toc {italian}{}\relax 
+\babel@toc {italian}{}\relax 
+\contentsline {chapter}{\numberline {1}MLP - Multilayer Perceptron}{1}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Introduzione (slide 3--10)}{2}{section.1.1}%
+\contentsline {subsection}{\numberline {1.1.1}Perché studiare il Deep Learning (slide 4)}{2}{subsection.1.1.1}%
+\contentsline {subsection}{\numberline {1.1.2}Le reti neurali non sono nuove: tre ondate (slide 5)}{3}{subsection.1.1.2}%
+\contentsline {subsection}{\numberline {1.1.3}Perché proprio ora? (slide 6--9)}{3}{subsection.1.1.3}%
+\contentsline {subsection}{\numberline {1.1.4}Il problema della rappresentazione dei dati (slide 10)}{4}{subsection.1.1.4}%
+\contentsline {section}{\numberline {1.2}Un passo indietro: i classificatori lineari (slide 11--19)}{6}{section.1.2}%
+\contentsline {subsection}{\numberline {1.2.1}Formalizzazione (slide 12--14)}{6}{subsection.1.2.1}%
+\contentsline {subsection}{\numberline {1.2.2}Esempio numerico (slide 15)}{8}{subsection.1.2.2}%
+\contentsline {subsection}{\numberline {1.2.3}Regressione logistica e binary cross-entropy (slide 16--17)}{9}{subsection.1.2.3}%
+\contentsline {subsection}{\numberline {1.2.4}Classificatore Softmax (slide 18--19)}{10}{subsection.1.2.4}%
+\contentsline {section}{\numberline {1.3}Modellare un neurone (slide 20--27)}{11}{section.1.3}%
+\contentsline {subsection}{\numberline {1.3.1}Il neurone biologico (slide 21)}{11}{subsection.1.3.1}%
+\contentsline {subsection}{\numberline {1.3.2}Il neurone artificiale (slide 22--23)}{12}{subsection.1.3.2}%
+\contentsline {subsection}{\numberline {1.3.3}Funzioni di attivazione (slide 24--26)}{13}{subsection.1.3.3}%
+\contentsline {subsubsection}{\numberline {1.3.3.1}Sigmoide}{14}{subsubsection.1.3.3.1}%
+\contentsline {subsubsection}{\numberline {1.3.3.2}Tangente iperbolica (tanh)}{15}{subsubsection.1.3.3.2}%
+\contentsline {subsubsection}{\numberline {1.3.3.3}ReLU (Rectified Linear Unit)}{16}{subsubsection.1.3.3.3}%
+\contentsline {subsection}{\numberline {1.3.4}Perché servono le non linearità (slide 27)}{17}{subsection.1.3.4}%
+\contentsline {section}{\numberline {1.4}Reti neurali: il Multilayer Perceptron (slide 28--31)}{18}{section.1.4}%
+\contentsline {subsection}{\numberline {1.4.1}Struttura a strati (slide 29)}{18}{subsection.1.4.1}%
+\contentsline {subsection}{\numberline {1.4.2}Conteggio dei 47 parametri (slide 29)}{19}{subsection.1.4.2}%
+\contentsline {subsection}{\numberline {1.4.3}Forward propagation (slide 30--31)}{19}{subsection.1.4.3}%
+\contentsline {section}{\numberline {1.5}Potere rappresentazionale (slide 32)}{20}{section.1.5}%
+\contentsline {subsection}{\numberline {1.5.1}Il teorema di approssimazione universale (slide 32)}{20}{subsection.1.5.1}%
+\contentsline {subsection}{\numberline {1.5.2}Dalla teoria alla pratica}{21}{subsection.1.5.2}%
+\contentsline {section}{\numberline {1.6}Iperparametri e overfitting (slide 33--34)}{21}{section.1.6}%
+\contentsline {subsection}{\numberline {1.6.1}Iperparametri dell\textquotesingle architettura (slide 33)}{21}{subsection.1.6.1}%
+\contentsline {subsection}{\numberline {1.6.2}Perché le reti tendono a fare overfitting}{21}{subsection.1.6.2}%
+\contentsline {section}{\numberline {1.7}Addestrare una rete: funzione obiettivo e loss (slide 35--38)}{22}{section.1.7}%
+\contentsline {subsection}{\numberline {1.7.1}La funzione obiettivo (slide 36)}{23}{subsection.1.7.1}%
+\contentsline {subsection}{\numberline {1.7.2}Le loss più usate (slide 37)}{24}{subsection.1.7.2}%
+\contentsline {subsubsection}{\numberline {1.7.2.1}Hinge loss (classificazione)}{24}{subsubsection.1.7.2.1}%
+\contentsline {subsubsection}{\numberline {1.7.2.2}Softmax loss / cross-entropy (classificazione)}{25}{subsubsection.1.7.2.2}%
+\contentsline {subsubsection}{\numberline {1.7.2.3}Mean Squared Error (regressione)}{25}{subsubsection.1.7.2.3}%
+\contentsline {subsection}{\numberline {1.7.3}Imparare i parametri (slide 38)}{26}{subsection.1.7.3}%
+\contentsline {subsection}{\numberline {1.7.4}Regolarizzazione esplicita: \(L_2\) e \(L_1\) (slide 36)}{26}{subsection.1.7.4}%
+\contentsline {section}{\numberline {1.8}Backpropagation (slide 39--50)}{27}{section.1.8}%
+\contentsline {subsection}{\numberline {1.8.1}La regola della catena (slide 39)}{27}{subsection.1.8.1}%
+\contentsline {subsection}{\numberline {1.8.2}Le due derivate locali di uno strato (slide 40)}{28}{subsection.1.8.2}%
+\contentsline {subsection}{\numberline {1.8.3}Il gradiente che si propaga (slide 41)}{29}{subsection.1.8.3}%
+\contentsline {subsection}{\numberline {1.8.4}Esempio: MLP a 3 strati con ReLU (slide 42--50)}{30}{subsection.1.8.4}%
+\contentsline {subsection}{\numberline {1.8.5}Perché la backpropagation è così importante}{33}{subsection.1.8.5}%
+\contentsline {section}{\numberline {1.9}Inizializzazione dei pesi (slide 51)}{34}{section.1.9}%
+\contentsline {section}{\numberline {1.10}Regolarizzazione nelle reti profonde (slide 52--56)}{35}{section.1.10}%
+\contentsline {subsection}{\numberline {1.10.1}Regolarizzazione implicita (slide 53)}{35}{subsection.1.10.1}%
+\contentsline {subsection}{\numberline {1.10.2}Dropout (slide 54)}{35}{subsection.1.10.2}%
+\contentsline {subsection}{\numberline {1.10.3}Data augmentation (slide 55)}{36}{subsection.1.10.3}%
+\contentsline {subsection}{\numberline {1.10.4}Early stopping (slide 56)}{38}{subsection.1.10.4}%
+\contentsline {chapter}{\numberline {2}CNN - Reti neurali convoluzionali}{39}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Rappresentazione Digitale delle Immagini nel Calcolatore (slide 3--6)}{40}{section.2.1}%
+\contentsline {subsection}{\numberline {2.1.1}Immagini in Scala di Grigi (Grayscale)}{41}{subsection.2.1.1}%
+\contentsline {subsection}{\numberline {2.1.2}Immagini a Colori: Canali e Spazio RGB}{42}{subsection.2.1.2}%
+\contentsline {section}{\numberline {2.2}Paradigmi di Computer Vision ed Evoluzione Storica (slide 7--11)}{43}{section.2.2}%
+\contentsline {subsection}{\numberline {2.2.1}La Scomposizione Classica in Due Stadi (slide 9)}{44}{subsection.2.2.1}%
+\contentsline {subsection}{\numberline {2.2.2}Le Tre Ere Paradigmatiche della Visione Artificiale (slide 10--11)}{45}{subsection.2.2.2}%
+\contentsline {section}{\numberline {2.3}Limiti del Multilayer Perceptron per Dati Visivi (slide 12--17, pp. PDF 12--18)}{47}{section.2.3}%
+\contentsline {subsection}{\numberline {2.3.1}Esplosione Parametrica e Inefficienza Computazionale (slide 14--15)}{48}{subsection.2.3.1}%
+\contentsline {subsection}{\numberline {2.3.2}Criticità Strutturali dell\textquotesingle MLP sulle Immagini (slide 16)}{49}{subsection.2.3.2}%
+\contentsline {subsection}{\numberline {2.3.3}Le Proprietà Fisiche delle Immagini e l\textquotesingle Inductive Bias (slide 17)}{50}{subsection.2.3.3}%
+\contentsline {section}{\numberline {2.4}Principi Architetturali e Ispirazione Biologica (slide 18--22, pp. PDF 19--23)}{51}{section.2.4}%
+\contentsline {subsection}{\numberline {2.4.1}I Tre Blocchi Costruttivi della CNN (slide 19--21)}{52}{subsection.2.4.1}%
+\contentsline {section}{\numberline {2.5}Operatori su Immagini e Sistemi Lineari Traslazione-Invarianti (LSI) (slide 23--30, pp. PDF 24--34)}{55}{section.2.5}%
+\contentsline {subsection}{\numberline {2.5.1}Esempio Calcolato a Mano: Filtro di Media \(3 \times 3\) (slide 26--27)}{56}{subsection.2.5.1}%
+\contentsline {subsection}{\numberline {2.5.2}Chiarimento Didattico: Dove Viene Collocato il Valore Calcolato?}{58}{subsection.2.5.2}%
+\contentsline {subsection}{\numberline {2.5.3}Formalizzazione Matematica dell\textquotesingle Operatore LSI (slide 28--30)}{59}{subsection.2.5.3}%
+\contentsline {subsubsection}{\numberline {2.5.3.1}L\textquotesingle Intuizione Fisica: Risposta Massima e Sovrapposizione di Forme}{60}{subsubsection.2.5.3.1}%
+\contentsline {section}{\numberline {2.6}Il Nucleo della Convoluzione nel Deep Learning (slide 31--35, pp. PDF 35--39)}{61}{section.2.6}%
+\contentsline {subsection}{\numberline {2.6.1}La Convoluzione 2D come Percettrone Locale Scorrevole (slide 32)}{61}{subsection.2.6.1}%
+\contentsline {subsection}{\numberline {2.6.2}I Due Principi Fondamentali: Connettività Sparsa e Condivisione dei Pesi (slide 33--35)}{62}{subsection.2.6.2}%
+\contentsline {subsection}{\numberline {2.6.3}Risoluzione del Punto Aperto: Il Concetto e la Crescita del Receptive Field (slide 34)}{64}{subsection.2.6.3}%
+\contentsline {subsection}{\numberline {2.6.4}Crescita del campo recettivo: risposta al dubbio della slide 34}{65}{subsection.2.6.4}%
+\contentsline {section}{\numberline {2.7}Convoluzione Multicanale e Feature Maps (slide 36--38, pp. PDF 40--42)}{65}{section.2.7}%
+\contentsline {subsection}{\numberline {2.7.1}Il Filtro Tridimensionale (\(C_{in} > 1\), slide 36)}{66}{subsection.2.7.1}%
+\contentsline {subsection}{\numberline {2.7.2}Generazione di Più Canali di Uscita (\(C_{out} > 1\), slide 37)}{67}{subsection.2.7.2}%
+\contentsline {section}{\numberline {2.8}Iperparametri del Livello Convoluzionale: Kernel, Stride e Padding (slide 39--42, pp. PDF 43--46)}{68}{section.2.8}%
+\contentsline {subsection}{\numberline {2.8.1}L\textquotesingle Effetto dello Stride (\(S\))}{68}{subsection.2.8.1}%
+\contentsline {subsection}{\numberline {2.8.2}Il Fenomeno dell\textquotesingle Erosione dei Bordi e il Ruolo del Padding (\(P\))}{69}{subsection.2.8.2}%
+\contentsline {subsubsection}{\numberline {2.8.2.1}Le Convenzioni "Valid" e "Same"}{70}{subsubsection.2.8.2.1}%
+\contentsline {subsection}{\numberline {2.8.3}Formula Universale per le Dimensioni dell\textquotesingle Uscita}{70}{subsection.2.8.3}%
+\contentsline {section}{\numberline {2.9}Calcolo dei Parametri Apprendibili (slide 43, p. PDF 47)}{71}{section.2.9}%
+\contentsline {subsection}{\numberline {2.9.1}Dimostrazione e Scomposizione}{71}{subsection.2.9.1}%
+\contentsline {subsection}{\numberline {2.9.2}Il Risultato Chiave: Indipendenza dalla Risoluzione dell\textquotesingle Immagine}{71}{subsection.2.9.2}%
+\contentsline {section}{\numberline {2.10}Visualizzazione dei Filtri e Gerarchia delle Rappresentazioni (slide 44--47, pp. PDF 48--51)}{72}{section.2.10}%
+\contentsline {subsubsection}{\numberline {2.10.0.1}Forma vs Texture (\emph {Shape over Texture})}{74}{subsubsection.2.10.0.1}%
+\contentsline {subsection}{\numberline {2.10.1}Le Mappe di Attivazione (Activation Maps, slide 46)}{74}{subsection.2.10.1}%
+\contentsline {subsection}{\numberline {2.10.2}La Gerarchia dei Concetti e il Transfer Learning (slide 47)}{74}{subsection.2.10.2}%
+\contentsline {subsubsection}{\numberline {2.10.2.1}Implicazioni per il Transfer Learning e il Fine-Tuning}{76}{subsubsection.2.10.2.1}%
+\contentsline {section}{\numberline {2.11}Funzioni di Attivazione e Superamento della ReLU Standard (slide 48--50, pp. PDF 52--54)}{76}{section.2.11}%
+\contentsline {subsection}{\numberline {2.11.1}La Necessità Fondamentale della Non-Linearità (slide 49)}{77}{subsection.2.11.1}%
+\contentsline {subsection}{\numberline {2.11.2}Dai Limiti di Sigmoide e Tanh al Successo della ReLU (slide 48--49)}{78}{subsection.2.11.2}%
+\contentsline {subsection}{\numberline {2.11.3}La Patologia del Dying ReLU e le Attivazioni Avanzate: Leaky ReLU ed ELU (slide 50)}{78}{subsection.2.11.3}%
+\contentsline {subsubsection}{\numberline {2.11.3.1}Leaky ReLU}{79}{subsubsection.2.11.3.1}%
+\contentsline {subsubsection}{\numberline {2.11.3.2}ELU (Exponential Linear Unit)}{80}{subsubsection.2.11.3.2}%
+\contentsline {section}{\numberline {2.12}Livelli di pooling: aggregazione locale e riduzione spaziale (slide 51--54, pp. PDF 55--58)}{80}{section.2.12}%
+\contentsline {subsection}{\numberline {2.12.1}Formule e dimensioni (slide 51--52)}{81}{subsection.2.12.1}%
+\contentsline {subsection}{\numberline {2.12.2}Esempio completo della slide 51 (slide 51--52)}{81}{subsection.2.12.2}%
+\contentsline {subsection}{\numberline {2.12.3}Robustezza locale, gerarchia e campo recettivo (slide 53)}{82}{subsection.2.12.3}%
+\contentsline {subsection}{\numberline {2.12.4}Il limite: perdita di localizzazione (slide 54)}{83}{subsection.2.12.4}%
+\contentsline {section}{\numberline {2.13}Dalle feature al classificatore: pooling adattivo (slide 55, p. PDF 59)}{83}{section.2.13}%
+\contentsline {subsection}{\numberline {2.13.1}Flattening e risoluzione dell\textquotesingle ingresso (slide 55)}{84}{subsection.2.13.1}%
+\contentsline {subsection}{\numberline {2.13.2}Global average pooling e posizione esatta nella rete (slide 55)}{84}{subsection.2.13.2}%
+\contentsline {section}{\numberline {2.14}LeNet e AlexNet: evoluzione delle CNN (slide 56--58, pp. PDF 60--62)}{86}{section.2.14}%
+\contentsline {subsection}{\numberline {2.14.1}LeNet: riconoscimento di cifre (slide 57)}{86}{subsection.2.14.1}%
+\contentsline {subsection}{\numberline {2.14.2}AlexNet: scala computazionale e ReLU (slide 58)}{88}{subsection.2.14.2}%
+\contentsline {section}{\numberline {2.15}VGG: distribuire la capacità lungo la profondità (slide 59--64, pp. PDF 63--68)}{89}{section.2.15}%
+\contentsline {subsection}{\numberline {2.15.1}Piccoli kernel e campo recettivo (slide 59--60)}{89}{subsection.2.15.1}%
+\contentsline {subsection}{\numberline {2.15.2}VGG16: percorso delle dimensioni (slide 61--62)}{90}{subsection.2.15.2}%
+\contentsline {subsection}{\numberline {2.15.3}Dove sono i 138 milioni di parametri? (slide 63--64)}{92}{subsection.2.15.3}%
+\contentsline {section}{\numberline {2.16}Profondità e residual learning: ResNet (slide 65--71, pp. PDF 69--75)}{93}{section.2.16}%
+\contentsline {subsection}{\numberline {2.16.1}Il problema della degradazione (slide 65--68)}{93}{subsection.2.16.1}%
+\contentsline {subsection}{\numberline {2.16.2}Blocco residuo e significato della shortcut (slide 67--70)}{95}{subsection.2.16.2}%
+\contentsline {subsection}{\numberline {2.16.3}Backpropagation: i gradienti si sommano (slide 69--70)}{96}{subsection.2.16.3}%
+\contentsline {subsection}{\numberline {2.16.4}Conseguenze architetturali (slide 71)}{97}{subsection.2.16.4}%
+\contentsline {section}{\numberline {2.17}Batch Normalization: statistiche e trasformazione appresa (slide 72--80, pp. PDF 76--87)}{97}{section.2.17}%
+\contentsline {subsection}{\numberline {2.17.1}Perché normalizzare fra due livelli (slide 72--76)}{97}{subsection.2.17.1}%
+\contentsline {subsection}{\numberline {2.17.2}Formule e assi di aggregazione (slide 77)}{99}{subsection.2.17.2}%
+\contentsline {subsection}{\numberline {2.17.3}Perché apprendere gamma e beta? (slide 78)}{99}{subsection.2.17.3}%
+\contentsline {subsection}{\numberline {2.17.4}Inferenza con statistiche memorizzate (slide 79)}{100}{subsection.2.17.4}%
+\contentsline {subsection}{\numberline {2.17.5}Modalità training ed evaluation (slide 79)}{101}{subsection.2.17.5}%
+\contentsline {subsection}{\numberline {2.17.6}Benefici della Batch Normalization (slide 80, p. PDF 87)}{101}{subsection.2.17.6}%
+\contentsline {chapter}{\numberline {3}RNN - Reti neurali ricorrenti}{102}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Serie temporali e sequenze di lunghezza variabile (slide 3--4)}{103}{section.3.1}%
+\contentsline {subsection}{\numberline {3.1.1}Sequenze di parole e limite dell\textquotesingle ingresso fisso (slide 4)}{104}{subsection.3.1.1}%
+\contentsline {section}{\numberline {3.2}Pattern temporali: trend, stagionalità e residuo (slide 5--8)}{104}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Forecasting: continuare una sequenza (slide 9--12)}{108}{section.3.3}%
+\contentsline {subsection}{\numberline {3.3.1}Previsione puntuale e incertezza (slide 10--11)}{108}{subsection.3.3.1}%
+\contentsline {subsection}{\numberline {3.3.2}Finestre di osservazione e componente casuale (slide 12)}{109}{subsection.3.3.2}%
+\contentsline {section}{\numberline {3.4}Autoregressione e richiamo ai modelli statistici (slide 13--14)}{110}{section.3.4}%
+\contentsline {section}{\numberline {3.5}Preparazione dei dati e codifica ciclica (slide 15--18)}{111}{section.3.5}%
+\contentsline {subsection}{\numberline {3.5.1}Perché i mesi non sono un semplice asse numerico (slide 18)}{112}{subsection.3.5.1}%
+\contentsline {section}{\numberline {3.6}Reti ricorrenti e forme dei problemi sequenziali (slide 19--21)}{115}{section.3.6}%
+\contentsline {section}{\numberline {3.7}Vanilla RNN: equazioni, dimensioni e significato (slide 22)}{115}{section.3.7}%
+\contentsline {subsection}{\numberline {3.7.1}Come si costruisce un aggiornamento (slide 22)}{116}{subsection.3.7.1}%
+\contentsline {subsection}{\numberline {3.7.2}Lunghezza variabile e pesi condivisi (slide 22)}{117}{subsection.3.7.2}%
+\contentsline {section}{\numberline {3.8}Hidden state: un riassunto utile, non il modello appreso (slide 23)}{117}{section.3.8}%
+\contentsline {subsection}{\numberline {3.8.1}Che cosa rimane dopo il training? (slide 23)}{118}{subsection.3.8.1}%
+\contentsline {subsection}{\numberline {3.8.2}Comporre CNN e RNN per un video (slide 23)}{118}{subsection.3.8.2}%
+\contentsline {section}{\numberline {3.9}Unfolding: esplicitare il calcolo nel tempo (slide 24--26)}{119}{section.3.9}%
+\contentsline {section}{\numberline {3.10}BPTT: sommare i contributi ai parametri condivisi (slide 27)}{120}{section.3.10}%
+\contentsline {subsection}{\numberline {3.10.1}Gradiente della proiezione finale V (slide 27)}{121}{subsection.3.10.1}%
+\contentsline {subsection}{\numberline {3.10.2}Gradiente attraverso gli stati (slide 27)}{121}{subsection.3.10.2}%
+\contentsline {subsection}{\numberline {3.10.3}Perché compare una somma per W e U (slide 27)}{121}{subsection.3.10.3}%
+\contentsline {section}{\numberline {3.11}Dipendenze a lungo termine e instabilità del gradiente (slide 28--29)}{122}{section.3.11}%
+\contentsline {subsection}{\numberline {3.11.1}Il prodotto lungo il tempo (slide 28)}{123}{subsection.3.11.1}%
+\contentsline {subsection}{\numberline {3.11.2}Derivata dell\textquotesingle attivazione e matrice ricorrente (slide 28)}{123}{subsection.3.11.2}%
+\contentsline {subsection}{\numberline {3.11.3}Exploding gradient e mitigazioni (slide 29)}{124}{subsection.3.11.3}%
+\contentsline {section}{\numberline {3.12}Memoria selettiva e architetture con gate (slide 30)}{124}{section.3.12}%
+\contentsline {section}{\numberline {3.13}LSTM: stato interno e quadro delle equazioni (slide 31)}{125}{section.3.13}%
+\contentsline {section}{\numberline {3.14}Gate: interruttori continui apprendibili (slide 32)}{126}{section.3.14}%
+\contentsline {subsection}{\numberline {3.14.1}Prodotto di Hadamard (slide 31--32)}{127}{subsection.3.14.1}%
+\contentsline {subsection}{\numberline {3.14.2}I tre ruoli distinti (slide 32)}{127}{subsection.3.14.2}%
+\contentsline {section}{\numberline {3.15}Stato candidato: proporre un nuovo contenuto (slide 33)}{127}{section.3.15}%
+\contentsline {section}{\numberline {3.16}Aggiornare la memoria ed esporre lo stato (slide 34)}{128}{section.3.16}%
+\contentsline {subsection}{\numberline {3.16.1}Che cosa accade quando un gate si chiude? (slide 34)}{129}{subsection.3.16.1}%
+\contentsline {section}{\numberline {3.17}Perché separare cell state e hidden state (slide 35)}{130}{section.3.17}%
+\contentsline {subsection}{\numberline {3.17.1}Percorso diretto della memoria e gradiente (slide 30--35)}{130}{subsection.3.17.1}%
+\contentsline {subsection}{\numberline {3.17.2}Dalla memoria ricorrente ai Transformer (slide 35)}{130}{subsection.3.17.2}%
+\contentsline {chapter}{\numberline {4}TCN - Temporal Convolutional Networks}{131}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Modelli per sequenze: l\textquotesingle ordine è informazione (slide 3--4)}{132}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Dalla convoluzione 2D alla convoluzione 1D (slide 5--8)}{133}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}Operazione scalare e multicanale (slide 7)}{134}{subsection.4.2.1}%
+\contentsline {subsection}{\numberline {4.2.2}Esempio completo: «Asimov scrisse molti racconti sui robot positronici» (slide 8)}{135}{subsection.4.2.2}%
+\contentsline {section}{\numberline {4.3}Dilatazione: ampliare la regione osservata senza nuovi pesi (slide 9)}{136}{section.4.3}%
+\contentsline {section}{\numberline {4.4}Causalità: non leggere un futuro indisponibile (slide 10)}{138}{section.4.4}%
+\contentsline {section}{\numberline {4.5}Temporal Convolutional Network: gerarchia e blocchi residui (slide 11)}{139}{section.4.5}%
+\contentsline {subsection}{\numberline {4.5.1}Campo recettivo lungo la sequenza (slide 11)}{140}{subsection.4.5.1}%
+\contentsline {subsection}{\numberline {4.5.2}Che cosa contiene il blocco reale (slide 11)}{140}{subsection.4.5.2}%
+\contentsline {section}{\numberline {4.6}Caso di studio finanziario: dati, baseline e risultati (slide 12--13)}{140}{section.4.6}%
+\contentsline {section}{\numberline {4.7}TCN e RNN: memoria, parallelismo e spiegazioni (slide 14)}{142}{section.4.7}%
+\contentsline {chapter}{\numberline {5}Transformer}{143}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Dai collegamenti regolari alle relazioni dipendenti dal contenuto (slide 15--17, pp. PDF 15--18)}{143}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Encoder e decoder: ruoli e perimetro (slide 18--19, pp. PDF 19--20)}{143}{section.5.2}%
+\contentsline {section}{\numberline {5.3}Dall\textquotesingle ingresso ai token e alla posizione (slide 20, p. PDF 21)}{145}{section.5.3}%
+\contentsline {subsection}{\numberline {5.3.1}Tokenizzazione ed embedding sono passaggi distinti (slide 20)}{145}{subsection.5.3.1}%
+\contentsline {subsection}{\numberline {5.3.2}Perché aggiungere la posizione (slide 20)}{145}{subsection.5.3.2}%
+\contentsline {section}{\numberline {5.4}Blocco encoder: attention, MLP, residui e normalizzazione (slide 21, pp. PDF 22--25)}{146}{section.5.4}%
+\contentsline {subsection}{\numberline {5.4.1}MLP per token e condivisione dei pesi (slide 21)}{148}{subsection.5.4.1}%
+\contentsline {section}{\numberline {5.5}Layer Normalization: normalizzare le feature del singolo token (slide 22--23, pp. PDF 26--28)}{149}{section.5.5}%
+\contentsline {subsection}{\numberline {5.5.1}Da dove vengono i passaggi (slide 22)}{149}{subsection.5.5.1}%
+\contentsline {subsection}{\numberline {5.5.2}Gamma e beta: scala e traslazione apprendibili (slide 22)}{150}{subsection.5.5.2}%
+\contentsline {subsection}{\numberline {5.5.3}LayerNorm e BatchNorm a confronto (slide 22)}{150}{subsection.5.5.3}%
+\contentsline {section}{\numberline {5.6}Attention: ricostruire ogni token dal contesto (slide 24--26, pp. PDF 29--32)}{151}{section.5.6}%
+\contentsline {subsection}{\numberline {5.6.1}Dalle similarità ai coefficienti (slide 25)}{151}{subsection.5.6.1}%
+\contentsline {subsection}{\numberline {5.6.2}Analogia con una memoria interrogabile (slide 26)}{151}{subsection.5.6.2}%
+\contentsline {section}{\numberline {5.7}Query, key e value: tre proiezioni dello stesso ingresso (slide 27, p. PDF 33)}{152}{section.5.7}%
+\contentsline {section}{\numberline {5.8}Single-head attention: dal confronto alla somma pesata (slide 28, p. PDF 34)}{153}{section.5.8}%
+\contentsline {subsection}{\numberline {5.8.1}Perché K viene trasposta e quali righe si confrontano (slide 27--28)}{154}{subsection.5.8.1}%
+\contentsline {subsection}{\numberline {5.8.2}Perché dividere per la radice della dimensione (slide 28)}{155}{subsection.5.8.2}%
+\contentsline {subsection}{\numberline {5.8.3}Il prodotto finale con V ricostruisce i token (slide 28)}{155}{subsection.5.8.3}%
+\contentsline {section}{\numberline {5.9}Multi-Head Attention: più confronti in parallelo (slide 29--30, pp. PDF 35--36)}{155}{section.5.9}%
+\contentsline {section}{\numberline {5.10}Dalla sequenza di rappresentazioni alla classificazione (slide 31, pp. PDF 37--38)}{157}{section.5.10}%
+\contentsline {subsection}{\numberline {5.10.1}Average pooling sui token (slide 31)}{157}{subsection.5.10.1}%
+\contentsline {subsection}{\numberline {5.10.2}Token {[}CLS{]}: una posizione dedicata al riassunto (slide 31)}{158}{subsection.5.10.2}%
+\contentsline {section}{\numberline {5.11}TCN e Transformer: confronto, modalità e costi (slide 32, pp. PDF 39--41)}{159}{section.5.11}%
+\contentsline {subsection}{\numberline {5.11.1}Stesso meccanismo, ingressi di modalità diverse (slide 32)}{160}{subsection.5.11.1}%
+\contentsline {subsection}{\numberline {5.11.2}Dove sono i parametri: proiezioni e MLP (slide 32)}{160}{subsection.5.11.2}%
+\contentsline {subsection}{\numberline {5.11.3}Lunghezza del contesto e matrici di attention (slide 32)}{161}{subsection.5.11.3}%
+\contentsline {subsection}{\numberline {5.11.4}Cenno conclusivo: cache di key e value nella generazione (slide 32, estensione orale)}{161}{subsection.5.11.4}%
+\contentsline {section}{\numberline {5.12}Loss di regressione e quantili (slide 33--41, pp. PDF 42--60)}{161}{section.5.12}%
+\contentsline {subsection}{\numberline {5.12.1}Misurare l'errore di una previsione (slide 34)}{161}{subsection.5.12.1}%
+\contentsline {subsection}{\numberline {5.12.2}Prevedere un intervallo di età (slide 35)}{162}{subsection.5.12.2}%
+\contentsline {subsection}{\numberline {5.12.3}Prevedere un quantile (slide 36--37)}{162}{subsection.5.12.3}%
+\contentsline {subsection}{\numberline {5.12.4}Dare pesi diversi a sottostima e sovrastima (slide 38--41)}{163}{subsection.5.12.4}%
+\contentsline {chapter}{\numberline {6}GNN - Graph Neural Networks}{164}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Dalla convoluzione alla griglia che la sostiene (slide 4-7)}{164}{section.6.1}%
+\contentsline {subsection}{\numberline {6.1.1}Un filtro locale con pesi condivisi (slide 4-5)}{164}{subsection.6.1.1}%
+\contentsline {subsection}{\numberline {6.1.2}Reticoli regolari in due e in una dimensione (slide 6-7)}{165}{subsection.6.1.2}%
+\contentsline {section}{\numberline {6.2}Un\textquotesingle immagine come segnale su un grafo (slide 8-9)}{166}{section.6.2}%
+\contentsline {section}{\numberline {6.3}Dati irregolari e requisiti della rete (slide 10-14)}{167}{section.6.3}%
+\contentsline {subsection}{\numberline {6.3.1}La località dipende dalle connessioni (slide 10-11)}{168}{subsection.6.3.1}%
+\contentsline {subsection}{\numberline {6.3.2}Numerazione arbitraria dei nodi (slide 13)}{168}{subsection.6.3.2}%
+\contentsline {subsection}{\numberline {6.3.3}Layout, vicinati e topologia variabile (slide 13-14)}{169}{subsection.6.3.3}%
+\contentsline {section}{\numberline {6.4}GCN e passaggio di messaggi (slide 15-17)}{170}{section.6.4}%
+\contentsline {section}{\numberline {6.5}Matrici di ingresso e ruolo dell\textquotesingle adiacenza (slide 18-19)}{170}{section.6.5}%
+\contentsline {subsection}{\numberline {6.5.1}Feature e struttura sono due oggetti distinti (slide 18)}{171}{subsection.6.5.1}%
+\contentsline {subsection}{\numberline {6.5.2}La struttura come prior (slide 19, pagine PDF 19-20)}{172}{subsection.6.5.2}%
+\contentsline {section}{\numberline {6.6}Lo strato GCN in forma matriciale (slide 20-21)}{172}{section.6.6}%
+\contentsline {subsection}{\numberline {6.6.1}Self-loop, gradi e normalizzazione (slide 20)}{172}{subsection.6.6.1}%
+\contentsline {subsection}{\numberline {6.6.2}Proiezione delle feature e attivazione (slide 21)}{174}{subsection.6.6.2}%
+\contentsline {subsection}{\numberline {6.6.3}Leggere il prodotto come passaggio di messaggi (slide 20-22, ripasso)}{174}{subsection.6.6.3}%
+\contentsline {section}{\numberline {6.7}Dalla matrice ai messaggi del singolo nodo (slide 22)}{174}{section.6.7}%
+\contentsline {subsection}{\numberline {6.7.1}Espansione della regola (slide 22)}{175}{subsection.6.7.1}%
+\contentsline {subsection}{\numberline {6.7.2}Verifica della rinumerazione (slide 13 e 20-22)}{175}{subsection.6.7.2}%
+\contentsline {section}{\numberline {6.8}Profondità e campo recettivo sul grafo (slide 23)}{176}{section.6.8}%
+\contentsline {section}{\numberline {6.9}Laplaciano normalizzato e filtri polinomiali (slide 24)}{176}{section.6.9}%
+\contentsline {subsection}{\numberline {6.9.1}Operatore sul grafo e segnale sui nodi (slide 24)}{176}{subsection.6.9.1}%
+\contentsline {subsection}{\numberline {6.9.2}L\textquotesingle effetto su un autovettore (slide 24)}{177}{subsection.6.9.2}%
+\contentsline {section}{\numberline {6.10}Base spettrale e trasformata di Fourier sul grafo (slide 25)}{177}{section.6.10}%
+\contentsline {subsection}{\numberline {6.10.1}La scomposizione e il cambio di coordinate (slide 25)}{177}{subsection.6.10.1}%
+\contentsline {subsection}{\numberline {6.10.2}Il filtro come moltiplicazione nel dominio spettrale (slide 25)}{178}{subsection.6.10.2}%
+\contentsline {section}{\numberline {6.11}Costruire il filtro con i polinomi di Chebyshev (slide 26)}{178}{section.6.11}%
+\contentsline {subsection}{\numberline {6.11.1}Base polinomiale e ricorrenza (slide 26)}{178}{subsection.6.11.1}%
+\contentsline {subsection}{\numberline {6.11.2}Riscalare gli autovalori (slide 26)}{178}{subsection.6.11.2}%
+\contentsline {section}{\numberline {6.12}Eliminare gli autovettori dal calcolo (slide 27)}{179}{section.6.12}%
+\contentsline {subsection}{\numberline {6.12.1}Un\textquotesingle identità esatta per i polinomi (slide 27)}{179}{subsection.6.12.1}%
+\contentsline {subsection}{\numberline {6.12.2}Dalla formula spettrale alla ricorrenza sui segnali (slide 27)}{179}{subsection.6.12.2}%
+\contentsline {section}{\numberline {6.13}Dal filtro di primo grado alla GCN finale (slide 28)}{180}{section.6.13}%
+\contentsline {subsection}{\numberline {6.13.1}Due termini e un vincolo sui coefficienti (slide 28)}{180}{subsection.6.13.1}%
+\contentsline {subsection}{\numberline {6.13.2}Rinormalizzare dopo l\textquotesingle aggiunta dei self-loop (slide 28)}{180}{subsection.6.13.2}%
+\contentsline {subsection}{\numberline {6.13.3}Più feature e ritorno alla formula iniziale (slide 28)}{181}{subsection.6.13.3}%
+\contentsline {section}{\numberline {6.14}Dal modello al compito: che cosa si vuole prevedere (slide 30)}{181}{section.6.14}%
+\contentsline {section}{\numberline {6.15}Classificare i nodi: uscita, applicazioni e supervisione (slide 31-35)}{182}{section.6.15}%
+\contentsline {subsection}{\numberline {6.15.1}Un vettore di score per ciascun nodo (slide 31)}{182}{subsection.6.15.1}%
+\contentsline {subsection}{\numberline {6.15.2}Documenti collegati, profili e dataset Cora (slide 31-32)}{183}{subsection.6.15.2}%
+\contentsline {subsection}{\numberline {6.15.3}Siti geografici e immagini satellitari (slide 33)}{184}{subsection.6.15.3}%
+\contentsline {subsection}{\numberline {6.15.4}Impostazione transduttiva e induttiva (slide 34-35)}{185}{subsection.6.15.4}%
+\contentsline {section}{\numberline {6.16}Link prediction: classificare una coppia di nodi (slide 36)}{186}{section.6.16}%
+\contentsline {section}{\numberline {6.17}Graph classification e aggregazione dei nodi (slide 37-38)}{187}{section.6.17}%
+\contentsline {subsection}{\numberline {6.17.1}Dal numero variabile di nodi a un vettore globale (slide 37)}{187}{subsection.6.17.1}%
+\contentsline {subsection}{\numberline {6.17.2}Global average pooling (slide 38)}{188}{subsection.6.17.2}%
+\contentsline {subsection}{\numberline {6.17.3}Pooling con attenzione e collegamento al token speciale (slide 38)}{188}{subsection.6.17.3}%
+\contentsline {subsection}{\numberline {6.17.4}Pooling gerarchico (slide 38)}{189}{subsection.6.17.4}%
+\contentsline {section}{\numberline {6.18}Action recognition con grafi spazio-temporali (slide 39)}{189}{section.6.18}%
+\contentsline {subsection}{\numberline {6.18.1}Dal video alle coordinate delle articolazioni (slide 39)}{189}{subsection.6.18.1}%
+\contentsline {subsection}{\numberline {6.18.2}Archi spaziali e archi temporali (slide 39)}{190}{subsection.6.18.2}%
+\contentsline {subsection}{\numberline {6.18.3}Un\textquotesingle azione come etichetta dell\textquotesingle intera sequenza (slide 39)}{191}{subsection.6.18.3}%
+\contentsline {section}{\numberline {6.19}Limiti dell\textquotesingle aggregazione GCN e motivazione dell\textquotesingle attenzione (slide 41-42)}{191}{section.6.19}%
+\contentsline {section}{\numberline {6.20}Un livello GAT: proiezione, score, maschera e aggregazione (slide 43-45)}{192}{section.6.20}%
+\contentsline {subsection}{\numberline {6.20.1}Prima trasformare le feature (slide 43, pagine PDF 44-45)}{192}{subsection.6.20.1}%
+\contentsline {subsection}{\numberline {6.20.2}Dalla coppia di vettori a uno score scalare (slide 43)}{192}{subsection.6.20.2}%
+\contentsline {subsection}{\numberline {6.20.3}Quali coppie considerare e che cosa significa la maschera (slide 44)}{193}{subsection.6.20.3}%
+\contentsline {subsection}{\numberline {6.20.4}Softmax sui vicini: perché il contributo escluso diventa zero (slide 45)}{193}{subsection.6.20.4}%
+\contentsline {subsection}{\numberline {6.20.5}Somma pesata e nuova rappresentazione del nodo (slide 45)}{194}{subsection.6.20.5}%
+\contentsline {section}{\numberline {6.21}Più teste, confronto con il Transformer e limiti della GAT (slide 46-50)}{194}{section.6.21}%
+\contentsline {subsection}{\numberline {6.21.1}Multi-head graph attention e residui (slide 46)}{194}{subsection.6.21.1}%
+\contentsline {subsection}{\numberline {6.21.2}Che cosa condivide con la self-attention e che cosa cambia (slide 47)}{195}{subsection.6.21.2}%
+\contentsline {subsection}{\numberline {6.21.3}Pesi osservabili, interpretabilità e GATv2 (slide 48-50)}{195}{subsection.6.21.3}%
+\contentsline {section}{\numberline {6.22}GraphCast: geometria della Terra e previsione meteorologica (slide 52-56)}{196}{section.6.22}%
+\contentsline {subsection}{\numberline {6.22.1}Prevedere l\textquotesingle evoluzione dello stato atmosferico (slide 52-53)}{196}{subsection.6.22.1}%
+\contentsline {subsection}{\numberline {6.22.2}Mesh a più risoluzioni e passaggio di messaggi (slide 54)}{198}{subsection.6.22.2}%
+\contentsline {subsection}{\numberline {6.22.3}Il ruolo del prior geometrico nell\textquotesingle applicazione (slide 55-56)}{199}{subsection.6.22.3}%
+\contentsline {chapter}{\numberline {7}Autoencoder}{200}{chapter.7}%
+\contentsline {section}{\numberline {7.1}Apprendere dai dati senza etichette (slide 4-8)}{200}{section.7.1}%
+\contentsline {subsection}{\numberline {7.1.1}Dai target assegnati alle regolarità dei dati (slide 4-5)}{200}{subsection.7.1.1}%
+\contentsline {subsection}{\numberline {7.1.2}Disponibilità dei dati, strutture ricorrenti e pre-training (slide 6-8)}{201}{subsection.7.1.2}%
+\contentsline {section}{\numberline {7.2}Dallo spazio dei pixel al manifold dei dati (slide 10-12)}{202}{section.7.2}%
+\contentsline {subsection}{\numberline {7.2.1}Quante immagini binarie sono possibili (slide 10-11)}{202}{subsection.7.2.1}%
+\contentsline {subsection}{\numberline {7.2.2}Coordinate ambienti e gradi di libertà effettivi (slide 12)}{203}{subsection.7.2.2}%
+\contentsline {section}{\numberline {7.3}Rappresentazioni e collegamento con la PCA (slide 13-17)}{204}{section.7.3}%
+\contentsline {subsection}{\numberline {7.3.1}Compressione, sparsità e indipendenza (slide 13-14)}{204}{subsection.7.3.1}%
+\contentsline {subsection}{\numberline {7.3.2}Dalla proiezione lineare a una trasformazione appresa (slide 15-16)}{204}{subsection.7.3.2}%
+\contentsline {subsection}{\numberline {7.3.3}Il caso lineare con bottleneck (slide 17)}{205}{subsection.7.3.3}%
+\contentsline {section}{\numberline {7.4}Encoder, codice, decoder e ricostruzione (slide 19-20)}{205}{section.7.4}%
+\contentsline {subsection}{\numberline {7.4.1}Due trasformazioni con un codice intermedio (slide 19)}{205}{subsection.7.4.1}%
+\contentsline {subsection}{\numberline {7.4.2}Il target viene dall'ingresso stesso (slide 20)}{206}{subsection.7.4.2}%
+\contentsline {section}{\numberline {7.5}Identità, collasso e limite del bottleneck (slide 21-23)}{207}{section.7.5}%
+\contentsline {subsection}{\numberline {7.5.1}Ricostruire bene e apprendere caratteristiche utili (slide 21)}{207}{subsection.7.5.1}%
+\contentsline {subsection}{\numberline {7.5.2}Restituire sempre la media e collasso della rappresentazione (slide 20, spiegazione orale)}{208}{subsection.7.5.2}%
+\contentsline {subsection}{\numberline {7.5.3}Undercomplete autoencoder e memorizzazione (slide 22-23)}{208}{subsection.7.5.3}%
+\contentsline {section}{\numberline {7.6}Capacità e regolarizzazione (slide 25-26)}{209}{section.7.6}%
+\contentsline {section}{\numberline {7.7}Sparse autoencoder e dizionario di caratteristiche (slide 27-29)}{209}{section.7.7}%
+\contentsline {subsection}{\numberline {7.7.1}Una penalità L1 sulle attivazioni del codice (slide 27)}{209}{subsection.7.7.1}%
+\contentsline {subsection}{\numberline {7.7.2}Che cosa penalizza la norma L1 (slide 27, spiegazione orale)}{210}{subsection.7.7.2}%
+\contentsline {subsection}{\numberline {7.7.3}Un dizionario appreso e il problema delle relazioni spaziali (slide 28-29)}{210}{subsection.7.7.3}%
+\contentsline {section}{\numberline {7.8}Denoising autoencoder e struttura del manifold (slide 30-31)}{211}{section.7.8}%
+\contentsline {subsection}{\numberline {7.8.1}Ingresso corrotto e target pulito (slide 30)}{211}{subsection.7.8.1}%
+\contentsline {subsection}{\numberline {7.8.2}Ricostruire una cifra e apprendere un campo di correzione (slide 31)}{212}{subsection.7.8.2}%
+\contentsline {subsection}{\numberline {7.8.3}Il denoising e il collasso verso la media (slide 30-31, chiarimento orale finale)}{213}{subsection.7.8.3}%
+\contentsline {section}{\numberline {7.9}Rilevamento delle anomalie tramite ricostruzione (slide 32)}{213}{section.7.9}%
+\contentsline {subsection}{\numberline {7.9.1}Apprendere il comportamento normale e misurare lo scarto (slide 32)}{213}{subsection.7.9.1}%
+\contentsline {subsection}{\numberline {7.9.2}Cifre, difetti industriali e serie temporali (slide 32, esempi orali)}{214}{subsection.7.9.2}%
+\contentsline {section}{\numberline {7.10}Contractive autoencoder e sensibilità del codice (slide 33-35)}{214}{section.7.10}%
+\contentsline {subsection}{\numberline {7.10.1}Penalizzare quanto cambia la rappresentazione (slide 33)}{214}{subsection.7.10.1}%
+\contentsline {subsection}{\numberline {7.10.2}Il compromesso con la ricostruzione (slide 33, esempio orale)}{215}{subsection.7.10.2}%
+\contentsline {subsection}{\numberline {7.10.3}Direzioni tangenti e perturbazioni fuori dalla struttura dei dati (slide 34-35)}{215}{subsection.7.10.3}%
+\contentsline {section}{\numberline {7.11}Usare la rappresentazione appresa (slide 36, sviluppi orali)}{216}{section.7.11}%
+\contentsline {subsection}{\numberline {7.11.1}Clustering, classificazione e ricostruzione}{216}{subsection.7.11.1}%
+\contentsline {subsection}{\numberline {7.11.2}Il passaggio annunciato agli autoencoder variazionali (slide 36)}{217}{subsection.7.11.2}%
+\contentsline {chapter}{\numberline {8}VAE - Autoencoder variazionali}{218}{chapter.8}%
+\contentsline {section}{\numberline {8.1}Modellare una distribuzione e generare nuovi dati (slide 4-5)}{218}{section.8.1}%
+\contentsline {subsection}{\numberline {8.1.1}Dagli esempi osservati a un modello probabilistico (slide 4)}{218}{subsection.8.1.1}%
+\contentsline {subsection}{\numberline {8.1.2}Campionamento e valutazione di nuovi esempi (slide 4, esempi orali)}{218}{subsection.8.1.2}%
+\contentsline {subsection}{\numberline {8.1.3}Perché introdurre uno spazio più trattabile (slide 5)}{219}{subsection.8.1.3}%
+\contentsline {section}{\numberline {8.2}Variabili osservabili e variabili latenti (slide 6-7)}{219}{section.8.2}%
+\contentsline {subsection}{\numberline {8.2.1}Una variabile che descrive fattori nascosti (slide 6)}{219}{subsection.8.2.1}%
+\contentsline {subsection}{\numberline {8.2.2}L'esempio del meteo (slide 7)}{220}{subsection.8.2.2}%
+\contentsline {section}{\numberline {8.3}Marginalizzazione e modello generativo (slide 8-9)}{221}{section.8.3}%
+\contentsline {subsection}{\numberline {8.3.1}Da una distribuzione congiunta alla distribuzione osservata}{221}{subsection.8.3.1}%
+\contentsline {subsection}{\numberline {8.3.2}Generare un esempio e valutare un esempio}{221}{subsection.8.3.2}%
+\contentsline {section}{\numberline {8.4}Approssimazione Monte Carlo e qualità dei campioni (slide 10-12)}{221}{section.8.4}%
+\contentsline {subsection}{\numberline {8.4.1}L'integrale come valore atteso (slide 10)}{221}{subsection.8.4.1}%
+\contentsline {subsection}{\numberline {8.4.2}Perché il prior può produrre molti campioni poco informativi (slide 11-12)}{222}{subsection.8.4.2}%
+\contentsline {section}{\numberline {8.5}Una distribuzione approssimata per l'inferenza (slide 13-14)}{222}{section.8.5}%
+\contentsline {subsection}{\numberline {8.5.1}Dal prior al posterior}{222}{subsection.8.5.1}%
+\contentsline {subsection}{\numberline {8.5.2}L'obiettivo variazionale e la scelta della famiglia}{223}{subsection.8.5.2}%
+\contentsline {section}{\numberline {8.6}Valore atteso e divergenza KL (slide 15)}{223}{section.8.6}%
+\contentsline {subsection}{\numberline {8.6.1}Che cosa significa la media rispetto a una distribuzione}{223}{subsection.8.6.1}%
+\contentsline {subsection}{\numberline {8.6.2}La KL confronta due distribuzioni}{224}{subsection.8.6.2}%
+\contentsline {subsection}{\numberline {8.6.3}Calcolare la KL mediante campioni}{224}{subsection.8.6.3}%
+\contentsline {section}{\numberline {8.7}Derivazione dell'ELBO passo per passo (slide 15-17)}{224}{section.8.7}%
+\contentsline {subsection}{\numberline {8.7.1}Applicare la regola di Bayes (slide 15)}{224}{subsection.8.7.1}%
+\contentsline {subsection}{\numberline {8.7.2}Espandere i logaritmi e separare la costante}{225}{subsection.8.7.2}%
+\contentsline {subsection}{\numberline {8.7.3}Riconoscere la seconda divergenza (slide 15-16)}{225}{subsection.8.7.3}%
+\contentsline {subsection}{\numberline {8.7.4}Isolare il limite inferiore (slide 16-17)}{225}{subsection.8.7.4}%
+\contentsline {section}{\numberline {8.8}Significato del limite inferiore (slide 18-20)}{226}{section.8.8}%
+\contentsline {subsection}{\numberline {8.8.1}Perché l'ELBO sta sotto la log-marginale (slide 18-19)}{226}{subsection.8.8.1}%
+\contentsline {subsection}{\numberline {8.8.2}Che cosa si massimizza e quali parametri cambiano (slide 19-20)}{226}{subsection.8.8.2}%
+\contentsline {subsection}{\numberline {8.8.3}Tenere distinti i due confronti KL}{227}{subsection.8.8.3}%
+\contentsline {section}{\numberline {8.9}Dall'obiettivo all'architettura del VAE (slide 21-22)}{227}{section.8.9}%
+\contentsline {subsection}{\numberline {8.9.1}Le due reti realizzano i due ruoli probabilistici}{227}{subsection.8.9.1}%
+\contentsline {subsection}{\numberline {8.9.2}Ricostruzione e regolarizzazione nell'ELBO}{227}{subsection.8.9.2}%
+\contentsline {section}{\numberline {8.10}Encoder e parametri della distribuzione gaussiana (slide 23)}{228}{section.8.10}%
+\contentsline {subsection}{\numberline {8.10.1}Due vettori per descrivere un posterior approssimato}{228}{subsection.8.10.1}%
+\contentsline {subsection}{\numberline {8.10.2}Forme delle uscite e significato dei parametri}{228}{subsection.8.10.2}%
+\contentsline {subsection}{\numberline {8.10.3}Perché scegliere una famiglia gaussiana}{228}{subsection.8.10.3}%
+\contentsline {section}{\numberline {8.11}Decoder e termine di ricostruzione (slide 24)}{229}{section.8.11}%
+\contentsline {subsection}{\numberline {8.11.1}Dal campione latente alla likelihood dell'ingresso}{229}{subsection.8.11.1}%
+\contentsline {subsection}{\numberline {8.11.2}Quando la massimizzazione corrisponde alla MSE}{229}{subsection.8.11.2}%
+\contentsline {section}{\numberline {8.12}Regolarizzazione verso il prior (slide 25)}{230}{section.8.12}%
+\contentsline {subsection}{\numberline {8.12.1}Una distribuzione latente scelta nel modello}{230}{subsection.8.12.1}%
+\contentsline {subsection}{\numberline {8.12.2}Il compromesso con l'informazione sul dato}{230}{subsection.8.12.2}%
+\contentsline {section}{\numberline {8.13}Generare dati e valutare un'osservazione (slide 26)}{230}{section.8.13}%
+\contentsline {subsection}{\numberline {8.13.1}Leggere il percorso completo del training}{231}{subsection.8.13.1}%
+\contentsline {subsection}{\numberline {8.13.2}Estrarre nuovi codici dal prior}{231}{subsection.8.13.2}%
+\contentsline {subsection}{\numberline {8.13.3}Usare l'ELBO per valutare il dato}{232}{subsection.8.13.3}%
+\contentsline {section}{\numberline {8.14}Riparametrizzazione e propagazione dei gradienti (slide 27-29)}{232}{section.8.14}%
+\contentsline {subsection}{\numberline {8.14.1}Il problema nel percorso fra decoder ed encoder (slide 27)}{232}{subsection.8.14.1}%
+\contentsline {subsection}{\numberline {8.14.2}Spostare la casualità in un ingresso esterno (slide 28)}{233}{subsection.8.14.2}%
+\contentsline {subsection}{\numberline {8.14.3}L'esempio di traslazione e scala}{233}{subsection.8.14.3}%
+\contentsline {subsection}{\numberline {8.14.4}Il rumore come ingresso e le derivate locali (slide 29)}{234}{subsection.8.14.4}%
+\contentsline {section}{\numberline {8.15}Campioni generati e qualità delle immagini (slide 30)}{234}{section.8.15}%
+\contentsline {chapter}{\numberline {9}GAN - Reti generative avversarie}{236}{chapter.9}%
+\contentsline {section}{\numberline {9.1}Generare attraverso un confronto avversario (slide 32)}{236}{section.9.1}%
+\contentsline {section}{\numberline {9.2}Generatore, discriminatore e analogia dei falsari (slide 33-35)}{237}{section.9.2}%
+\contentsline {subsection}{\numberline {9.2.1}Le due reti hanno ingressi e obiettivi diversi}{237}{subsection.9.2.1}%
+\contentsline {subsection}{\numberline {9.2.2}La competizione fra falsari e polizia (slide 33)}{237}{subsection.9.2.2}%
+\contentsline {section}{\numberline {9.3}Leggere l'obiettivo minimax (slide 36-37)}{238}{section.9.3}%
+\contentsline {subsection}{\numberline {9.3.1}Un valore con due medie e due insiemi di parametri}{238}{subsection.9.3.1}%
+\contentsline {subsection}{\numberline {9.3.2}Perché il discriminatore massimizza}{238}{subsection.9.3.2}%
+\contentsline {subsection}{\numberline {9.3.3}Perché il generatore minimizza}{238}{subsection.9.3.3}%
+\contentsline {section}{\numberline {9.4}Ottimizzazione alternata e minibatch (slide 38)}{239}{section.9.4}%
+\contentsline {subsection}{\numberline {9.4.1}Aggiornare una rete alla volta}{239}{subsection.9.4.1}%
+\contentsline {section}{\numberline {9.5}Il problema dei gradienti piccoli (slide 39)}{239}{section.9.5}%
+\contentsline {subsection}{\numberline {9.5.1}Un discriminatore sicuro può lasciare poco segnale al generatore}{239}{subsection.9.5.1}%
+\contentsline {section}{\numberline {9.6}Un obiettivo più efficace per il generatore (slide 40)}{240}{section.9.6}%
+\contentsline {subsection}{\numberline {9.6.1}Massimizzare la risposta di reale sui campioni generati}{240}{subsection.9.6.1}%
+\contentsline {section}{\numberline {9.7}Procedura di training ed equilibrio fra le reti (slide 41)}{240}{section.9.7}%
+\contentsline {section}{\numberline {9.8}Campioni generati e confronto con il training set (slide 42-45)}{241}{section.9.8}%
+\contentsline {subsection}{\numberline {9.8.1}Dopo il training basta il generatore}{241}{subsection.9.8.1}%
+\contentsline {subsection}{\numberline {9.8.2}Somiglianza e memorizzazione}{241}{subsection.9.8.2}%
+\contentsline {section}{\numberline {9.9}DCGAN e operazioni nello spazio latente (slide 46-48)}{242}{section.9.9}%
+\contentsline {subsection}{\numberline {9.9.1}Reti convoluzionali nei due ruoli (slide 46)}{242}{subsection.9.9.1}%
+\contentsline {subsection}{\numberline {9.9.2}Interpolazione fra codici (slide 47)}{243}{subsection.9.9.2}%
+\contentsline {subsection}{\numberline {9.9.3}Aritmetica dei vettori e attributi visivi (slide 48)}{243}{subsection.9.9.3}%
+\contentsline {section}{\numberline {9.10}Vincoli semantici e varianti delle GAN (slide 49-52)}{244}{section.9.10}%
+\contentsline {subsection}{\numberline {9.10.1}Aggiungere un criterio sul significato dell'immagine}{244}{subsection.9.10.1}%
+\contentsline {subsection}{\numberline {9.10.2}Trasformare fra domini: l'esempio CycleGAN (slide 50)}{245}{subsection.9.10.2}%
+\contentsline {subsection}{\numberline {9.10.3}Crescita progressiva e controllo dello stile (slide 51-52)}{245}{subsection.9.10.3}%
+\contentsline {section}{\numberline {9.11}Criterio appreso e difficoltà di valutazione (slide 53)}{245}{section.9.11}%
+\contentsline {chapter}{\numberline {10}VQ-VAE - Quantizzazione vettoriale}{247}{chapter.10}%
+\contentsline {section}{\numberline {10.1}Rappresentazioni discrete e loro usi (slide 4-8)}{247}{section.10.1}%
+\contentsline {section}{\numberline {10.2}Scelte discrete e percorso del gradiente (slide 9-12)}{247}{section.10.2}%
+\contentsline {subsection}{\numberline {10.2.1}Selezionare un solo valore}{247}{subsection.10.2.1}%
+\contentsline {subsection}{\numberline {10.2.2}Interpretare il messaggio di PyTorch}{248}{subsection.10.2.2}%
+\contentsline {section}{\numberline {10.3}Dal VAE gaussiano al codice quantizzato (slide 14-17)}{249}{section.10.3}%
+\contentsline {section}{\numberline {10.4}Encoder, codebook e quantizzazione (slide 18-22)}{250}{section.10.4}%
+\contentsline {subsection}{\numberline {10.4.1}Dalla proposta continua all'indice}{250}{subsection.10.4.1}%
+\contentsline {subsection}{\numberline {10.4.2}Forme per immagini}{251}{subsection.10.4.2}%
+\contentsline {section}{\numberline {10.5}Straight-through estimator (slide 23-24 e 28)}{252}{section.10.5}%
+\contentsline {section}{\numberline {10.6}Ricostruzione, codebook e commitment (slide 25-26)}{252}{section.10.6}%
+\contentsline {subsection}{\numberline {10.6.1}Tre termini con tre percorsi}{252}{subsection.10.6.1}%
+\contentsline {subsection}{\numberline {10.6.2}Segno delle correzioni e aggiornamento dei prototipi}{253}{subsection.10.6.2}%
+\contentsline {section}{\numberline {10.7}Passo di training e uso dei codici (slide 27-28)}{253}{section.10.7}%
+\contentsline {section}{\numberline {10.8}Compressione appresa delle immagini (slide 29-30)}{254}{section.10.8}%
+\contentsline {section}{\numberline {10.9}Campionamento e prior appreso (slide 31-33)}{255}{section.10.9}%
+\contentsline {chapter}{\numberline {11}PixelCNN - Modelli autoregressivi}{256}{chapter.11}%
+\contentsline {section}{\numberline {11.1}Un prior per le griglie di codici (slide 34-36)}{256}{section.11.1}%
+\contentsline {section}{\numberline {11.2}Dalla probabilità congiunta all'autoregressione (slide 37-40)}{257}{section.11.2}%
+\contentsline {subsection}{\numberline {11.2.1}La regola della catena su tre indici}{257}{subsection.11.2.1}%
+\contentsline {subsection}{\numberline {11.2.2}Una distribuzione sui codici per ogni posizione}{257}{subsection.11.2.2}%
+\contentsline {section}{\numberline {11.3}Ordine di lettura e campionamento (slide 41-44)}{258}{section.11.3}%
+\contentsline {subsection}{\numberline {11.3.1}Una passata per casella}{259}{subsection.11.3.1}%
+\contentsline {section}{\numberline {11.4}Convoluzioni causali (slide 45-46)}{259}{section.11.4}%
+\contentsline {section}{\numberline {11.5}Addestramento con teacher forcing (slide 47-49)}{260}{section.11.5}%
+\contentsline {subsection}{\numberline {11.5.1}Una cross-entropy per casella}{260}{subsection.11.5.1}%
+\contentsline {subsection}{\numberline {11.5.2}Le due procedure}{260}{subsection.11.5.2}%
+\contentsline {section}{\numberline {11.6}Gated PixelCNN (slide 50)}{261}{section.11.6}%
+\contentsline {section}{\numberline {11.7}Likelihood e rilevamento delle anomalie (slide 51-54)}{261}{section.11.7}%
+\contentsline {chapter}{\numberline {12}Gumbel-Softmax}{263}{chapter.12}%
+\contentsline {section}{\numberline {12.1}Scelta discreta e gradiente (slide 55-58)}{263}{section.12.1}%
+\contentsline {section}{\numberline {12.2}Campionamento con rumore di Gumbel (slide 59-61)}{263}{section.12.2}%
+\contentsline {section}{\numberline {12.3}Temperatura e campioni soft e hard (slide 60-62)}{264}{section.12.3}%
+\contentsline {section}{\numberline {12.4}Campionamento e selezione in PyTorch (slide 63-64)}{264}{section.12.4}%
+\contentsline {section}{\numberline {12.5}Scelta del ramo da eseguire (slide 65)}{265}{section.12.5}%
+\contentsline {chapter}{\numberline {13}Self-supervised learning}{266}{chapter.13}%
+\contentsline {section}{\numberline {13.1}Imparare dai dati senza etichette (slide 4--8, pp. PDF 4--10)}{266}{section.13.1}%
+\contentsline {section}{\numberline {13.2}Prevedere una rotazione e valutare le feature (slide 9--14, pp. PDF 11--16)}{267}{section.13.2}%
+\contentsline {section}{\numberline {13.3}Ricomporre le parti di un'immagine (slide 15--21, pp. PDF 17--23)}{268}{section.13.3}%
+\contentsline {section}{\numberline {13.4}Ricavare il colore dal contenuto (slide 22--23, pp. PDF 24--25)}{270}{section.13.4}%
+\contentsline {section}{\numberline {13.5}Self-prediction, inpainting e masked autoencoder (slide 24--31, pp. PDF 26--33)}{270}{section.13.5}%
+\contentsline {section}{\numberline {13.6}Prevedere il prossimo elemento (slide 32--33, pp. PDF 34--35)}{271}{section.13.6}%
+\contentsline {chapter}{\numberline {14}Apprendimento contrastivo}{273}{chapter.14}%
+\contentsline {section}{\numberline {14.1}Dal compito di pretesto alle coppie di esempi (slide 34--42, pp. PDF 36--44)}{273}{section.14.1}%
+\contentsline {section}{\numberline {14.2}Scegliere positivi, negativi e score (slide 43--44, pp. PDF 45--46)}{274}{section.14.2}%
+\contentsline {section}{\numberline {14.3}Contrastive loss e margine (slide 45--46, pp. PDF 47--48)}{274}{section.14.3}%
+\contentsline {section}{\numberline {14.4}Triplet loss (slide 47--48, pp. PDF 49--50)}{274}{section.14.4}%
+\contentsline {section}{\numberline {14.5}InfoNCE come scelta del positivo (slide 49--52, pp. PDF 51--54)}{275}{section.14.5}%
+\contentsline {chapter}{\numberline {15}SimCLR}{276}{chapter.15}%
+\contentsline {section}{\numberline {15.1}Due viste, un encoder e una proiezione (slide 53--55, pp. PDF 55--57)}{276}{section.15.1}%
+\contentsline {section}{\numberline {15.2}Negativi nel batch e similarità coseno (slide 56--57, pp. PDF 58--59)}{277}{section.15.2}%
+\contentsline {section}{\numberline {15.3}Che cosa si aggiorna e che cosa si riutilizza (slide 58--59, pp. PDF 60--61)}{278}{section.15.3}%
+\contentsline {section}{\numberline {15.4}Valutazione su ImageNet e costo del batch (slide 60--61, pp. PDF 62--63)}{278}{section.15.4}%
+\contentsline {chapter}{\numberline {16}Barlow Twins}{280}{chapter.16}%
+\contentsline {section}{\numberline {16.1}Confrontare le componenti degli embedding (slide 63--64, pp. PDF 65--66)}{280}{section.16.1}%
+\contentsline {section}{\numberline {16.2}Invarianza e riduzione della ridondanza (slide 65, p. PDF 67)}{281}{section.16.2}%
+\contentsline {chapter}{\numberline {17}Reti siamesi e DINO}{282}{chapter.17}%
+\contentsline {section}{\numberline {17.1}Imparare da due viste senza negativi (slide 66--68, pp. PDF 68--70)}{282}{section.17.1}%
+\contentsline {section}{\numberline {17.2}Teacher e student su ritagli diversi (slide 69--71, pp. PDF 71--73)}{282}{section.17.2}%
+\contentsline {section}{\numberline {17.3}Centering, sharpening e DINOv2 (slide 72--73, pp. PDF 74--75)}{283}{section.17.3}%
+\contentsline {chapter}{\numberline {18}CLIP}{285}{chapter.18}%
+\contentsline {section}{\numberline {18.1}Imparare quali immagini e testi corrispondono (slide 74, p. PDF 76)}{285}{section.18.1}%
+\contentsline {section}{\numberline {18.2}Usare il linguaggio per specificare le classi (slide 75, p. PDF 77)}{285}{section.18.2}%

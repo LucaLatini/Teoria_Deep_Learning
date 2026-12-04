@@ -1,5 +1,29 @@
 # Verifica della dispensa di teoria
 
+## Lezione del 26 novembre 2026
+
+La dispensa comprende 18 capitoli e 314 pagine. [Fonti e verifica del self-supervised learning](verifica/Verifica_SSL_2026-11-26.md).
+
+## Revisione del 26 novembre 2026
+
+La dispensa conta 292 pagine e conserva le 42 annotazioni personali. Il [rapporto redazionale](verifica/Verifica_redazionale_2026-11-26.md) documenta le correzioni, la provenienza dei passaggi verificati e le pagine interessate.
+
+## Aggiornamento del 24 novembre 2026
+
+La dispensa conta 291 pagine. Il ripasso aggiorna il capitolo 10. PixelCNN apre a pagina fisica 282 e Gumbel-Softmax a pagina fisica 289. Sono conservate le 42 annotazioni personali. Fonti, correzioni e controlli sono documentati in `verifica/Verifica_PixelCNN_2026-11-24.md`.
+
+## Aggiornamento del 19 novembre 2026
+
+Il nuovo capitolo 10 espone il VQ-VAE fino alla slide stampata 33 (pagina fisica 39 del PDF delle slide). La dispensa conta 280 pagine. Il capitolo inizia a pagina fisica 272. Sono conservate le 42 annotazioni personali. Fonti, calcoli e controlli sono documentati in `verifica/Verifica_VQVAE_2026-11-19.md`.
+
+## Aggiornamento del 17 novembre 2026
+
+La dispensa corrente conta 271 pagine e nove capitoli. Il ripasso di `17-11.txt` integra il capitolo VAE nei punti pertinenti; la prosecuzione arriva alla slide stampata 30. Le GAN hanno un capitolo autonomo, fino alla slide stampata 53 (pagina fisica 59 di `08 VAE  GAN.pdf`), che inizia a pagina fisica 259 della dispensa.
+
+I primi sette capitoli sono identici byte per byte nel sorgente. Tutti i 140 blocchi del corpo VAE precedente e le sue 217 espressioni matematiche sono conservati. Le 36 annotazioni personali sono presenti, con le due note VAE allineate ai rispettivi passaggi. I 27 controlli numerici sono PASS; la compilazione e la verifica visiva finale sono riuscite, senza nuovi avvisi di impaginazione nei capitoli aggiornati.
+
+Il rapporto `verifica/Verifica_VAE_GAN_2026-11-17.md` documenta fonti, refusi, precisazioni e limiti. I JSON associati conservano impronte e controlli. Le sezioni seguenti descrivono le versioni storiche.
+
 ## Aggiornamento del 12 novembre 2026
 
 La dispensa corrente comprende otto capitoli e conta 254 pagine. Il nuovo capitolo 8, VAE - Autoencoder variazionali, integra l'intera trascrizione `12-11.txt` e le slide di `08 VAE  GAN.pdf` fino alla slide stampata 26, pagina fisica 32. Occupa le pagine fisiche 238-254 e comprende cinque figure, due tabelle e la derivazione completa dell'ELBO. La ripresa delle slide parte dalla 27.
